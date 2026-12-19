@@ -809,7 +809,7 @@ tr:last-child td{border-bottom:0}
 
     <div class="rblock">
       <h3>Jugadas válidas</h3>
-      <p>Juegas <strong>una carta</strong> y solo puede pasar esto:</p>
+      <p>Juegas <strong>una carta</strong>:</p>
       <ul class="bul">
         <li><strong>Capturar una carta</strong> del mismo valor.</li>
         <li><strong>Capturar un grupo</strong> que sume tu valor.</li>
@@ -842,11 +842,11 @@ tr:last-child td{border-bottom:0}
 
   <section id="sc-prep">
     <h3 class="sec">Preparación</h3>
-    <p class="sub">Baraja española o italiana de 40 cartas: As, 2, 3, 4, 5, 6, 7, Sota, Caballo y Rey en cuatro palos.</p>
+    <p class="sub">Baraja española o italiana de 40 cartas: As, 2–7, Sota, Caballo y Rey en cuatro palos.</p>
     <ol class="steps">
       <li>Reparte <strong>3 cartas</strong> a cada jugador, de una en una.</li>
-      <li>Pon <strong>4 cartas boca arriba</strong> en el centro de la mesa.</li>
-      <li>El resto forma el mazo, boca abajo.</li>
+      <li>Pon <strong>4 cartas boca arriba</strong> en el centro.</li>
+      <li>El resto es el mazo, boca abajo.</li>
     </ol>
     <h4>Los cuatro palos</h4>
     <div class="seq" style="gap:10px; margin:.8em 0">
@@ -855,55 +855,50 @@ tr:last-child td{border-bottom:0}
       <b class="k big" data-c="3e"></b>
       <b class="k big" data-c="Rb"></b>
     </div>
-    <p class="sub">Oros, copas, espadas y bastos. Los <strong>oros</strong> son los que puntúan.</p>
+    <p class="sub">Oros, copas, espadas y bastos. Solo puntúan los <strong>oros</strong>.</p>
     <h4>Valor de cada carta</h4>
     <div class="order">
       <span>A<em>1</em></span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>S<em>8</em></span><span>C<em>9</em></span><span>R<em>10</em></span>
     </div>
     <div class="note">
       <b>Sin baraja española</b>
-      <p>Sirve una francesa quitando los 8, 9 y 10. Entonces <span class="seq"><b class="k" data-c="Js"></b></span> = 8, <span class="seq"><b class="k" data-c="Qc"></b></span> = 9, <span class="seq"><b class="k" data-c="Ks"></b></span> = 10, y los oros son los diamantes <span class="seq"><b class="k" data-c="7d"></b></span>.</p>
+      <p>Sirve una francesa sin los 8, 9 y 10: <span class="seq"><b class="k" data-c="Js"></b></span> = 8, <span class="seq"><b class="k" data-c="Qc"></b></span> = 9, <span class="seq"><b class="k" data-c="Ks"></b></span> = 10, y los oros son los diamantes <span class="seq"><b class="k" data-c="7d"></b></span>.</p>
     </div>
     <div class="note warn">
       <b>Repartir de nuevo</b>
-      <p>Si en las 4 cartas iniciales de la mesa salen tres o cuatro reyes, se baraja y se reparte otra vez: con tantos dieces la mano se bloquea.</p>
+      <p>Si entre las 4 cartas iniciales de la mesa hay tres o cuatro reyes, se baraja y se reparte otra vez.</p>
     </div>
   </section>
 
   <section id="sc-turno">
     <h3 class="sec">El turno</h3>
-    <p>En tu turno juegas <strong>una sola carta</strong>. Solo puede pasar una de estas tres cosas:</p>
-    <ul class="bul">
-      <li><strong>Coincide con una carta de la mesa.</strong> Te llevas las dos a tu montón.</li>
-      <li><strong>Coincide con la suma de varias.</strong> Te llevas todo ese grupo más tu carta.</li>
-      <li><strong>No coincide con nada.</strong> Tu carta se queda boca arriba en la mesa.</li>
-    </ul>
+    <p>Juegas <strong>una sola carta</strong>. Si capturas, te llevas tu carta y las capturadas a tu montón. Si no, tu carta se queda boca arriba en la mesa.</p>
     <div class="note warn">
       <b>La regla que más se discute</b>
-      <p>Si en la mesa hay una carta suelta del valor exacto, <strong>tienes que llevarte esa</strong>: no puedes elegir la combinación.</p>
+      <p>Si en la mesa hay una carta del mismo valor, <strong>debes llevarte esa</strong>: no puedes elegir una suma.</p>
     </div>
     <h4>Un ejemplo</h4>
     <p class="sub">Mesa:</p>
     <div class="seq" style="margin:.5em 0">
       <b class="k big" data-c="2o"></b>
       <b class="k big" data-c="5e"></b>
-      <b class="k big" data-c="6p"></b>
+      <b class="k big" data-c="7o"></b>
       <b class="k big" data-c="Rb"></b>
     </div>
-    <p>Juegas un <span class="seq"><b class="k" data-c="7p"></b></span>. No hay ningún 7 suelto, así que capturas <strong>2 + 5</strong>. El 6 y el rey se quedan. Si en vez de eso juegas un rey, te llevas el rey de la mesa.</p>
+    <p>Juegas un <span class="seq"><b class="k" data-c="7p"></b></span>: como hay un 7 suelto, te llevas el <strong>7 de oros</strong>, no 2 + 5. Sin ese 7 en la mesa, capturarías 2 + 5.</p>
     <div class="note">
       <b>Última baza</b>
-      <p>Las cartas que queden en la mesa al acabar el mazo se las lleva el último jugador que capturó. Eso no cuenta como escoba.</p>
+      <p>Cuando se acaba el mazo y se juegan las últimas cartas, lo que quede en la mesa es del último que capturó. No cuenta como escoba.</p>
     </div>
   </section>
 
   <section id="sc-escoba">
     <h3 class="sec">La escoba</h3>
-    <p>Si tu captura deja la mesa <strong>completamente vacía</strong>, has hecho una escoba: vale <strong>1 punto</strong> y se suma tal cual al recuento final.</p>
-    <p class="sub">Se marca dejando esa carta atravesada y boca arriba en tu montón, para poder contarlas al terminar.</p>
+    <p>Si tu captura deja la mesa <strong>vacía</strong>, haces escoba: <strong>1 punto</strong> que se suma al recuento final.</p>
+    <p class="sub">Márcala dejando esa carta atravesada y boca arriba en tu montón.</p>
     <div class="note warn">
       <b>Excepción</b>
-      <p>La escoba hecha con la <strong>última carta de la última mano</strong> no cuenta: la mesa se vacía de todas formas.</p>
+      <p>La escoba con la <strong>última carta de la última mano</strong> no cuenta.</p>
     </div>
   </section>
 
@@ -922,7 +917,7 @@ tr:last-child td{border-bottom:0}
       </table>
     </div>
     <h4>Cómo se calcula la primera</h4>
-    <p class="sub">Coge <strong>tu mejor carta de cada palo</strong> según esta tabla y suma los cuatro valores. Gana el total más alto. Si te falta un palo entero, pierdes la primera.</p>
+    <p class="sub">Coge <strong>tu mejor carta de cada palo</strong> según esta tabla y suma los cuatro valores. Gana el total más alto. Si te falta un palo, pierdes la primera.</p>
     <div class="scrollx">
       <table>
         <thead><tr><th>Carta</th><th class="num">7</th><th class="num">6</th><th class="num">A</th><th class="num">5</th><th class="num">4</th><th class="num">3</th><th class="num">2</th><th class="num">Figura</th></tr></thead>
@@ -937,7 +932,7 @@ tr:last-child td{border-bottom:0}
 
   <section id="sc-fin">
     <h3 class="sec">Fin de la partida</h3>
-    <p>Se juegan manos sucesivas hasta que alguien llega a <strong>11 puntos</strong>. La mano siempre se termina: si los dos pasan de 11, gana quien tenga más; si empatan, se juega otra mano.</p>
+    <p>Se juegan manos hasta que un bando (jugador o pareja) llega a <strong>11 puntos</strong>. La mano siempre se acaba. Si los dos bandos llegan a 11 o más, gana el que tenga más; si empatan, se juega otra mano.</p>
   </section>
 
   <section id="sc-var">
@@ -987,7 +982,7 @@ tr:last-child td{border-bottom:0}
 
     <div class="rblock">
       <h3>Cómo se gana</h3>
-      <p>Vaciando la pirámide entera antes de agotar las pasadas del mazo. Sin puntos: se gana o no se gana.</p>
+      <p>Vaciando la pirámide antes de agotar las pasadas del mazo. Sin puntos: se gana o no.</p>
     </div>
   </div>
 
@@ -1002,9 +997,8 @@ tr:last-child td{border-bottom:0}
   <section id="pi-prep">
     <h3 class="sec">Preparación</h3>
     <ol class="steps">
-      <li>Reparte <strong>28 cartas</strong> boca arriba formando una pirámide de 7 filas: 1 carta arriba, luego 2, 3, 4, 5, 6 y 7.</li>
-      <li>Cada carta tapa parcialmente a las <strong>dos</strong> que tiene debajo.</li>
-      <li>Las <strong>24 restantes</strong> son el mazo. A su lado se irá formando el descarte.</li>
+      <li>Reparte <strong>28 cartas</strong> boca arriba en una pirámide de 7 filas (de 1 a 7 cartas). Cada carta tapa en parte las <strong>dos</strong> de debajo.</li>
+      <li>Las <strong>24 restantes</strong> son el mazo. A su lado irá el descarte.</li>
     </ol>
     <div class="pyr">
       <div><b></b></div>
@@ -1024,7 +1018,7 @@ tr:last-child td{border-bottom:0}
 
   <section id="pi-juego">
     <h3 class="sec">Cómo se juega</h3>
-    <p>Busca <strong>parejas que sumen exactamente 13</strong> y retíralas. Solo valen las cartas libres, las que no tienen ninguna carta encima.</p>
+    <p>Retira <strong>parejas de cartas libres que sumen exactamente 13</strong>. El rey se retira solo.</p>
     <div class="scrollx">
       <table>
         <thead><tr><th colspan="3">Parejas que suman 13</th><th>Va sola</th></tr></thead>
@@ -1052,38 +1046,38 @@ tr:last-child td{border-bottom:0}
     <ul class="bul">
       <li>Dos cartas libres <strong>de la pirámide</strong>.</li>
       <li>Una de la pirámide con la <strong>carta de arriba del descarte</strong>.</li>
-      <li>La carta que acabas de levantar del mazo con la <strong>que había debajo en el descarte</strong>.</li>
+      <li>La carta recién levantada del mazo con la <strong>que tenía debajo en el descarte</strong>.</li>
     </ul>
     <div class="note warn">
       <b>Ojo</b>
-      <p>Solo está en juego la carta <strong>superior</strong> del descarte. Lo que queda enterrado no vuelve hasta la siguiente pasada.</p>
+      <p>Salvo ese caso, solo está en juego la carta <strong>superior</strong> del descarte. Las de debajo no vuelven hasta la siguiente pasada.</p>
     </div>
   </section>
 
   <section id="pi-mazo">
     <h3 class="sec">Mazo y descarte</h3>
     <p>Cuando no encuentres jugada, levanta una carta del mazo y ponla en el descarte. Puedes emparejarla enseguida o dejarla ahí.</p>
-    <p>Al agotarse el mazo, recoge el descarte sin barajar y vuelve a empezar. Lo habitual son <strong>3 pasadas</strong> en total.</p>
+    <p>Al agotarse el mazo, <strong>da la vuelta al descarte</strong> sin barajar: conserva el orden y es el nuevo mazo. Lo habitual son <strong>3 pasadas</strong> en total.</p>
     <div class="note">
       <b>Dificultad</b>
-      <p>Con <strong>una sola pasada</strong> este solitario se gana muy pocas veces: es la versión dura. Con <strong>pasadas ilimitadas</strong> es bastante asequible. Decídelo antes de empezar y no lo cambies a mitad.</p>
+      <p>Con <strong>una sola pasada</strong> se gana muy pocas veces. Con <strong>pasadas ilimitadas</strong> es bastante asequible. Decídelo antes de empezar y no lo cambies a mitad.</p>
     </div>
   </section>
 
   <section id="pi-fin">
     <h3 class="sec">Ganar y perder</h3>
-    <p><strong>Ganas</strong> si retiras las 28 cartas de la pirámide. Lo que sobre en mazo y descarte da igual.</p>
-    <p><strong>Pierdes</strong> cuando se acaban las pasadas y todavía queda pirámide en pie. Una variante más exigente pide vaciar también mazo y descarte.</p>
+    <p><strong>Ganas</strong> al retirar las 28 cartas de la pirámide, aunque queden cartas en mazo y descarte.</p>
+    <p><strong>Pierdes</strong> si se acaban las pasadas con pirámide en pie. Variante más exigente: vaciar también mazo y descarte.</p>
   </section>
 
   <section id="pi-tips">
     <h3 class="sec">Estrategia</h3>
     <ul class="bul">
-      <li><strong>Mira antes de tocar.</strong> Recorre la pirámide y localiza las repetidas: si hay dos reinas y un solo as visible, el orden en que los gastes decide la partida.</li>
-      <li><strong>Prioriza lo que desbloquea dos.</strong> Una jugada que libera dos cartas nuevas vale más que una que libera una.</li>
-      <li><strong>Abre por los lados.</strong> Las esquinas se vacían antes y dan acceso al centro, que es donde siempre se atasca.</li>
-      <li><strong>No quemes reyes sin motivo.</strong> Retirarlos es gratis, pero hazlo cuando estorben: mientras siguen puestos solo molestan a lo que tapan.</li>
-      <li><strong>Guarda el descarte.</strong> Si la carta de arriba te sirve más adelante, a veces conviene no gastarla y seguir levantando.</li>
+      <li><strong>Mira antes de tocar.</strong> Localiza las repetidas: con dos reinas y un solo as visible, el orden en que los gastes decide la partida.</li>
+      <li><strong>Prioriza lo que desbloquea dos.</strong> Liberar dos cartas vale más que liberar una.</li>
+      <li><strong>Abre por los lados.</strong> Las esquinas se vacían antes y dan acceso al centro, que es donde se atasca.</li>
+      <li><strong>No quemes reyes sin motivo.</strong> Retirarlos es gratis; hazlo cuando estorben a lo que tapan.</li>
+      <li><strong>Guarda el descarte.</strong> Si la carta de arriba te servirá luego, a veces conviene no gastarla y seguir levantando.</li>
     </ul>
   </section>
 </div>
@@ -1123,7 +1117,7 @@ tr:last-child td{border-bottom:0}
 
     <div class="rblock">
       <h3>Cuando se acaba el mazo</h3>
-      <p>A la <strong>sexta ronda</strong> el mazo se vacía. Desde ahí <strong>no hay carta boca arriba y no se roba más</strong>: se siguen jugando rondas igual, pero las manos ya solo bajan. El reparto acaba cuando alguien juega su última carta.</p>
+      <p>Al final de la <strong>sexta ronda</strong> se roba la última carta del mazo. Desde ahí <strong>no hay carta boca arriba ni se roba</strong>; las rondas siguen igual hasta que alguien juega su última carta.</p>
     </div>
 
     <div class="rblock">
@@ -1144,9 +1138,9 @@ tr:last-child td{border-bottom:0}
 
   <section id="cr-prep">
     <h3 class="sec">El reparto</h3>
-    <p class="sub">La partida son varios <strong>repartos</strong>, y cada reparto son varias <strong>rondas</strong>. Cada reparto se monta en cinco pasos, en este orden:</p>
+    <p class="sub">La partida son varios <strong>repartos</strong>; cada reparto, varias <strong>rondas</strong>. Cada reparto se monta así:</p>
     <ol class="steps">
-      <li>Baraja y da <strong>12 cartas</strong> a cada jugador. Puedes reordenarlas; se mantienen ocultas.</li>
+      <li>Baraja y da <strong>12 cartas</strong> a cada jugador, ocultas. Puedes reordenarlas.</li>
       <li>Aparta <strong>4 cartas boca abajo</strong>. No se usan en ese reparto.</li>
       <li>El resto, boca abajo, forma el <strong>mazo de robo</strong>.</li>
       <li>Descubre <strong>1 carta boca arriba</strong> junto al mazo.</li>
@@ -1159,22 +1153,22 @@ tr:last-child td{border-bottom:0}
     </div>
     <div class="note">
       <b>Con una baraja francesa</b>
-      <p>Quita ases, jotas y reyes. Te quedan del <strong>2 al 10</strong> y las cuatro <strong>damas</strong> como carta alta. Los palos dan igual: solo cuenta el número.</p>
+      <p>Quita ases, jotas y reyes: quedan del <strong>2 al 10</strong> y las <strong>damas</strong> como carta alta. Los palos dan igual.</p>
     </div>
   </section>
 
   <section id="cr-empieza">
     <h3 class="sec">Quién empieza</h3>
     <ul class="bul">
-      <li><strong>Primer reparto:</strong> empieza quien tenga más hambre. Lo dice el reglamento, en serio.</li>
+      <li><strong>Primer reparto:</strong> empieza quien tenga más hambre (lo dice el reglamento).</li>
       <li><strong>Repartos siguientes:</strong> empieza quien vaya <strong>peor de puntos</strong>. Si van empatados, el que <strong>no</strong> empezó el reparto anterior.</li>
     </ul>
   </section>
 
   <section id="cr-turno">
     <h3 class="sec">En tu turno</h3>
-    <p>O <strong>juegas una combinación</strong> o <strong>pasas</strong>. No hay más opciones.</p>
-    <p>Quien abre la ronda puede jugar <strong>cualquier</strong> combinación. A partir de ahí, cada jugada debe ser <strong>igual o más fuerte</strong> que la anterior.</p>
+    <p>O <strong>juegas una combinación</strong> o <strong>pasas</strong>.</p>
+    <p>Quien abre la ronda juega <strong>cualquier</strong> combinación. Después, cada jugada debe ser <strong>igual o más fuerte</strong> que la anterior.</p>
     <h4>Combinaciones estándar</h4>
     <div class="scrollx">
       <table>
@@ -1199,40 +1193,36 @@ tr:last-child td{border-bottom:0}
     </div>
     <div class="note warn">
       <b>Las damas no encadenan</b>
-      <p>La dama <strong>no puede entrar ni en secuencias ni en escaleras</strong>. Solo se juega suelta, en pareja o dentro de un trío o un póker.</p>
+      <p>La dama <strong>no entra en secuencias ni escaleras</strong>: solo suelta, en pareja, en trío o en póker.</p>
     </div>
   </section>
 
   <section id="cr-fuerza">
     <h3 class="sec">Qué gana a qué</h3>
     <h4>Una combinación estándar</h4>
-    <p>Se puede jugar si cumple <strong>las dos cosas</strong>:</p>
-    <ul class="bul">
-      <li>Es del <strong>mismo tipo y la misma longitud</strong> que la anterior.</li>
-      <li>Sus cartas son de rango <strong>igual o superior</strong>.</li>
-    </ul>
+    <p>Debe ser del <strong>mismo tipo y longitud</strong> que la anterior, con rango <strong>igual o superior</strong>.</p>
     <div class="note">
       <b>Igualar vale</b>
-      <p>No hace falta superar: una pareja de sietes responde a otra pareja de sietes y sigue la ronda. Esto es lo que más despista al empezar.</p>
+      <p>No hace falta superar: una pareja de sietes responde a otra pareja de sietes. Es lo que más despista al empezar.</p>
     </div>
     <h4>Una combinación especial</h4>
-    <p>Se puede jugar si cumple <strong>alguna</strong> de estas tres:</p>
+    <p>Se puede jugar si se cumple <strong>alguna</strong> de estas tres:</p>
     <ul class="bul">
-      <li>La combinación <strong>estándar</strong> anterior es <strong>una dama suelta o una pareja de damas</strong>.</li>
-      <li>Tiene la <strong>misma longitud</strong> que la especial anterior pero de <strong>rango superior</strong>.</li>
-      <li>Es <strong>más larga</strong> que la especial anterior.</li>
+      <li>La anterior es <strong>una dama suelta o una pareja de damas</strong>.</li>
+      <li>La anterior es una especial de <strong>la misma longitud</strong> y rango <strong>menor</strong>.</li>
+      <li>La anterior es una especial <strong>más corta</strong>: un póker pisa cualquier trío.</li>
     </ul>
     <div class="note warn">
       <b>Solo las damas se cortan</b>
-      <p>Un trío o un póker no pisan cualquier jugada: hace falta que la anterior sea exactamente una dama sola o dos damas. Por eso soltar una dama gana la ronda casi siempre… salvo que el rival guarde un trío.</p>
+      <p>Un trío o un póker solo entran sobre una dama sola, dos damas u otra especial. Por eso una dama gana la ronda casi siempre… salvo que el rival guarde un trío.</p>
     </div>
   </section>
 
   <section id="cr-ronda">
     <h3 class="sec">Fin de ronda y robo</h3>
-    <p>Una ronda puede acabar de dos maneras.</p>
+    <p>Una ronda acaba de dos maneras.</p>
     <h4>1 · Alguien pasa</h4>
-    <p>Pasar termina la ronda <strong>de inmediato</strong>. Se retiran todas las cartas jugadas y cada jugador roba una carta:</p>
+    <p>La ronda termina <strong>de inmediato</strong>. Se retiran las cartas jugadas y cada jugador roba una:</p>
     <ol class="steps">
       <li>El que <strong>no</strong> pasó elige entre la carta boca arriba y la de arriba del mazo.</li>
       <li>El que pasó se lleva <strong>la que queda</strong>.</li>
@@ -1240,49 +1230,48 @@ tr:last-child td{border-bottom:0}
     </ol>
     <div class="note">
       <b>Si el mazo se agota</b>
-      <p>No se pone carta boca arriba y <strong>no se roba más</strong> durante lo que quede de reparto. Está detallado abajo: <a href="#cr-mazo"><strong>cuando se acaba el mazo</strong></a>.</p>
+      <p>Sin mazo no hay carta boca arriba ni robo. Detalle abajo: <a href="#cr-mazo"><strong>cuando se acaba el mazo</strong></a>.</p>
     </div>
     <h4>2 · Alguien juega su última carta</h4>
     <p>Gana <strong>1 punto</strong> y empieza un reparto nuevo inmediatamente. El primero en llegar a <strong>3 puntos</strong> gana la partida.</p>
     <div class="note warn">
       <b>El truco del juego</b>
-      <p>Ganar rondas te devuelve cartas a la mano. Vaciarla no va de ganar mucho, va de soltar combinaciones largas.</p>
+      <p>Mientras hay mazo, los dos roban al acabar cada ronda: ganarla solo te deja elegir. Vaciar la mano no va de ganar rondas, va de soltar combinaciones largas.</p>
     </div>
   </section>
 
   <section id="cr-mazo">
     <h3 class="sec">Cuando se acaba el mazo</h3>
-    <p class="sub">Pasa en todos los repartos que duran un poco, así que conviene verlo venir. El mazo da para <strong>seis rondas</strong> exactas y luego el reparto sigue, pero en seco.</p>
+    <p class="sub">El mazo da para <strong>seis rondas</strong>. Después el reparto sigue, pero sin robo.</p>
 
     <h4>Cuántas rondas aguanta</h4>
-    <p>De las 40 cartas, 24 van a las manos, 4 se apartan y 1 se descubre boca arriba: en el mazo quedan <strong>11</strong>. Cada fin de ronda se gastan <strong>dos</strong>: la que roba uno de los dos del mazo (el otro coge la que está boca arriba) y la que se descubre después.</p>
+    <p>De las 40 cartas, 24 van a las manos, 4 se apartan y 1 se descubre: en el mazo quedan <strong>11</strong>. Cada fin de ronda se gastan <strong>dos</strong>: la que se roba del mazo (el otro coge la boca arriba) y la que se descubre después.</p>
     <div class="order">
       <i>mazo</i><span>11</span><span>9</span><span>7</span><span>5</span><span>3</span><span>1</span><span class="hi">0</span>
     </div>
-    <p>En la <strong>sexta ronda</strong> solo queda una carta en el mazo: entre ella y la que está boca arriba se completa el último robo de los dos jugadores, y ya <strong>no hay carta que descubrir</strong>. Cada jugador ha metido <strong>6 cartas</strong> en la mano a lo largo del reparto.</p>
+    <p>En la <strong>sexta ronda</strong> queda una sola carta en el mazo: con ella y la boca arriba roban los dos, y ya <strong>no hay carta que descubrir</strong>. Cada jugador ha robado <strong>6 cartas</strong> en el reparto.</p>
 
     <h4>Y a partir de ahí</h4>
     <ol class="steps">
-      <li><strong>No se roba.</strong> Las rondas acaban igual —alguien pasa— pero después no se coge nada y no se descubre ninguna carta.</li>
-      <li><strong>Todo lo demás sigue idéntico.</strong> Quien gana la ronda abre la siguiente, y se responde con las mismas reglas de tipo, longitud y rango.</li>
-      <li><strong>Las manos ya solo bajan.</strong> Mientras había mazo podías recuperar cartas; ahora cada combinación que sueltas es terreno ganado.</li>
-      <li><strong>El reparto acaba de una sola manera:</strong> cuando alguien juega su última carta. Se lleva <strong>1 punto</strong> y se reparte de nuevo, barajando las 40 otra vez.</li>
+      <li><strong>No se roba</strong> ni se descubre carta al acabar las rondas: las manos ya solo bajan.</li>
+      <li><strong>Todo lo demás sigue igual.</strong> Quien gana la ronda abre la siguiente, y se responde con las mismas reglas.</li>
+      <li><strong>El reparto acaba</strong> cuando alguien juega su última carta: <strong>1 punto</strong> y se reparte de nuevo con las 40 barajadas.</li>
     </ol>
     <div class="note warn">
       <b>Lo que despista</b>
-      <p>Que se acabe el mazo <strong>no acaba el reparto</strong> ni lo empata: se juega hasta que una mano se queda vacía, aunque queden muchas rondas por delante. Y no hay bloqueo posible: el que no pueda responder pasa, la ronda se cierra y la abre el otro.</p>
+      <p>Que se acabe el mazo <strong>no acaba ni empata el reparto</strong>. Tampoco hay bloqueo: quien no puede responder pasa, y la ronda la abre el otro.</p>
     </div>
     <div class="note">
-      <b>Si os quedara una carta boca arriba sin mazo</b>
-      <p>Con el reparto estándar no ocurre: 11 es impar, así que la última del mazo se va junto con la de boca arriba. Si jugáis con otro número de cartas apartadas y se os desemparejan, lo coherente es que <strong>el que no pasó se lleve la carta boca arriba y el otro se quede sin robar</strong>, y de ahí en adelante en seco. Esto es regla de la casa, no del reglamento.</p>
+      <b>Regla de la casa: carta boca arriba sin mazo</b>
+      <p>Con el reparto estándar no pasa (11 es impar). Si apartáis otro número de cartas y queda una boca arriba sin mazo, <strong>el que no pasó se la lleva y el otro no roba</strong>; de ahí en adelante, sin robo.</p>
     </div>
 
     <h4>Cómo cambia el juego</h4>
     <ul class="bul">
-      <li><strong>Antes del corte, acumula.</strong> Ganar rondas te da cartas y además te deja elegir la mejor de las dos. Las seis primeras rondas son las que te montan la mano.</li>
-      <li><strong>Guarda una jugada larga para el final.</strong> Una secuencia o una escalera larga en seco vacía media mano de golpe, y el rival ya no repone.</li>
-      <li><strong>Cuenta lo que le queda.</strong> Sin mazo, las cartas del rival son un número cerrado: lo que ha robado menos lo que ha jugado. Es la parte del reparto donde de verdad se puede calcular.</li>
-      <li><strong>Las damas valen más en seco.</strong> Cerrar una ronda con una dama te devuelve la apertura sin coste, y el rival ya no puede robar el trío que le faltaba.</li>
+      <li><strong>Antes del corte, acumula.</strong> Ganar rondas te deja elegir la mejor de las dos cartas: las seis primeras rondas te montan la mano.</li>
+      <li><strong>Guarda una jugada larga para el final.</strong> Una secuencia o escalera larga sin mazo vacía media mano de golpe, y el rival ya no repone.</li>
+      <li><strong>Cuenta lo que le queda.</strong> Sin mazo, la mano del rival es un número cerrado: sus 12 más lo robado, menos lo jugado.</li>
+      <li><strong>Las damas valen más sin mazo.</strong> Cerrar una ronda con una dama te da la apertura gratis, y el rival ya no puede robar el trío que le faltaba.</li>
     </ul>
   </section>
 
@@ -1322,9 +1311,9 @@ tr:last-child td{border-bottom:0}
       <h3>Cartas a repartir</h3>
       <ul class="rlist">
         <li><span class="lbl">A cada jugador</span><span style="margin-left:auto"><strong>13 cartas</strong></span></li>
-        <li><span class="lbl">Abre la partida</span><span class="seq"><b class="k" data-c="3s"></b></span></li>
+        <li><span class="lbl">Abre la primera partida</span><span class="seq"><b class="k" data-c="3s"></b></span></li>
       </ul>
-      <p class="sub" style="margin-top:10px">Y su primera jugada tiene que incluir esa carta. No hay mazo: se reparte todo.</p>
+      <p class="sub" style="margin-top:10px">Su primera jugada debe incluir esa carta. Con 4 jugadores se reparte toda la baraja; con 2 o 3, el resto se deja fuera.</p>
     </div>
 
     <div class="rblock">
@@ -1335,12 +1324,12 @@ tr:last-child td{border-bottom:0}
         <li><span class="lbl">Trío</span><span class="seq"><b class="k" data-c="7s"></b><b class="k" data-c="7c"></b><b class="k" data-c="7h"></b></span></li>
         <li><span class="lbl">Escalera</span><span class="seq"><b class="k" data-c="6c"></b><b class="k" data-c="7d"></b><b class="k" data-c="8s"></b></span></li>
       </ul>
-      <p class="sub" style="margin-top:10px">También póker (4 iguales) y escalera de parejas (3+ parejas seguidas). Responder pide mismo tipo, misma longitud y rango mayor.</p>
+      <p class="sub" style="margin-top:10px">También póker (4 iguales) y escalera de parejas (3+ parejas seguidas). Para responder: mismo tipo, misma longitud y rango mayor.</p>
     </div>
 
     <div class="rblock">
       <h3>Cómo se gana</h3>
-      <p>El primero que se queda sin cartas gana; el último que quede con cartas pierde. Los demás se reparten los puestos de en medio.</p>
+      <p>El primero que se queda sin cartas gana; el último que quede con cartas pierde.</p>
     </div>
   </div>
 
@@ -1355,7 +1344,7 @@ tr:last-child td{border-bottom:0}
 
   <section id="tl-orden">
     <h3 class="sec">Orden de las cartas</h3>
-    <p class="sub">Lo primero que hay que interiorizar: el 2 no vale dos, vale más que el as.</p>
+    <p class="sub">Ojo: el 2 no vale dos, vale más que el as.</p>
     <div class="order">
       <span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>J</span><span>Q</span><span>K</span><span>A</span><span class="hi">2</span>
     </div>
@@ -1368,19 +1357,19 @@ tr:last-child td{border-bottom:0}
       <b class="k big" data-c="7h"></b>
       <em class="t" style="font-size:.72rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase">mayor</em>
     </div>
-    <p>Entre dos cartas del mismo número gana la del palo más alto. La carta más fuerte de la baraja es el <span class="seq"><b class="k" data-c="2h"></b></span> y la más débil el <span class="seq"><b class="k" data-c="3s"></b></span>.</p>
+    <p>Entre dos cartas del mismo rango gana la del palo más alto. La más fuerte es el <span class="seq"><b class="k" data-c="2h"></b></span> y la más débil el <span class="seq"><b class="k" data-c="3s"></b></span>.</p>
   </section>
 
   <section id="tl-prep">
     <h3 class="sec">Preparación</h3>
     <ol class="steps">
-      <li>Reparte <strong>13 cartas</strong> a cada jugador. Con 4 jugadores se usa la baraja entera.</li>
-      <li>En la primera partida abre quien tenga el <strong>3 de picas</strong>, y <strong>su jugada debe incluir esa carta</strong>: suelta, en pareja, en escalera, donde sea.</li>
-      <li>En las siguientes partidas abre el ganador de la anterior, con lo que quiera.</li>
+      <li>Reparte <strong>13 cartas</strong> a cada jugador. Con 4 se usa la baraja entera; con 2 o 3, el resto se deja fuera.</li>
+      <li>En la primera partida abre quien tenga el <strong>3 de picas</strong>, y <strong>su jugada debe incluirlo</strong>: suelto, en pareja, en escalera…</li>
+      <li>En las siguientes abre el ganador de la anterior, con lo que quiera.</li>
     </ol>
     <div class="note">
       <b>Sentido de juego</b>
-      <p>Lo más extendido es jugar en sentido antihorario, aunque hay mesas que van al revés. Acordadlo antes de repartir: cambia bastante a quién le toca justo después de ti.</p>
+      <p>Lo más extendido es el sentido antihorario, aunque hay mesas que van al revés. Acordadlo antes de repartir.</p>
     </div>
   </section>
 
@@ -1391,9 +1380,9 @@ tr:last-child td{border-bottom:0}
         <thead><tr><th>Jugada</th><th>Qué es</th><th>Ejemplo</th></tr></thead>
         <tbody>
           <tr><td><strong>Individual</strong></td><td>Una carta</td><td><span class="seq"><b class="k" data-c="9h"></b></span></td></tr>
-          <tr><td><strong>Pareja</strong></td><td>2 del mismo número</td><td><span class="seq"><b class="k" data-c="Ks"></b><b class="k" data-c="Kd"></b></span></td></tr>
-          <tr><td><strong>Trío</strong></td><td>3 del mismo número</td><td><span class="seq"><b class="k" data-c="7s"></b><b class="k" data-c="7c"></b><b class="k" data-c="7h"></b></span></td></tr>
-          <tr><td><strong>Póker</strong></td><td>4 del mismo número</td><td><span class="seq"><b class="k" data-c="5s"></b><b class="k" data-c="5c"></b><b class="k" data-c="5d"></b><b class="k" data-c="5h"></b></span></td></tr>
+          <tr><td><strong>Pareja</strong></td><td>2 del mismo rango</td><td><span class="seq"><b class="k" data-c="Ks"></b><b class="k" data-c="Kd"></b></span></td></tr>
+          <tr><td><strong>Trío</strong></td><td>3 del mismo rango</td><td><span class="seq"><b class="k" data-c="7s"></b><b class="k" data-c="7c"></b><b class="k" data-c="7h"></b></span></td></tr>
+          <tr><td><strong>Póker</strong></td><td>4 del mismo rango</td><td><span class="seq"><b class="k" data-c="5s"></b><b class="k" data-c="5c"></b><b class="k" data-c="5d"></b><b class="k" data-c="5h"></b></span></td></tr>
           <tr><td><strong>Escalera</strong></td><td>3 o más seguidas, palos libres</td><td><span class="seq"><b class="k" data-c="6c"></b><b class="k" data-c="7d"></b><b class="k" data-c="8s"></b></span></td></tr>
           <tr><td><strong>Escalera de parejas</strong></td><td>3 o más parejas seguidas</td><td><span class="seq"><b class="k" data-c="4s"></b><b class="k" data-c="4c"></b><b class="k" data-c="5c"></b><b class="k" data-c="5h"></b><b class="k" data-c="6s"></b><b class="k" data-c="6d"></b></span></td></tr>
         </tbody>
@@ -1401,24 +1390,24 @@ tr:last-child td{border-bottom:0}
     </div>
     <div class="note warn">
       <b>El 2 no encadena</b>
-      <p>Los doses <strong>no pueden formar parte de escaleras</strong> ni de escaleras de parejas. La escalera más alta acaba en el as.</p>
+      <p>Los doses <strong>no entran en escaleras</strong> ni en escaleras de parejas. La escalera más alta acaba en el as.</p>
     </div>
   </section>
 
   <section id="tl-baza">
     <h3 class="sec">La baza</h3>
     <ol class="steps">
-      <li>Quien abre pone una jugada válida y fija la clase y la longitud para toda la baza.</li>
-      <li>Los demás, por turno, superan con <strong>la misma clase, la misma cantidad de cartas y rango más alto</strong>. Se compara la carta más alta; si empatan en número, manda el palo.</li>
-      <li>Quien no puede o no quiere, <strong>pasa</strong>, y queda fuera hasta el final de esa baza.</li>
-      <li>Cuando todos los demás pasan, el último que jugó gana la baza y abre una nueva con lo que quiera.</li>
+      <li>Quien abre pone una jugada válida, que fija el tipo y la longitud de toda la baza.</li>
+      <li>Los demás, por turno, responden con <strong>el mismo tipo, la misma cantidad de cartas y rango más alto</strong>. Se compara la carta más alta; si empatan en rango, manda el palo.</li>
+      <li>Quien no puede o no quiere, <strong>pasa</strong> y queda fuera hasta el final de esa baza.</li>
+      <li>Cuando todos los demás pasan, el último que jugó gana la baza y abre otra con lo que quiera.</li>
     </ol>
-    <p class="sub">Alguien abre con una escalera de tres: solo valen escaleras de <strong>exactamente tres</strong> cartas que empiecen más arriba. Una de cuatro no sirve.</p>
+    <p class="sub">Si se abre con una escalera de tres, solo valen escaleras de <strong>exactamente tres</strong> cartas más altas. Una de cuatro no sirve.</p>
   </section>
 
   <section id="tl-cortes">
     <h3 class="sec">Cortes contra los doses</h3>
-    <p>Los doses son casi imbatibles jugando normal, así que existen jugadas que los matan fuera de la escalada. En vietnamita, <em class="t">chặt</em>.</p>
+    <p>Los doses son casi imbatibles, así que hay jugadas que los matan saltándose la escalada (en vietnamita, <em class="t">chặt</em>).</p>
     <div class="scrollx">
       <table>
         <thead><tr><th>Corte</th><th>Puede matar</th></tr></thead>
@@ -1429,21 +1418,20 @@ tr:last-child td{border-bottom:0}
         </tbody>
       </table>
     </div>
-    <p>Un corte se puede cortar a su vez con otro corte superior según la misma tabla. Fuera de eso, el corte gana la baza.</p>
+    <p>Un corte puede cortarse a su vez con otro superior según la misma tabla. Si nadie lo corta, gana la baza.</p>
     <div class="note">
       <b>Variantes frecuentes</b>
-      <p>Hay mesas donde cinco parejas consecutivas matan un trío de doses, y otras donde los cortes directamente no existen. Igual que el sentido de juego: se pacta antes.</p>
+      <p>En algunas mesas cinco parejas consecutivas matan un trío de doses; en otras no hay cortes. Se pacta antes, como el sentido de juego.</p>
     </div>
   </section>
 
   <section id="tl-fin">
     <h3 class="sec">Fin de la partida</h3>
-    <p>El primero que se queda sin cartas <strong>gana</strong>. El resto sigue jugando para repartirse el segundo y el tercer puesto; el último que quede con cartas pierde.</p>
+    <p>El primero que se queda sin cartas <strong>gana</strong>. Los demás siguen jugando por los puestos siguientes; el último que quede con cartas pierde.</p>
     <h4>Reglas opcionales</h4>
     <ul class="bul">
       <li><strong>Victoria instantánea.</strong> Enseñar la mano nada más repartir y ganar de golpe con cuatro doses, seis parejas o una escalera corrida del 3 al as.</li>
       <li><strong>Penalizaciones.</strong> Quedarte con doses en la mano al final cuesta puntos extra.</li>
-      <li><strong>Con 2 o 3 jugadores.</strong> Se reparten igualmente 13 cartas a cada uno y el resto de la baraja se deja fuera.</li>
     </ul>
   </section>
 </div>
@@ -1465,7 +1453,7 @@ tr:last-child td{border-bottom:0}
         <li><span class="lbl">Antes de empezar</span><span style="margin-left:auto"><strong>cada uno destapa 2</strong></span></li>
         <li><span class="lbl">El resto</span><span style="margin-left:auto">mazo, y una carta al descarte</span></li>
       </ul>
-      <p class="sub" style="margin-top:10px">Las cuatro que siguen tapadas no se miran: no sabes lo que tienes hasta que las cambias o las destapas.</p>
+      <p class="sub" style="margin-top:10px">Las otras cuatro siguen tapadas y no se miran.</p>
     </div>
 
     <div class="rblock">
@@ -1473,17 +1461,17 @@ tr:last-child td{border-bottom:0}
       <div class="order" style="margin:.2em 0 0">
         <span class="hi">K<em>0</em></span><span class="hi">2<em>−2</em></span><span>A<em>1</em></span><span>3–10<em>su número</em></span><span>J Q<em>10</em></span>
       </div>
-      <p class="sub" style="margin-top:10px">Y dos cartas del mismo número en <strong>la misma columna se anulan</strong>: cero las dos.</p>
+      <p class="sub" style="margin-top:10px">Dos cartas del mismo rango en <strong>la misma columna se anulan</strong>: la columna vale 0.</p>
     </div>
 
     <div class="rblock">
       <h3>Tu turno</h3>
-      <p>Roba <strong>la tapada del mazo</strong> o <strong>la de arriba del descarte</strong>, y cámbiala por cualquiera de tus seis: la que sacas se va al descarte boca arriba. Si la robaste del mazo puedes también tirarla sin usarla y <strong>destapar una de las tuyas</strong>.</p>
+      <p>Roba <strong>del mazo</strong> o <strong>del descarte</strong> y cámbiala por cualquiera de tus seis; la que sacas va al descarte. Si robaste del mazo, también puedes tirarla y <strong>destapar una de las tuyas</strong>.</p>
     </div>
 
     <div class="rblock">
       <h3>Cómo se gana</h3>
-      <p>La ronda acaba cuando alguien tiene <strong>las seis boca arriba</strong>; los demás juegan un último turno. Se juegan <strong>9 rondas</strong> («hoyos») y gana quien <strong>menos suma</strong>, como en el golf de verdad.</p>
+      <p>La ronda acaba cuando alguien tiene <strong>las seis boca arriba</strong>; los demás juegan un último turno. Se juegan <strong>9 rondas</strong> («hoyos») y gana quien <strong>menos suma</strong>.</p>
     </div>
   </div>
 
@@ -1501,9 +1489,9 @@ tr:last-child td{border-bottom:0}
     <p class="sub">Con 2–4 jugadores basta una baraja de 52. De 5 en adelante, junta dos barajas.</p>
     <ol class="steps">
       <li>Reparte <strong>6 cartas boca abajo</strong> a cada uno. Cada jugador las coloca delante en <strong>dos filas de tres</strong>, sin mirarlas.</li>
-      <li>El resto de la baraja va al centro boca abajo (el <strong>mazo</strong>) y se voltea la primera carta al lado para abrir el <strong>descarte</strong>.</li>
-      <li>Cada jugador <strong>destapa dos</strong> de sus seis, las que quiera, y las deja boca arriba en su sitio.</li>
-      <li>Empieza el jugador a la izquierda del que reparte y se sigue en el sentido de las agujas del reloj.</li>
+      <li>El resto va al centro boca abajo (el <strong>mazo</strong>); se vuelve su primera carta al lado para abrir el <strong>descarte</strong>.</li>
+      <li>Cada jugador <strong>destapa dos</strong> de sus seis, las que quiera, sin moverlas.</li>
+      <li>Empieza el de la izquierda del que reparte y se sigue en el sentido de las agujas del reloj.</li>
     </ol>
     <div class="grid6">
       <div class="row"><b class="k" data-c="Kd"></b><b class="dn"></b><b class="dn"></b></div>
@@ -1512,7 +1500,7 @@ tr:last-child td{border-bottom:0}
     </div>
     <div class="note">
       <b>Las cartas no se mueven de sitio</b>
-      <p>Cada hueco de la rejilla es fijo. Cuando cambias una carta, la nueva entra <strong>en el mismo hueco</strong> boca arriba: por eso conviene mirar en qué columna la metes.</p>
+      <p>Cada hueco es fijo: la carta nueva entra boca arriba <strong>en el hueco de la que sale</strong>. Mira bien en qué columna la metes.</p>
     </div>
   </section>
 
@@ -1523,7 +1511,7 @@ tr:last-child td{border-bottom:0}
         <thead><tr><th>Carta</th><th class="num">Puntos</th><th>Detalle</th></tr></thead>
         <tbody>
           <tr><td><span class="seq"><b class="k" data-c="Ks"></b></span> <strong>Rey</strong></td><td class="num"><strong>0</strong></td><td>La mejor carta del juego</td></tr>
-          <tr><td><span class="seq"><b class="k" data-c="2h"></b></span> <strong>Dos</strong></td><td class="num"><strong>−2</strong></td><td>Resta; mejor aún si te salen dos</td></tr>
+          <tr><td><span class="seq"><b class="k" data-c="2h"></b></span> <strong>Dos</strong></td><td class="num"><strong>−2</strong></td><td>Resta</td></tr>
           <tr><td><span class="seq"><b class="k" data-c="Ad"></b></span> <strong>As</strong></td><td class="num">1</td><td></td></tr>
           <tr><td><strong>3 al 10</strong></td><td class="num">3–10</td><td>Su propio número</td></tr>
           <tr><td><span class="seq"><b class="k" data-c="Jc"></b></span> <strong>J y Q</strong></td><td class="num">10</td><td>Las peores, junto al 10</td></tr>
@@ -1532,7 +1520,7 @@ tr:last-child td{border-bottom:0}
       </table>
     </div>
     <h4>Parejas en columna</h4>
-    <p>Si las <strong>dos cartas de una misma columna</strong> tienen el mismo número, la columna vale <strong>cero</strong>: las dos se anulan, valgan lo que valgan por separado.</p>
+    <p>Si las <strong>dos cartas de una columna</strong> son del mismo rango (dos 7, dos J…), la columna vale <strong>0</strong>, valgan lo que valgan por separado.</p>
     <div class="grid6">
       <div class="row"><b class="k" data-c="7h"></b><b class="k" data-c="Ks"></b><b class="k" data-c="2d"></b></div>
       <div class="row"><b class="k" data-c="7s"></b><b class="k" data-c="9c"></b><b class="k" data-c="Qs"></b></div>
@@ -1540,53 +1528,53 @@ tr:last-child td{border-bottom:0}
     </div>
     <div class="note warn">
       <b>Dos reyes no valen −0</b>
-      <p>Una pareja de reyes ya sumaba cero, así que anularla no gana nada. Y una pareja de doses <strong>pierde</strong> los −4: si te salen dos doses, ponlos en columnas distintas.</p>
+      <p>Una pareja de reyes ya sumaba 0: anularla no gana nada. Una pareja de doses <strong>pierde</strong> los −4: ponlos en columnas distintas.</p>
     </div>
   </section>
 
   <section id="gf-turno">
     <h3 class="sec">El turno</h3>
-    <p class="sub">En tu turno haces una sola cosa, y siempre acaba con una carta boca arriba en el descarte.</p>
+    <p class="sub">Tu turno siempre acaba con una carta boca arriba en el descarte.</p>
     <ol class="steps">
       <li><strong>Roba una carta</strong>: la tapada de arriba del mazo o la de arriba del descarte.</li>
-      <li><strong>Cámbiala</strong> por cualquiera de tus seis cartas, tapada o destapada. La carta que sacas de tu rejilla se va al descarte boca arriba, y la nueva se queda en ese hueco boca arriba.</li>
-      <li><strong>O tírala</strong>, si la robaste del mazo: la pones en el descarte y, en vez de cambiar nada, <strong>destapas una de tus cartas tapadas</strong>.</li>
+      <li><strong>Cámbiala</strong> por cualquiera de tus seis, tapada o destapada. La nueva queda boca arriba en ese hueco; la que sale va al descarte.</li>
+      <li><strong>O tírala</strong> al descarte, solo si la robaste del mazo, y <strong>destapa una de tus cartas tapadas</strong>.</li>
     </ol>
     <div class="note warn">
       <b>Del descarte, obligado a usarla</b>
-      <p>La carta del descarte <strong>no se puede tirar de vuelta</strong>. Si la coges, tienes que meterla en tu rejilla. Tirar y destapar solo vale con la carta del mazo.</p>
+      <p>La carta del descarte <strong>no se puede tirar de vuelta</strong>: si la coges, va a tu rejilla.</p>
     </div>
     <ol class="play">
       <li class="hd">Turno de Ana</li>
       <li><span class="who">Ana</span><span class="seq"><b class="k" data-c="Kh"></b></span><span class="why">roba del mazo</span></li>
-      <li><span class="who">Ana</span><span class="seq"><b class="k" data-c="Qs"></b></span><span class="why">saca su dama y tapa el hueco con el rey</span></li>
+      <li><span class="who">Ana</span><span class="seq"><b class="k" data-c="Qs"></b></span><span class="why">cambia su dama por el rey</span></li>
       <li class="hd">Turno de Bru · la dama está arriba del descarte</li>
       <li><span class="who">Bru</span><span class="seq"><b class="k" data-c="Qd"></b></span><span class="why">ya tiene una Q: la coge y hace columna</span></li>
       <li class="hd">La columna de damas de Bru vale 0</li>
     </ol>
     <div class="note">
       <b>Si se acaba el mazo</b>
-      <p>Coge el descarte menos su carta de arriba, barájalo y forma un mazo nuevo. La carta de arriba se queda como descarte.</p>
+      <p>Baraja el descarte, menos su carta de arriba, y forma un mazo nuevo.</p>
     </div>
   </section>
 
   <section id="gf-cierre">
     <h3 class="sec">Cierre de la ronda</h3>
     <ol class="steps">
-      <li>En cuanto un jugador tiene <strong>las seis cartas boca arriba</strong>, la ronda entra en su último giro.</li>
-      <li><strong>Cada uno de los demás juega un turno más</strong>, uno solo.</li>
-      <li>Después todo el mundo <strong>destapa lo que le quede tapado</strong> y se cuenta.</li>
+      <li>Cuando un jugador tiene <strong>las seis cartas boca arriba</strong>, cierra la ronda.</li>
+      <li><strong>Cada uno de los demás juega un último turno</strong>; quien cerró no vuelve a jugar.</li>
+      <li>Todos <strong>destapan lo que les quede</strong> y se cuenta.</li>
     </ol>
     <div class="note warn">
       <b>Cerrar rápido es un riesgo</b>
-      <p>Quien cierra corta el juego de los demás, pero también <strong>se queda con lo que tenga</strong>: si cierras con un 10 y una J a la vista, los demás tienen un turno para arreglar su rejilla y tú ninguno.</p>
+      <p>Quien cierra <strong>se queda con lo que tiene</strong>: si cierras con un 10 y una J a la vista, los demás aún tienen un turno para mejorar y tú no.</p>
     </div>
-    <p>Hay mesas que juegan una variante más dura: quien cierra <strong>tiene que ir en cabeza</strong> o le doblan sus puntos de la ronda. Se pacta antes de la primera.</p>
+    <p>Variante más dura, a pactar antes: quien cierra <strong>tiene que ir en cabeza</strong> o se le doblan los puntos de la ronda.</p>
   </section>
 
   <section id="gf-punt">
     <h3 class="sec">Recuento y las nueve rondas</h3>
-    <p>Cada jugador suma sus seis cartas columna por columna, anulando las parejas. Se apunta en una tabla de <strong>nueve rondas</strong>, igual que la tarjeta de un campo de golf.</p>
+    <p>Cada jugador suma sus columnas, anulando las parejas, y lo apunta en una tabla de <strong>nueve rondas</strong>, como la tarjeta del golf.</p>
     <div class="scrollx">
       <table>
         <thead><tr><th>Hoyo</th><th class="num">Ana</th><th class="num">Bru</th><th class="num">Cris</th></tr></thead>
@@ -1598,16 +1586,16 @@ tr:last-child td{border-bottom:0}
         </tbody>
       </table>
     </div>
-    <p>Gana el total <strong>más bajo</strong> de los nueve hoyos. Se pueden jugar 18 si hay tiempo, o cortar en 9 sin más.</p>
+    <p>Gana el total <strong>más bajo</strong> tras nueve hoyos (o 18, si lo pactáis).</p>
     <div class="note">
       <b>Empates</b>
-      <p>Si dos jugadores acaban igualados, se juega un hoyo de desempate solo entre ellos.</p>
+      <p>Los empatados juegan un hoyo más solo entre ellos.</p>
     </div>
   </section>
 
   <section id="gf-var">
     <h3 class="sec">Variantes</h3>
-    <p class="sub">El Golf se juega con 4, 6 o 9 cartas. El motor es el mismo; cambia la rejilla y lo que se anula.</p>
+    <p class="sub">También se juega con 4 o 9 cartas: cambian la rejilla y lo que se anula.</p>
     <div class="scrollx">
       <table>
         <thead><tr><th>Versión</th><th>Rejilla</th><th>Qué se anula</th></tr></thead>
@@ -1621,13 +1609,13 @@ tr:last-child td{border-bottom:0}
     <h4>Otras reglas de la casa</h4>
     <ul class="bul">
       <li><strong>Comodines a −2.</strong> Se añaden dos comodines a la baraja y valen −2, como el dos.</li>
-      <li><strong>Reyes a −1.</strong> Algunas mesas les dan −1 en vez de 0, para premiar al que los guarda.</li>
-      <li><strong>Sin tirar y destapar.</strong> Versión estricta: la carta robada siempre entra en la rejilla; nunca se destapa a pelo.</li>
+      <li><strong>Reyes a −1.</strong> Valen −1 en vez de 0.</li>
+      <li><strong>Sin tirar y destapar.</strong> La carta robada siempre entra en la rejilla.</li>
       <li><strong>Filas además de columnas.</strong> En el de 6, tres iguales en una fila también valen cero.</li>
     </ul>
     <div class="note">
       <b>Ojo, hay otro «Golf»</b>
-      <p>Existe además un <strong>solitario</strong> llamado Golf, de un solo jugador, que no tiene nada que ver con esto. Estas reglas son las del juego de rejilla, el que se juega en mesa con varios.</p>
+      <p>Hay un <strong>solitario</strong> llamado Golf que no tiene nada que ver: esta ficha es el juego de rejilla para varios.</p>
     </div>
   </section>
 </div>
@@ -1656,19 +1644,19 @@ tr:last-child td{border-bottom:0}
         <li><span class="lbl">Cada corazón</span><span style="margin-left:auto"><strong>1 punto</strong></span><span class="seq" style="margin-left:12px"><b class="k" data-c="Ah"></b></span></li>
         <li><span class="lbl">La dama de picas</span><span style="margin-left:auto"><strong>13 puntos</strong></span><span class="seq" style="margin-left:12px"><b class="k" data-c="Qs"></b></span></li>
       </ul>
-      <p class="sub" style="margin-top:10px">En cada mano se reparten exactamente <strong>26 puntos</strong>. Y los puntos son malos: se trata de no cargar con ellos.</p>
+      <p class="sub" style="margin-top:10px">Hay <strong>26 puntos</strong> en cada mano, y los puntos son malos: evita llevártelos.</p>
     </div>
 
     <div class="rblock">
       <h3>Las tres reglas de la baza</h3>
       <p><strong>1.</strong> Si tienes el palo de salida, <strong>tienes que servirlo</strong>.<br>
-         <strong>2.</strong> En la <strong>primera baza</strong> no se tiran corazones ni la dama de picas.<br>
+         <strong>2.</strong> En la <strong>primera baza</strong> no se tiran corazones ni la dama de picas (si solo tienes eso, sí).<br>
          <strong>3.</strong> No se puede <strong>abrir con corazones</strong> hasta que alguien los haya «roto» descartando uno.</p>
     </div>
 
     <div class="rblock">
       <h3>Cómo se gana</h3>
-      <p>La partida acaba cuando alguien llega a <strong>100 puntos</strong>, y gana quien <strong>menos tenga</strong> en ese momento. Salvo que hagas la <strong>luna</strong>: si te llevas los 26 puntos de la mano, se los comen los demás.</p>
+      <p>La partida acaba cuando alguien llega a <strong>100 puntos</strong>; gana quien <strong>menos tenga</strong>. Ojo a la <strong>luna</strong>: si te llevas los 26 puntos de una mano, se los comen los demás.</p>
     </div>
   </div>
 
@@ -1684,15 +1672,15 @@ tr:last-child td{border-bottom:0}
 
   <section id="hr-prep">
     <h3 class="sec">Preparación</h3>
-    <p class="sub">Cada jugador va por su cuenta: no hay parejas ni equipos, aunque medio juego consista en pasarle el marrón a otro.</p>
+    <p class="sub">Cada uno juega por su cuenta: no hay parejas.</p>
     <ol class="steps">
       <li>Baraja de <strong>52 cartas</strong>. En cada palo el orden es el normal: <strong>2 la más baja, as la más alta</strong>.</li>
-      <li>Reparte de una en una hasta acabar la baraja. Con cuatro jugadores salen <strong>13 cartas</strong> a cada uno.</li>
-      <li>Antes de jugar, cada uno <strong>pasa tres cartas</strong> a otro jugador (mano siguiente).</li>
-      <li>Abre quien tenga el <strong>2 de tréboles</strong> y está obligado a jugarlo en la primera baza.</li>
+      <li>Reparte toda la baraja de una en una: con cuatro jugadores, <strong>13 cartas</strong> a cada uno.</li>
+      <li>Antes de jugar, cada uno <strong>pasa tres cartas</strong> a otro jugador (ver <a href="#hr-pase">el pase</a>).</li>
+      <li>Abre quien tenga el <strong>2 de tréboles</strong>, y tiene que jugarlo.</li>
     </ol>
     <h4>Si no sois cuatro</h4>
-    <p>Se quitan cartas de la baraja para que todos tengan las mismas, y abre el trébol más bajo que quede en juego.</p>
+    <p>Se quitan cartas para que todos tengan las mismas; abre el trébol más bajo que quede.</p>
     <div class="scrollx">
       <table>
         <thead><tr><th class="num">Jugadores</th><th>Cartas fuera</th><th class="num">En mano</th><th>Abre</th></tr></thead>
@@ -1706,13 +1694,13 @@ tr:last-child td{border-bottom:0}
     </div>
     <div class="note">
       <b>¿Solo dos?</b>
-      <p>Hay una variante de dos jugadores con su propia ficha: <a href="#/hearts2"><strong>Hearts a 2 jugadores</strong></a>. Cambia bastante — baraja recortada de 28 cartas y <strong>corazones al triunfo</strong> — así que no la juegues de memoria.</p>
+      <p>Tiene ficha propia: <a href="#/hearts2"><strong>Hearts a 2 jugadores</strong></a>. Cambia bastante: baraja de 28 cartas y <strong>corazones al triunfo</strong>.</p>
     </div>
   </section>
 
   <section id="hr-pase">
     <h3 class="sec">El pase de tres cartas</h3>
-    <p>Antes de la primera baza, cada jugador elige <strong>tres cartas de su mano</strong> y las pasa boca abajo. La dirección <strong>rota mano a mano</strong>:</p>
+    <p>Antes de la primera baza, cada jugador pasa <strong>tres cartas</strong> boca abajo. La dirección <strong>cambia en cada mano</strong>:</p>
     <div class="scrollx">
       <table>
         <thead><tr><th>Mano</th><th>Pase</th></tr></thead>
@@ -1724,16 +1712,16 @@ tr:last-child td{border-bottom:0}
         </tbody>
       </table>
     </div>
-    <p>Y a partir de la quinta se vuelve a empezar por la izquierda. Con tres o cinco jugadores se alterna izquierda, derecha y sin pase.</p>
+    <p>La quinta vuelve a la izquierda. Con tres o cinco jugadores se alterna izquierda, derecha y sin pase.</p>
     <div class="note warn">
       <b>Primero se da, después se coge</b>
-      <p>Todos pasan <strong>a la vez y boca abajo</strong>, y nadie mira lo que recibe hasta haber entregado lo suyo. Si no, el último en pasar jugaría con ventaja.</p>
+      <p>Todos pasan <strong>a la vez</strong>, y nadie mira lo que recibe hasta haber entregado lo suyo.</p>
     </div>
     <h4>Qué se pasa</h4>
     <ul class="bul">
       <li><strong>La dama de picas</strong>, si no tienes picas bajas con las que protegerla.</li>
-      <li><strong>Los corazones altos</strong>: A, K, Q de corazones se llevan bazas que no quieres.</li>
-      <li><strong>Un palo entero</strong>, si te quedan dos o tres cartas de él: quedarte «fallo» te deja descartar basura toda la mano.</li>
+      <li><strong>Los corazones altos</strong> (A, K, Q): ganan bazas que no quieres.</li>
+      <li><strong>Un palo corto entero</strong> (dos o tres cartas): quedarte «fallo» te deja descartar lo que quieras cuando salga.</li>
     </ul>
   </section>
 
@@ -1741,19 +1729,11 @@ tr:last-child td{border-bottom:0}
     <h3 class="sec">La baza</h3>
     <ol class="steps">
       <li>Quien abre pone una carta y <strong>ese es el palo de la baza</strong>.</li>
-      <li>Los demás, por turno y en el sentido de las agujas del reloj, <strong>sirven ese palo si lo tienen</strong>. Sin obligación de subir: vale cualquier carta del palo.</li>
-      <li>El que no tenga el palo <strong>descarta lo que quiera</strong>, y ahí es donde se sueltan los corazones y la dama.</li>
-      <li>Gana la baza <strong>la carta más alta del palo de salida</strong>. Se lleva las cuatro cartas boca abajo y <strong>abre la siguiente</strong>.</li>
+      <li>Los demás, en el sentido de las agujas del reloj, <strong>sirven ese palo si lo tienen</strong>. No hay que subir.</li>
+      <li>Quien no tenga el palo <strong>descarta lo que quiera</strong> (con el límite de la primera baza): así se sueltan los corazones y la dama.</li>
+      <li>Gana <strong>la carta más alta del palo de salida</strong>. Quien gana se lleva las cartas boca abajo y <strong>abre la siguiente</strong>.</li>
     </ol>
-    <p class="sub">No hay triunfo: un 2 de picas no gana nunca a un 3 de corazones si el palo de salida son corazones. Solo cuenta el palo con el que se abrió.</p>
-    <ol class="play">
-      <li class="hd">Primera baza · abre el 2 de tréboles</li>
-      <li><span class="who">Ana</span><span class="seq"><b class="k" data-c="2c"></b></span><span class="why">salida obligada</span></li>
-      <li><span class="who">Bru</span><span class="seq"><b class="k" data-c="Kc"></b></span><span class="why">sirve el palo</span></li>
-      <li><span class="who">Cris</span><span class="seq"><b class="k" data-c="9c"></b></span><span class="why">sirve el palo</span></li>
-      <li><span class="who">Dani</span><span class="seq"><b class="k" data-c="4d"></b></span><span class="why">sin tréboles: descarta</span></li>
-      <li class="hd">Gana Bru con el rey · 0 puntos en la baza</li>
-    </ol>
+    <p class="sub">No hay triunfo: solo puede ganar una carta del palo de salida.</p>
     <ol class="play">
       <li class="hd">Más adelante · abre Bru con diamantes</li>
       <li><span class="who">Bru</span><span class="seq"><b class="k" data-c="Ad"></b></span><span class="why">va ganando</span></li>
@@ -1765,19 +1745,19 @@ tr:last-child td{border-bottom:0}
     <h4>Las dos prohibiciones</h4>
     <div class="note warn">
       <b>Primera baza limpia</b>
-      <p>En la primera baza <strong>no se puede tirar ningún corazón ni la dama de picas</strong>, ni siquiera descartando. Si tu mano es toda corazones y la dama, entonces sí: se permite.</p>
+      <p>En la primera baza <strong>no se puede tirar ningún corazón ni la dama de picas</strong>, ni siquiera descartando. Excepción: si tu mano es toda corazones y la dama.</p>
     </div>
     <div class="note warn">
       <b>Corazones cerrados</b>
-      <p>No se puede <strong>abrir</strong> una baza con corazones hasta que estén <strong>rotos</strong>, es decir, hasta que alguien haya tirado un corazón descartando en una baza anterior. Excepción: si solo te quedan corazones en la mano, abres con corazones.</p>
-      <p>Servir corazones cuando corazones es el palo de salida siempre se puede, obviamente.</p>
+      <p>No se puede <strong>abrir</strong> con corazones hasta que estén <strong>rotos</strong>: que alguien haya descartado un corazón en una baza anterior. Excepción: si solo te quedan corazones, abres con uno.</p>
+      <p>Servir corazones cuando salen corazones siempre se puede.</p>
     </div>
-    <p>La dama de picas <strong>no cierra nada</strong>: se puede abrir con picas desde la primera baza y, de hecho, sacar picas bajas es la forma clásica de obligar a que la dama salga.</p>
+    <p>La dama de picas <strong>no cierra las picas</strong>: se puede abrir con picas en cualquier baza. Sacar picas bajas es la forma clásica de obligar a que salga la dama.</p>
   </section>
 
   <section id="hr-punt">
     <h3 class="sec">Puntos</h3>
-    <p>Acabada la mano, cada jugador mira las bazas que se ha llevado y cuenta:</p>
+    <p>Al acabar la mano, cada uno cuenta lo que hay en sus bazas:</p>
     <div class="scrollx">
       <table>
         <thead><tr><th>Carta</th><th class="num">Puntos</th><th class="num">En la baraja</th></tr></thead>
@@ -1789,9 +1769,9 @@ tr:last-child td{border-bottom:0}
         </tbody>
       </table>
     </div>
-    <p class="sub">Da igual cuántas bazas ganes: ganar diez bazas limpias vale cero. Lo único que cuenta son los corazones y la dama que te queden dentro.</p>
+    <p class="sub">El número de bazas no cuenta: solo los corazones y la dama que haya en ellas.</p>
     <h4>Cómo se apunta</h4>
-    <p>Los puntos de cada mano se <strong>suman</strong> al total de cada jugador y se sigue jugando manos hasta que alguien pase del límite. Una anotación típica de cuatro manos:</p>
+    <p>Los puntos de cada mano se <strong>suman</strong> al total de cada jugador. Ejemplo de tres manos:</p>
     <div class="scrollx">
       <table>
         <thead><tr><th>Mano</th><th class="num">Ana</th><th class="num">Bru</th><th class="num">Cris</th><th class="num">Dani</th></tr></thead>
@@ -1807,30 +1787,30 @@ tr:last-child td{border-bottom:0}
 
   <section id="hr-luna">
     <h3 class="sec">La luna</h3>
-    <p>Si un jugador se lleva <strong>los 26 puntos de la mano</strong> —los trece corazones <em class="t">y</em> la dama de picas— ha hecho la <strong>luna</strong> (<em class="t">shooting the moon</em>) y la puntuación se le da la vuelta:</p>
+    <p>Quien se lleva <strong>los 26 puntos de la mano</strong> —los trece corazones <em class="t">y</em> la dama de picas— hace la <strong>luna</strong> (<em class="t">shooting the moon</em>). Elegid antes de empezar cómo se anota:</p>
     <ul class="bul">
       <li><strong>26 puntos a cada uno de los demás</strong>, y cero para él. Es la forma habitual.</li>
-      <li>O, si lo preferís, <strong>−26 para él</strong> y cero a los demás. Elegid una antes de empezar; cambia mucho cuando alguien va muy adelantado.</li>
+      <li><strong>−26 para él</strong> y cero a los demás. Cambia mucho cuando alguien va muy adelantado.</li>
     </ul>
     <div class="note warn">
       <b>Todos o nada</b>
-      <p>La luna es <strong>26 o nada</strong>. Si intentas llevarte todo y se te escapa un solo corazón al final, te comes los 25 puntos que sí has cogido. Es la jugada que decide las partidas, en los dos sentidos.</p>
+      <p>Si se te escapa un solo corazón, no hay luna: te comes los 25 puntos que sí has cogido.</p>
     </div>
-    <p>Para cortarle la luna a alguien basta con <strong>quedarte una baza</strong>: si ves que va limpio y con todas las bazas, coge una aunque te lleves puntos.</p>
+    <p>Para cortarle la luna a alguien basta con <strong>llevarte una baza con puntos</strong>, aunque te cueste.</p>
     <h4>Variante: el sol</h4>
-    <p>Algunas mesas premian llevarse <strong>las trece bazas</strong> (no solo los 26 puntos) con <strong>52</strong> en vez de 26. Es opcional y poco frecuente.</p>
+    <p>Opcional y poco frecuente: llevarse <strong>todas las bazas</strong> (no solo los 26 puntos) vale <strong>52</strong> en vez de 26.</p>
   </section>
 
   <section id="hr-fin">
     <h3 class="sec">Fin de la partida y variantes</h3>
-    <p>Se juegan manos hasta que <strong>un jugador llega o pasa de 100 puntos</strong>. En ese momento la partida acaba y <strong>gana quien tenga menos</strong>: el que llega a 100 solo es el que cierra, no necesariamente el que pierde... aunque casi siempre lo es.</p>
+    <p>Cuando, al acabar una mano, <strong>alguien llega o pasa de 100 puntos</strong>, la partida termina y <strong>gana quien tenga menos</strong>.</p>
     <ul class="bul">
-      <li><strong>Partida corta.</strong> A 50 en vez de 100, para una ronda rápida.</li>
-      <li><strong>Empate arriba.</strong> Si al cerrar hay dos empatados en el mínimo, se juega una mano más solo entre ellos.</li>
-      <li><strong>Jota de diamantes.</strong> La <span class="seq"><b class="k" data-c="Jd"></b></span> vale <strong>−10</strong>. Se llama la variante <em class="t">ómnibus</em> y hace que haya una baza que sí quieres ganar.</li>
-      <li><strong>Cien exactos se borran.</strong> Regla de la casa muy extendida: si tu total cae <strong>justo en 100</strong>, se te resta 100 y sigues. Acaba partidas de dos horas.</li>
-      <li><strong>Sin pase.</strong> Se juega la mano tal como sale. Más rápido y más azaroso.</li>
-      <li><strong>Dama de picas cierra picas.</strong> Variante: no se puede abrir con picas hasta que la dama haya salido.</li>
+      <li><strong>Partida corta.</strong> A 50 en vez de 100.</li>
+      <li><strong>Empate en el mínimo.</strong> Los empatados juegan una mano más solo entre ellos.</li>
+      <li><strong>Jota de diamantes</strong> (variante <em class="t">ómnibus</em>). La <span class="seq"><b class="k" data-c="Jd"></b></span> vale <strong>−10</strong>: hay una baza que sí quieres ganar.</li>
+      <li><strong>Cien exactos se borran.</strong> Regla de la casa muy extendida: si tu total cae <strong>justo en 100</strong>, vuelves a 0 y sigues.</li>
+      <li><strong>Sin pase.</strong> Nunca se pasa: más rápido y más azaroso.</li>
+      <li><strong>Dama de picas cierra picas.</strong> No se puede abrir con picas hasta que la dama haya salido.</li>
     </ul>
     <div class="note">
       <b>Lo que hay que pactar antes de repartir</b>
@@ -1844,7 +1824,7 @@ tr:last-child td{border-bottom:0}
       <li><strong>Guarda tréboles y diamantes bajos.</strong> Son tus cartas de salir sin arriesgar nada.</li>
       <li><strong>Quédate fallo de un palo.</strong> Un palo del que no tengas nada es una papelera: cada vez que sale, sueltas un corazón o la dama.</li>
       <li><strong>Cuenta las picas.</strong> Si tienes A o K de picas sin picas bajas de escolta, vas a comerte la dama. Con cuatro o cinco picas pequeñas, en cambio, puedes atacar tú.</li>
-      <li><strong>Al final no ganes bazas.</strong> Las últimas bazas son las que traen corazones. Guarda alguna carta baja para no tener que llevártelas.</li>
+      <li><strong>Al final no ganes bazas.</strong> Las últimas son las que traen corazones: guarda cartas bajas para no llevártelas.</li>
       <li><strong>Mira si alguien va a por la luna.</strong> Un jugador que gana baza tras baza sin recoger nada es el que te va a meter 26. Córtale a tiempo.</li>
     </ul>
     <div class="note">
@@ -1869,12 +1849,12 @@ tr:last-child td{border-bottom:0}
       <div class="order" style="margin:.5em 0 0">
         <span>2</span><span>4</span><span>6</span><span>8</span><span>10</span><span>Q</span><span class="hi">A</span>
       </div>
-      <p class="sub" style="margin-top:10px">Ojo a lo que eso hace: en cada palo la <strong>dama es la segunda más alta</strong>, solo por debajo del as.</p>
+      <p class="sub" style="margin-top:10px">Sin J ni K, la <strong>dama es la segunda más alta</strong> de cada palo.</p>
     </div>
 
     <div class="rblock">
       <h3>Los corazones son triunfo</h3>
-      <p>No es el Hearts de siempre: aquí <strong>un corazón gana cualquier baza</strong> en la que se juegue. Y como los corazones son los que pintan puntos, cortar con uno significa <strong>ganar la baza y comerte el punto</strong>.</p>
+      <p>Un corazón <strong>gana cualquier baza</strong> en la que se juegue. Pero cada corazón vale 1 punto en contra: cortar es <strong>ganar la baza y comerte el punto</strong>.</p>
     </div>
 
     <div class="rblock">
@@ -1911,7 +1891,7 @@ tr:last-child td{border-bottom:0}
 
   <section id="h2-baraja">
     <h3 class="sec">La baraja recortada</h3>
-    <p>Coge una baraja francesa de 52 y <strong>quita el 3, el 5, el 7, el 9, la J y la K de los cuatro palos</strong>. Te quedan <strong>28 cartas</strong>: siete rangos por palo.</p>
+    <p>De una baraja francesa de 52, <strong>quita todos los 3, 5, 7, 9, J y K</strong>. Quedan <strong>28 cartas</strong>, siete por palo.</p>
     <div class="scrollx">
       <table>
         <thead><tr><th>Se quedan</th><th>Se van</th></tr></thead>
@@ -1926,7 +1906,7 @@ tr:last-child td{border-bottom:0}
     </div>
     <div class="note warn">
       <b>La dama sube de golpe</b>
-      <p>Sin J ni K, <strong>la dama es la segunda carta más alta de su palo</strong>. A la <span class="seq"><b class="k" data-c="Qs"></b></span> solo la mata el <span class="seq"><b class="k" data-c="As"></b></span>: si sacas picas y el rival tiene la dama, se la va a llevar él… y si la tienes tú, es casi imposible soltarla sirviendo el palo.</p>
+      <p>A la <span class="seq"><b class="k" data-c="Qs"></b></span> solo la gana el <span class="seq"><b class="k" data-c="As"></b></span>. Si la tienes tú, es casi imposible soltarla sirviendo picas.</p>
     </div>
     <p class="sub">Y quedan <strong>7 corazones</strong> (2, 4, 6, 8, 10, Q y A), que son los 7 puntos sueltos de la mano.</p>
   </section>
@@ -1934,13 +1914,13 @@ tr:last-child td{border-bottom:0}
   <section id="h2-prep">
     <h3 class="sec">El reparto</h3>
     <ol class="steps">
-      <li>Con la baraja de 28, <strong>da una carta a un lado boca abajo</strong>: es una <strong>carta muerta</strong> y no se usa en esa mano.</li>
+      <li><strong>Aparta una carta boca abajo</strong>: es una <strong>carta muerta</strong> y no se usa en esa mano.</li>
       <li>Reparte <strong>13 cartas a cada jugador</strong>, de una en una.</li>
-      <li>Sobra una carta: <strong>también muerta</strong>, al lado de la otra. En total <strong>2 cartas muertas</strong> que ninguno de los dos ve.</li>
+      <li>La que sobra es la <strong>segunda carta muerta</strong>. Nadie ve ninguna de las dos.</li>
       <li><strong>No hay pase</strong> de cartas y <strong>no hay mazo</strong> para robar. Se juegan las <strong>13 bazas</strong> y se cuenta.</li>
     </ol>
     <h4>Quién abre</h4>
-    <p>Abre quien tenga el <strong>2 de tréboles</strong>, y está obligado a jugarlo en la primera baza. Si está muerto, se baja por la escalera de tréboles:</p>
+    <p>Abre quien tenga el <strong>2 de tréboles</strong>, y lo juega en la primera baza. Si está muerto, abre el trébol más bajo repartido:</p>
     <div class="scrollx">
       <table>
         <thead><tr><th>Abre con</th><th>Cuándo</th></tr></thead>
@@ -1955,35 +1935,24 @@ tr:last-child td{border-bottom:0}
 
   <section id="h2-triunfo">
     <h3 class="sec">Los corazones son triunfo</h3>
-    <p class="sub">Esta es la diferencia grande con el Hearts normal, y la que hay que tener clara antes de empezar.</p>
     <p>Gana la baza <strong>el corazón más alto</strong>; si no se ha jugado ningún corazón, gana <strong>la carta más alta del palo de salida</strong>. Un corazón, por bajo que sea, <strong>corta cualquier otro palo</strong>.</p>
     <div class="note warn">
       <b>Cortar te da la baza y el punto</b>
       <p>Los corazones son a la vez <strong>el triunfo y los puntos</strong>. Si cortas con un corazón ganas la baza, sí, pero ese corazón cae en tu montón y <strong>vale 1 punto en tu contra</strong>. Ganar bazas con triunfo aquí es pagar por ellas.</p>
     </div>
     <h4>Cuándo se pueden jugar</h4>
-    <p>De entrada <strong>no se puede jugar ningún corazón hasta que el palo esté «roto»</strong>. Se rompen cuando un jugador <strong>no puede servir el palo de salida</strong>, o cuando <strong>solo le quedan picas en la mano</strong>. A partir de ese momento, los corazones están libres.</p>
-    <div class="note">
-      <b>Cómo se rompe en la práctica</b>
-      <p>Casi siempre por la primera vía: alguien se queda <strong>fallo</strong> del palo que se ha jugado, y en ese mismo momento ya puede cortar con corazón. Fíjate en que la restricción es más dura que en el Hearts de cuatro: allí solo prohíbe <em class="t">abrir</em> con corazones, aquí prohíbe <strong>jugarlos</strong>.</p>
-    </div>
+    <p><strong>No se puede abrir con corazón hasta que estén «rotos»</strong>: se rompen la primera vez que alguien, sin poder servir, <strong>corta con un corazón</strong>. Desde entonces cualquiera puede abrir con ellos. Excepción: si <strong>solo te quedan corazones</strong>, abres con uno aunque no estén rotos.</p>
     <p>La <strong>dama de picas es la excepción</strong>: se puede jugar <strong>en cualquier momento</strong>, desde la primera baza y sin que nada tenga que estar roto.</p>
   </section>
 
   <section id="h2-baza">
     <h3 class="sec">La baza</h3>
     <ol class="steps">
-      <li>Uno abre con una carta: <strong>ese es el palo de la baza</strong>.</li>
-      <li>El otro <strong>tiene que servir ese palo si lo tiene</strong>, con la carta del palo que quiera.</li>
-      <li>Si <strong>no tiene el palo</strong>, juega <strong>la carta que quiera</strong>: ahí es donde se corta con corazón o se suelta la dama.</li>
+      <li>Uno abre: <strong>ese es el palo de la baza</strong>.</li>
+      <li>El otro <strong>sirve ese palo si lo tiene</strong>, con la carta que quiera.</li>
+      <li>Si <strong>no lo tiene</strong>, juega <strong>cualquier carta</strong>: ahí se corta con corazón o se suelta la dama.</li>
       <li>Gana <strong>el corazón más alto</strong> jugado, o si no hay corazones, <strong>la carta más alta del palo de salida</strong>.</li>
       <li>Quien gana la baza <strong>abre la siguiente</strong>. Se juega así hasta agotar las <strong>13 cartas</strong>.</li>
-    </ol>
-    <ol class="play">
-      <li class="hd">Baza 1 · abre el 2 de tréboles</li>
-      <li><span class="who">Ana</span><span class="seq"><b class="k" data-c="2c"></b></span><span class="why">salida obligada</span></li>
-      <li><span class="who">Bru</span><span class="seq"><b class="k" data-c="6c"></b></span><span class="why">sirve tréboles y gana</span></li>
-      <li class="hd">Baza limpia: 0 puntos. Abre Bru</li>
     </ol>
     <ol class="play">
       <li class="hd">Bru abre con el as de tréboles</li>
@@ -1997,7 +1966,7 @@ tr:last-child td{border-bottom:0}
       <li><span class="who">Bru</span><span class="seq"><b class="k" data-c="Qs"></b></span><span class="why">sin diamantes: le suelta la dama</span></li>
       <li class="hd">La pica no gana nada: Ana se lleva la baza y sus 13 puntos</li>
     </ol>
-    <p class="sub">Ese último ejemplo es el corazón del juego: la dama de picas <strong>no gana bazas</strong>, así que se regala descartándola en una baza que va a ganar el rival.</p>
+    <p class="sub">La clave del juego: la dama de picas <strong>no gana bazas</strong>, así que se regala descartándola en una baza que gana el rival.</p>
   </section>
 
   <section id="h2-punt">
@@ -2012,18 +1981,18 @@ tr:last-child td{border-bottom:0}
         </tbody>
       </table>
     </div>
-    <p>Cada jugador cuenta los corazones que tenga en sus bazas y suma 13 si se llevó la dama. Los puntos se <strong>acumulan</strong> mano a mano.</p>
+    <p>Cada uno cuenta sus corazones y suma 13 si se llevó la dama. Los puntos se <strong>acumulan</strong> de mano en mano.</p>
     <div class="note warn">
       <b>La dama vale más que todos los corazones juntos</b>
       <p>13 contra 7. Toda la mano gira alrededor de quién se come la <span class="seq"><b class="k" data-c="Qs"></b></span>; los corazones son calderilla en comparación.</p>
     </div>
     <h4>Cartas muertas</h4>
-    <p>Las dos cartas apartadas pueden ser <strong>corazones o la propia dama de picas</strong>, así que hay manos en las que <strong>no están los 20 puntos en juego</strong>. Nadie sabe cuáles faltan hasta que la mano termina y no cuadran las cuentas.</p>
+    <p>Pueden ser <strong>corazones o la dama de picas</strong>: entonces hay <strong>menos de 20 puntos en juego</strong>, y no se sabe cuáles faltan hasta el final.</p>
     <h4>La luna</h4>
     <p>Si un jugador se lleva <strong>todos los corazones y la dama de picas</strong>, ha hecho la luna: <strong>0 puntos para él y 20 para el rival</strong>.</p>
     <div class="note">
       <b>La luna con cartas muertas</b>
-      <p>Si algún corazón o la dama están muertos, hacer la luna es llevarse <strong>todas las cartas de punto que sí estaban en juego</strong>. No hace falta lo que no se repartió.</p>
+      <p>Basta con llevarse <strong>todas las cartas de punto repartidas</strong>: las muertas no cuentan.</p>
     </div>
     <div class="scrollx">
       <table>
@@ -2040,7 +2009,7 @@ tr:last-child td{border-bottom:0}
 
   <section id="h2-fin">
     <h3 class="sec">Fin de la partida</h3>
-    <p>Se juegan manos hasta que <strong>un jugador llega a 100 puntos</strong>. Ese <strong>pierde</strong>: gana <strong>el que tenga menos</strong>.</p>
+    <p>Cuando <strong>alguien llega a 100 puntos</strong>, pierde: gana <strong>el que tenga menos</strong>.</p>
     <div class="note">
       <b>Si los dos pasan de 100 a la vez</b>
       <p>Puede ocurrir con una luna. En ese caso <strong>se sigue jugando manos hasta deshacer el empate</strong>.</p>
@@ -2060,7 +2029,6 @@ tr:last-child td{border-bottom:0}
           <tr><td><strong>Pase de 3 cartas</strong></td><td>Sí, rotando</td><td>No</td></tr>
           <tr><td><strong>Bazas por mano</strong></td><td class="num">13</td><td class="num">13</td></tr>
           <tr><td><strong>Puntos por mano</strong></td><td class="num">26</td><td class="num">20 <em class="t">(7 + 13)</em></td></tr>
-          <tr><td><strong>Corazones cerrados</strong></td><td>Solo prohíbe <em class="t">abrir</em></td><td>Prohíbe <strong>jugarlos</strong></td></tr>
           <tr><td><strong>Primera baza</strong></td><td>Sin puntos</td><td>La dama se puede tirar ya</td></tr>
           <tr><td><strong>La luna</strong></td><td>26 a cada rival</td><td>20 al rival</td></tr>
           <tr><td><strong>Fin</strong></td><td>Alguien llega a 100</td><td>Igual: el que llega, pierde</td></tr>
@@ -2113,8 +2081,8 @@ tr:last-child td{border-bottom:0}
 
     <div class="rblock">
       <h3>Dos platos</h3>
-      <p><strong>Duck</strong>, mientras hay mazo: tras cada baza se roba, y gana <strong>la carta más baja</strong> del palo de salida. El as es la más baja.</p>
-      <p><strong>Soup</strong>, sin mazo: se juegan las manos hasta el final, y gana <strong>la más alta</strong>. El as es la más alta.</p>
+      <p><strong>Duck</strong>, mientras hay mazo: tras cada baza se roba y gana <strong>la carta más baja</strong> del palo de salida (el as es la más baja).</p>
+      <p><strong>Soup</strong>, sin mazo: se juegan las cartas de la mano y gana <strong>la más alta</strong> (el as es la más alta).</p>
     </div>
 
     <div class="rblock">
@@ -2124,12 +2092,12 @@ tr:last-child td{border-bottom:0}
 
     <div class="rblock">
       <h3>¡Quack!</h3>
-      <p>Responder con <strong>el mismo número</strong> que la carta de salida te da la baza, y doble. Hay que decir «Quack!»: si no, la gana el otro.</p>
+      <p>Responder con <strong>el mismo rango</strong> que la carta de salida te da la baza, que vale 2, salvo que el otro iguale con una tercera. Hay que decir «Quack!»: si no, la gana el que salió.</p>
     </div>
 
     <div class="rblock">
       <h3>Cómo se gana</h3>
-      <p>Los puntos del reparto son <strong>Duck × Soup</strong>: se multiplican. Se juega <strong>a 250</strong>, que suelen ser dos repartos.</p>
+      <p>Los puntos del reparto son los del <strong>Duck × los del Soup</strong>. Se juega <strong>a 250</strong> (suelen ser dos repartos).</p>
     </div>
   </div>
 
@@ -2144,23 +2112,22 @@ tr:last-child td{border-bottom:0}
 
   <section id="ds-prep">
     <h3 class="sec">Cartas y reparto</h3>
-    <p class="sub">Baraja francesa completa, 52 cartas, en su orden normal. Lo único raro es el as, que cambia de sitio según el plato.</p>
+    <p class="sub">Baraja francesa de 52 cartas. El as cambia de sitio según el plato.</p>
     <ol class="steps">
       <li>Reparte <strong>13 cartas a cada uno</strong>, de una en una. Los repartos se alternan.</li>
-      <li>El resto va al centro boca abajo: es el <strong>mazo</strong>.</li>
-      <li>Da la vuelta a <strong>la carta de arriba del mazo</strong> y déjala boca arriba encima.</li>
+      <li>El resto va al centro boca abajo (el <strong>mazo</strong>). Su carta de arriba se vuelve <strong>boca arriba</strong> y se deja encima.</li>
       <li>Sale a la primera baza <strong>el que no ha repartido</strong>.</li>
     </ol>
     <div class="note">
       <b>La carta de arriba, a la vista</b>
-      <p>Así se sabe qué se va a llevar el que gane la baza. La idea es de un jugador en BoardGameGeek y Parlett la incorporó a las reglas: según él, «mejora el juego». Además nadie se olvida de robar.</p>
+      <p>Así se sabe qué robará quien gane la baza, y nadie se olvida de robar. La idea es de un jugador de BoardGameGeek y Parlett la incorporó a las reglas.</p>
     </div>
   </section>
 
   <section id="ds-platos">
     <h3 class="sec">Los dos platos</h3>
     <h4>Duck · el primer plato, con mazo</h4>
-    <p>Tras cada baza, <strong>el que la gana roba primero</strong> la carta de arriba del mazo, luego roba el otro, y el ganador <strong>destapa la siguiente</strong> antes de salir. Así los dos vuelven a tener 13.</p>
+    <p>Tras cada baza, <strong>el ganador roba primero</strong> la carta de arriba, luego roba el otro, y el ganador <strong>destapa la siguiente</strong> antes de salir. Los dos vuelven a tener 13.</p>
     <p>Gana la baza <strong>la carta más baja del palo de salida</strong>, y el as cuenta como la más baja:</p>
     <div class="order">
       <i>gana</i><span class="hi">A</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>J</span><span>Q</span><span>K</span><i>pierde</i>
@@ -2168,10 +2135,10 @@ tr:last-child td{border-bottom:0}
     <p>El mazo tiene 26 cartas y se roban dos por baza: el Duck dura <strong>13 bazas</strong>.</p>
     <div class="note warn">
       <b>Se apunta al robar la última</b>
-      <p>En cuanto se roba la última carta del mazo, <strong>antes de salir a la siguiente baza</strong>, cada uno cuenta los puntos que lleva. Esas bazas se apartan: no se pueden mezclar con las del Soup.</p>
+      <p>Al robar la última carta del mazo, <strong>antes de salir otra vez</strong>, cada uno cuenta sus puntos del Duck y aparta esas bazas: no se mezclan con las del Soup.</p>
     </div>
     <h4>Soup · el segundo plato, sin mazo</h4>
-    <p>Se juegan las 13 cartas que quedan en la mano, sin robar. Ahora gana <strong>la más alta del palo de salida</strong>, y el as pasa a ser la más alta:</p>
+    <p>Se juegan las 13 cartas de la mano, sin robar. Ahora gana <strong>la más alta del palo de salida</strong>, y el as es la más alta:</p>
     <div class="order">
       <i>pierde</i><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>J</span><span>Q</span><span>K</span><span class="hi">A</span><i>gana</i>
     </div>
@@ -2183,7 +2150,7 @@ tr:last-child td{border-bottom:0}
       <li>Sale uno. Después, sale siempre <strong>quien ha ganado la baza anterior</strong>.</li>
       <li>El otro juega <strong>la carta que quiera</strong>: no hay obligación de servir y no hay triunfo.</li>
       <li>Si juega <strong>del palo de salida</strong>, se comparan: en el Duck gana la más baja; en el Soup, la más alta.</li>
-      <li>Si juega <strong>de otro palo</strong>, gana el que salió. (Salvo que sea el mismo número: eso es un <a href="#ds-quack"><strong>Quack</strong></a>.)</li>
+      <li>Si juega <strong>de otro palo</strong>, gana el que salió, salvo que sea del mismo rango: eso es un <a href="#ds-quack"><strong>Quack</strong></a>.</li>
     </ol>
     <h4>Cuánto vale cada baza</h4>
     <div class="scrollx">
@@ -2197,28 +2164,19 @@ tr:last-child td{border-bottom:0}
     </div>
     <div class="note warn">
       <b>No servir le regala una baza doble al otro</b>
-      <p>Si respondes con otro palo, el que salió se lleva la baza <strong>y encima vale 2</strong>, porque tiene dos palos. Descartarte cuesta más de lo que parece.</p>
+      <p>Si respondes con otro palo, el que salió se lleva la baza <strong>y vale 2</strong>, porque tiene dos palos.</p>
     </div>
-    <ol class="play">
-      <li class="hd">Duck · sale Ana</li>
-      <li><span class="who">Ana</span><span class="seq"><b class="k" data-c="9s"></b></span><span class="why">sale</span></li>
-      <li><span class="who">Bru</span><span class="seq"><b class="k" data-c="4s"></b></span><span class="why">sirve más baja: gana</span></li>
-      <li class="hd">Bru gana · un palo: 1 punto, boca abajo · roba Bru, luego Ana</li>
-      <li><span class="who">Bru</span><span class="seq"><b class="k" data-c="6d"></b></span><span class="why">sale</span></li>
-      <li><span class="who">Ana</span><span class="seq"><b class="k" data-c="Qc"></b></span><span class="why">otro palo: no le disputa la baza</span></li>
-      <li class="hd">Bru gana · dos palos: 2 puntos, boca arriba</li>
-    </ol>
   </section>
 
   <section id="ds-quack">
     <h3 class="sec">Quack</h3>
-    <p class="sub">No hay palo de triunfo, pero se puede «fallar» una carta con otra <strong>del mismo número</strong>: un as a un as, un siete a un siete, una dama a una dama.</p>
+    <p class="sub">Sin triunfo, se puede «fallar» una carta con otra <strong>del mismo rango</strong>: un as a un as, una dama a una dama.</p>
     <ol class="steps">
-      <li>Sale uno y el otro responde con <strong>el mismo número</strong>. Al hacerlo tiene que decir <strong>«Quack!»</strong>. Si no lo dice, el que salió gana la baza automáticamente, y vale doble.</li>
-      <li>Si el que salió no puede, o no quiere, jugar un tercero del mismo número, dice <strong>«Duck»</strong>. El del Quack gana la baza, y vale 2.</li>
+      <li>Sale uno y el otro responde con <strong>el mismo rango</strong> diciendo <strong>«Quack!»</strong>. Si no lo dice, gana el que salió, y la baza vale 2.</li>
+      <li>Si el que salió no puede, o no quiere, jugar un tercero del mismo rango, dice <strong>«Duck»</strong>. El del Quack gana la baza, y vale 2.</li>
       <li>Si juega un tercero, dice <strong>«Quack-quack»</strong>, y el otro juega una cuarta carta:
         <ul class="bul">
-          <li>Si es <strong>el cuarto del mismo número</strong>, dice <strong>«Duck soup!»</strong> y gana <strong>las dos bazas</strong>, las dos a 2 puntos.</li>
+          <li>Si es <strong>el cuarto del mismo rango</strong>, dice <strong>«Duck soup!»</strong> y gana <strong>las dos bazas</strong>, las dos a 2 puntos.</li>
           <li>Si no, <strong>el que salió gana las dos bazas</strong>. La primera vale 2; la segunda vale 1 si la cuarta carta es del palo de la tercera, y 2 si no.</li>
         </ul>
       </li>
@@ -2232,7 +2190,7 @@ tr:last-child td{border-bottom:0}
           <tr><td>«Quack-quack» … «Duck soup!»</td><td>El del Quack</td><td class="num">2 + 2</td></tr>
           <tr><td>«Quack-quack», la cuarta no iguala y es del palo de la tercera</td><td>El que salió</td><td class="num">2 + 1</td></tr>
           <tr><td>«Quack-quack», la cuarta no iguala y es de otro palo</td><td>El que salió</td><td class="num">2 + 2</td></tr>
-          <tr><td>Iguala el número pero se olvida de decir «Quack!»</td><td>El que salió</td><td class="num">2</td></tr>
+          <tr><td>Iguala el rango pero se olvida de decir «Quack!»</td><td>El que salió</td><td class="num">2</td></tr>
         </tbody>
       </table>
     </div>
@@ -2248,8 +2206,7 @@ tr:last-child td{border-bottom:0}
 
   <section id="ds-punt">
     <h3 class="sec">Puntuación</h3>
-    <p>Cada plato se cuenta por separado: <strong>1 punto por baza boca abajo y 2 por baza boca arriba</strong>. Los del Duck se apuntan al robar la última carta del mazo; los del Soup, al acabar la mano.</p>
-    <p>Y la puntuación del reparto es <strong>la del Duck multiplicada por la del Soup</strong>.</p>
+    <p>Cada plato se cuenta por separado: <strong>1 punto por baza boca abajo y 2 por baza boca arriba</strong>. La puntuación del reparto es <strong>la del Duck multiplicada por la del Soup</strong>.</p>
     <div class="scrollx">
       <table>
         <thead><tr><th></th><th class="num">Bazas</th><th class="num">Puntos</th></tr></thead>
@@ -2262,13 +2219,13 @@ tr:last-child td{border-bottom:0}
     </div>
     <div class="note warn">
       <b>Un cero en un plato es un cero en el reparto</b>
-      <p>Al multiplicar, no sirve arrasar en un plato y hundirte en el otro. El consejo del propio Parlett: <strong>rinde más ganar un número medio de bazas en los dos platos</strong> que muchas en uno y pocas en el otro. Con los mismos 14 puntos, 7 × 7 son 49; 12 × 2 son 24.</p>
+      <p>El consejo de Parlett: <strong>rinde más ganar un número medio de bazas en los dos platos</strong> que muchas en uno y pocas en el otro. Con los mismos 14 puntos, 7 × 7 = 49; 12 × 2 = 24.</p>
     </div>
   </section>
 
   <section id="ds-fin">
     <h3 class="sec">La partida</h3>
-    <p>Se juega <strong>a 250 puntos</strong>, en los repartos que hagan falta (suelen ser dos), alternando quién reparte.</p>
+    <p>Se juega <strong>a 250 puntos</strong>, alternando quién reparte.</p>
     <div class="scrollx">
       <table>
         <thead><tr><th>Caso</th><th>Qué pasa</th></tr></thead>
@@ -2300,23 +2257,23 @@ tr:last-child td{border-bottom:0}
 
     <div class="rblock">
       <h3>Cartas a repartir</h3>
-      <p>Todas, de una en una, <strong>hasta que todos tengan las mismas</strong>. Las que sobren, boca abajo a un lado: se las lleva quien gane la última baza.</p>
-      <p class="sub">Cada jugador necesita además <strong>4 cartas de puja</strong>, una de cada palo, de una baraja vieja.</p>
+      <p>Todas, de una en una, <strong>hasta que todos tengan las mismas</strong>. Las sobrantes, boca abajo: se las lleva quien gane la última baza.</p>
+      <p class="sub">Además, cada uno necesita <strong>4 cartas de puja</strong>, una por palo, de una baraja vieja.</p>
     </div>
 
     <div class="rblock">
       <h3>Tu palo bicho</h3>
-      <p>Mira tu mano y elige el palo del que <strong>no quieres llevarte ninguna carta</strong>: tu <em class="t">bug suit</em>. Todos enseñan su carta de puja a la vez. O pide <strong>misère</strong> (no ganar ninguna baza) dejando las cuatro boca abajo.</p>
+      <p>Elige en secreto el palo del que <strong>no quieres llevarte cartas</strong>: tu <em class="t">bug suit</em>. Todos revelan su carta de puja a la vez. O pide <strong>misère</strong> (no ganar ninguna baza) dejando las cuatro boca abajo.</p>
     </div>
 
     <div class="rblock">
       <h3>La baza</h3>
-      <p>Sin triunfo. <strong>Hay que servir</strong> si se puede; si no, cualquier carta. Gana <strong>la más alta del palo de salida</strong>. Sale el de la izquierda del que reparte.</p>
+      <p>Sin triunfo. <strong>Hay que servir</strong> si se puede. Gana <strong>la más alta del palo de salida</strong>. Sale el de la izquierda del que reparte.</p>
     </div>
 
     <div class="rblock">
       <h3>Puntos</h3>
-      <p><strong>10 por baza ganada</strong>, dividido entre los bichos que contengan, sin decimales. Si no hay ningún bicho: <strong>20 por baza</strong>.</p>
+      <p><strong>10 por baza ganada</strong>, dividido entre tus bichos capturados, sin decimales. Sin ningún bicho: <strong>20 por baza</strong>.</p>
       <p class="sub" style="margin-top:6px">Todas las bazas: 100. Ninguna: 30. Misère cumplida: 100.</p>
     </div>
   </div>
@@ -2333,11 +2290,11 @@ tr:last-child td{border-bottom:0}
 
   <section id="bg-prep">
     <h3 class="sec">Preparación</h3>
-    <p class="sub">Parecido al Hearts, con una diferencia que lo cambia todo: el palo que penaliza no está fijado de antemano. Cada jugador elige el suyo, y la gracia está en colarle a cada uno su palo en las bazas que gana. También se conoce como <em class="t">Bleeding Hearts</em>.</p>
+    <p class="sub">Como el Hearts, pero cada jugador elige el palo que le penaliza, y la gracia está en colarle a cada uno el suyo. También se conoce como <em class="t">Bleeding Hearts</em>.</p>
     <ol class="steps">
       <li>Baraja de <strong>52 cartas</strong>, orden normal: <strong>el as es la más alta</strong> y el 2 la más baja.</li>
-      <li>Cada jugador tiene además <strong>4 cartas de puja</strong>, una de cada palo, sacadas de una baraja vieja o incompleta.</li>
-      <li>Reparte todas las cartas de una en una, <strong>hasta que todos tengan el mismo número</strong>. Las que sobren van boca abajo a un lado.</li>
+      <li>Cada jugador tiene además <strong>4 cartas de puja</strong>, una de cada palo, de una baraja vieja o incompleta.</li>
+      <li>Reparte de una en una <strong>hasta que todos tengan las mismas</strong>. Las sobrantes, boca abajo a un lado.</li>
     </ol>
     <div class="scrollx">
       <table>
@@ -2353,33 +2310,33 @@ tr:last-child td{border-bottom:0}
     </div>
     <div class="note">
       <b>Si no tenéis otra baraja</b>
-      <p>Cualquier forma de elegir <strong>a la vez y en secreto</strong> sirve: un papel doblado con el palo apuntado, por ejemplo. Esto es un apaño nuestro, no del reglamento.</p>
+      <p>Sirve cualquier forma de elegir <strong>a la vez y en secreto</strong>, como un papel doblado con el palo. Apaño nuestro, no del reglamento.</p>
     </div>
     <div class="note">
       <b>Con tres jugadores</b>
-      <p>Parlett ha desarrollado una versión propia para tres con reglas añadidas, que ahora publica aparte con el nombre de <strong>Trigami</strong>.</p>
+      <p>Parlett publica aparte una versión para tres con reglas añadidas: <strong>Trigami</strong>.</p>
     </div>
   </section>
 
   <section id="bg-puja">
     <h3 class="sec">El palo bicho</h3>
     <ol class="steps">
-      <li>Cada uno mira su mano y decide cuál será su <strong>palo bicho</strong> (<em class="t">bug suit</em>): el palo del que intentará <strong>no llevarse ninguna carta</strong>.</li>
+      <li>Cada uno elige su <strong>palo bicho</strong> (<em class="t">bug suit</em>): el palo del que intentará <strong>no llevarse cartas</strong>.</li>
       <li>Aparta la carta de puja de ese palo, boca abajo.</li>
-      <li>Cuando todos están listos, <strong>se dan la vuelta a la vez</strong> y se quedan boca arriba durante toda la mano: todo el mundo sabe el bicho de todo el mundo.</li>
+      <li>Cuando todos están listos, <strong>se revelan a la vez</strong> y quedan boca arriba toda la mano: todos saben el bicho de todos.</li>
     </ol>
-    <p>Dos jugadores pueden elegir el mismo palo. Un palo solo es bicho <strong>para quien lo ha elegido</strong>: a los demás no les resta nada llevárselo.</p>
+    <p>Dos jugadores pueden elegir el mismo palo. Un palo solo resta <strong>a quien lo eligió</strong>.</p>
     <h4>Misère</h4>
-    <p>Si dejas <strong>las cuatro cartas de puja boca abajo</strong>, pides misère: te comprometes a <strong>no ganar ninguna baza</strong>. No tienes palo bicho.</p>
+    <p>Si dejas <strong>las cuatro cartas de puja boca abajo</strong>, pides misère: te comprometes a <strong>no ganar ninguna baza</strong>, y no tienes palo bicho.</p>
   </section>
 
   <section id="bg-baza">
     <h3 class="sec">La baza</h3>
     <ol class="steps">
       <li>Sale a la primera baza <strong>el de la izquierda del que reparte</strong>.</li>
-      <li>Se juega <strong>sin triunfo</strong>. Hay que <strong>servir el palo de salida</strong> si se puede; si no, se juega la carta que se quiera.</li>
-      <li>Gana <strong>la carta más alta del palo de salida</strong>, y quien gana sale a la siguiente.</li>
-      <li>Las cartas que sobraron del reparto se añaden a <strong>la última baza</strong>, y se las lleva quien la gane.</li>
+      <li><strong>Sin triunfo</strong>. Hay que <strong>servir el palo de salida</strong> si se puede; si no, cualquier carta.</li>
+      <li>Gana <strong>la más alta del palo de salida</strong>, y su ganador sale a la siguiente.</li>
+      <li>Las cartas sobrantes del reparto se añaden a <strong>la última baza</strong>, para quien la gane.</li>
     </ol>
     <ol class="play">
       <li class="hd">Bichos: Ana ♥ · Bru ♣ · Cris ♠ · Dani ♦ · sale Ana</li>
@@ -2389,13 +2346,13 @@ tr:last-child td{border-bottom:0}
       <li><span class="who">Dani</span><span class="seq"><b class="k" data-c="8c"></b></span><span class="why">sin picas: le cuela a Bru su bicho</span></li>
       <li class="hd">Bru gana la baza con 1 bicho: el 8♣</li>
     </ol>
-    <p class="sub">A Cris las picas le son bicho, pero las de esta baza no cuentan para ella: la ha ganado Bru. Solo pesan los bichos <strong>de las bazas que ganas tú</strong>.</p>
+    <p class="sub">Las picas son el bicho de Cris, pero esta baza la gana Bru: no le cuentan. Solo pesan los bichos <strong>de las bazas que ganas tú</strong>.</p>
   </section>
 
   <section id="bg-punt">
     <h3 class="sec">Puntos</h3>
-    <p>Cada uno cuenta <strong>10 puntos por baza ganada</strong> y divide ese total entre <strong>el número de cartas de su palo bicho</strong> que haya en esas bazas. Las fracciones se ignoran.</p>
-    <p>Si <strong>no hay ningún bicho</strong> no se divide entre cero, que te vuelves loco: en su lugar, <strong>cada baza vale el doble, 20</strong>.</p>
+    <p>Cada uno cuenta <strong>10 puntos por baza ganada</strong> y divide el total entre <strong>las cartas de su palo bicho</strong> que haya en esas bazas, sin decimales.</p>
+    <p>Sin <strong>ningún bicho</strong> no se divide: <strong>cada baza vale 20</strong>.</p>
     <div class="scrollx">
       <table>
         <thead><tr><th class="num">Bazas</th><th class="num">Bichos</th><th>Cálculo</th><th class="num">Puntos</th></tr></thead>
@@ -2407,7 +2364,7 @@ tr:last-child td{border-bottom:0}
         </tbody>
       </table>
     </div>
-    <p>La partida se juega hasta una cifra pactada; el reglamento propone <strong>250 puntos</strong>.</p>
+    <p>Se juega hasta una cifra pactada; el reglamento propone <strong>250 puntos</strong>.</p>
   </section>
 
   <section id="bg-esp">
@@ -2425,7 +2382,7 @@ tr:last-child td{border-bottom:0}
     </div>
     <div class="note">
       <b>Cero bazas no es cero puntos</b>
-      <p>Aunque no hayas pedido misère, quedarte sin bazas te da 30. Con una mano mala, a veces es la mejor salida.</p>
+      <p>Sin misère, quedarte sin bazas da 30. Con una mano mala puede ser la mejor salida.</p>
     </div>
   </section>
 
@@ -2436,18 +2393,17 @@ tr:last-child td{border-bottom:0}
       <li>Se añaden <span class="seq"><b class="k" data-c="X"></b></span> uno o más comodines a la baraja. <strong>Cuentan como bicho</strong> para quien los gane en una baza.</li>
       <li>Solo se puede descartar un comodín <strong>cuando no puedes servir</strong>.</li>
       <li>Si <strong>sales con un comodín</strong>, ganas la baza, y los demás pueden jugar lo que quieran.</li>
-      <li>Las cartas que sobren del reparto van boca abajo y se las lleva quien gane la última baza.</li>
     </ul>
     <h4>«Shotgun wedding»</h4>
-    <p>Una versión con mala idea: si <strong>dos o más jugadores eligen el mismo palo</strong>, quedan emparejados a la fuerza. Juntan sus bazas y <strong>cada uno se apunta la puntuación de la pareja</strong>. No afecta a quien pida misère, que sigue jugando y puntuando solo.</p>
+    <p>Si <strong>dos o más jugadores eligen el mismo palo</strong>, quedan emparejados a la fuerza: juntan sus bazas y <strong>cada uno se apunta la puntuación de la pareja</strong>. Quien pida misère sigue jugando y puntuando solo.</p>
   </section>
 
   <section id="bg-tacticas">
     <h3 class="sec">Tácticas</h3>
     <ul class="bul">
-      <li><strong>Aquí las bazas son buenas.</strong> Al revés que en el Hearts: cada una vale 10, o 20 si va limpia. Lo que duele son los bichos, no las bazas.</li>
-      <li><strong>El primer bicho es el que más cuesta.</strong> Parte tu puntuación por la mitad: cuatro bazas limpias son 80, y con un bicho, 40.</li>
-      <li><strong>Tus propias cartas también cuentan.</strong> Si ganas una baza con una carta de tu palo bicho, esa carta ya es un bicho tuyo. Suele convenir elegir un palo del que tengas pocas cartas, o solo bajas.</li>
+      <li><strong>Aquí las bazas son buenas.</strong> Al revés que en el Hearts: cada una vale 10, o 20 si va limpia. Lo que duele son los bichos.</li>
+      <li><strong>El primer bicho es el que más cuesta.</strong> Parte tu puntuación por la mitad: cuatro bazas limpias son 80; con un bicho, 40.</li>
+      <li><strong>Tus propias cartas también cuentan.</strong> Si ganas una baza con una carta de tu palo bicho, ya es un bicho tuyo. Suele convenir elegir un palo del que tengas pocas cartas, o solo bajas.</li>
       <li><strong>Los bichos de todos están a la vista.</strong> Cuando no puedas servir, suéltale su palo al que va ganando la baza.</li>
     </ul>
     <div class="note">
@@ -2468,12 +2424,12 @@ tr:last-child td{border-bottom:0}
 
     <div class="rblock">
       <h3>Cartas a repartir</h3>
-      <p>Todas, boca abajo y de una en una. <strong>No mires tus cartas</strong>: se quedan en un montón boca abajo. Si alguien tiene una más, juega antes.</p>
+      <p>Todas, boca abajo y de una en una. <strong>No las mires</strong>: van en un montón boca abajo. Quien tenga una más juega antes.</p>
     </div>
 
     <div class="rblock">
       <h3>Tu turno</h3>
-      <p>Das la vuelta a <strong>la carta de arriba</strong> de tu montón y <strong>cantas el total</strong>. Quien abre una serie, lo hace con dos cartas.</p>
+      <p>Das la vuelta a <strong>la carta de arriba</strong> de tu montón y <strong>cantas el total</strong>. Quien abre una serie saca dos.</p>
     </div>
 
     <div class="rblock">
@@ -2490,7 +2446,7 @@ tr:last-child td{border-bottom:0}
 
     <div class="rblock">
       <h3>Tres formas de acabar la serie</h3>
-      <p><strong>Pasarte</strong> de 21: te llevas todas las cartas de la mesa al fondo de tu montón. <strong>Rajarte</strong> (con 11 o más): también te las llevas, pero abres tú. <strong>Clavar 21</strong>: las cartas se retiran y sigues jugando las que quieras.</p>
+      <p><strong>Pasarte</strong> de 21: te llevas la serie al fondo de tu montón. <strong>Rajarte</strong> (con 11 o más): también te la llevas, pero abres tú. <strong>Clavar 21</strong>: se retira la serie y abres tú, con las cartas que quieras.</p>
     </div>
 
     <div class="rblock">
@@ -2510,11 +2466,11 @@ tr:last-child td{border-bottom:0}
 
   <section id="bv-prep">
     <h3 class="sec">Reparto</h3>
-    <p class="sub">Un juego de puro nervio: la única decisión es si te atreves con la siguiente carta. Según Parlett, cuanto más rápido se juega, mejor sale.</p>
+    <p class="sub">Puro nervio: solo decides si te atreves con la siguiente carta. Según Parlett, cuanto más rápido, mejor.</p>
     <ol class="steps">
       <li>Baraja las <strong>52 cartas</strong>, y si queréis, <strong>hasta 4 comodines</strong>.</li>
-      <li>Repártelas todas, <strong>boca abajo y de una en una</strong>. No importa que a alguien le toque una más; eso sí, los que tengan más juegan antes que los que tengan menos.</li>
-      <li><strong>No mires tus cartas.</strong> Cada uno las deja en un montón boca abajo delante.</li>
+      <li>Repártelas todas, <strong>boca abajo y de una en una</strong>. Da igual que a alguien le toque una más, pero quien tenga más juega antes.</li>
+      <li><strong>No mires tus cartas.</strong> Déjalas en un montón boca abajo delante.</li>
     </ol>
   </section>
 
@@ -2525,10 +2481,10 @@ tr:last-child td{border-bottom:0}
         <thead><tr><th>Carta</th><th>Efecto en el total</th></tr></thead>
         <tbody>
           <tr><td><span class="seq"><b class="k" data-c="Ac"></b><b class="k" data-c="7c"></b></span> <strong>As a 10</strong></td><td>Suma su valor. El as vale 1.</td></tr>
-          <tr><td><span class="seq"><b class="k" data-c="Jh"></b></span> <strong>Jota</strong></td><td>Vale <strong>exactamente lo mismo que la carta anterior</strong>, y toma también su color. Si la anterior es un rey, una dama o un comodín, la jota hace de eso. Si es la primera de la serie, vale 0.</td></tr>
-          <tr><td><span class="seq"><b class="k" data-c="Qd"></b></span> <strong>Dama</strong></td><td>Vale 0: el total no cambia.</td></tr>
-          <tr><td><span class="seq"><b class="k" data-c="Ks"></b></span> <strong>Rey</strong></td><td>El total <strong>pasa a ser 20</strong>, vengas de donde vengas.</td></tr>
-          <tr><td><span class="seq"><b class="k" data-c="X"></b></span> <strong>Comodín</strong></td><td>El total <strong>vuelve a 0</strong> y se empieza a contar de nuevo.</td></tr>
+          <tr><td><span class="seq"><b class="k" data-c="Jh"></b></span> <strong>Jota</strong></td><td>Vale <strong>lo mismo que la carta anterior</strong> y toma su color. Sobre un rey, una dama o un comodín, hace de eso. Si abre la serie, vale 0.</td></tr>
+          <tr><td><span class="seq"><b class="k" data-c="Qd"></b></span> <strong>Dama</strong></td><td>El total no cambia.</td></tr>
+          <tr><td><span class="seq"><b class="k" data-c="Ks"></b></span> <strong>Rey</strong></td><td>El total <strong>pasa a ser 20</strong>.</td></tr>
+          <tr><td><span class="seq"><b class="k" data-c="X"></b></span> <strong>Comodín</strong></td><td>El total <strong>vuelve a 0</strong>.</td></tr>
         </tbody>
       </table>
     </div>
@@ -2537,7 +2493,7 @@ tr:last-child td{border-bottom:0}
       <p>El rey hace de las dos cosas: con un total de <strong>10 o menos lo baja a 0</strong>; con <strong>11 o más lo sube a 20</strong>.</p>
     </div>
     <h4>Las rojas no revientan</h4>
-    <p>Si juegas una carta <strong>roja</strong> que llevaría el total a <strong>22 o más</strong>, en vez de sumarla <strong>la restas</strong>. No se puede restar por gusto: si la carta cabe sumando sin pasarte, se suma. La jota tiene el color de la carta a la que copia.</p>
+    <p>Si una carta <strong>roja</strong> llevaría el total a <strong>22 o más</strong>, <strong>la restas</strong>. Si cabe sin pasarte, se suma: no se resta por gusto. La jota tiene el color de la carta que copia.</p>
     <ol class="play">
       <li class="hd">El total va por 19 · tres cartas posibles</li>
       <li><span class="who">+</span><span class="seq"><b class="k" data-c="7h"></b></span><span class="why">roja: 26 no vale, resta → 12</span></li>
@@ -2549,19 +2505,19 @@ tr:last-child td{border-bottom:0}
   <section id="bv-serie">
     <h3 class="sec">La serie</h3>
     <ol class="steps">
-      <li>Empieza el de la izquierda del que reparte: saca <strong>las dos cartas de arriba</strong> de su montón boca arriba y va cantando el total («seis»… «catorce»).</li>
-      <li>Después, cada uno por turno saca <strong>una carta</strong> de arriba de su montón, la pone encima y <strong>canta el nuevo total</strong>.</li>
+      <li>Empieza el de la izquierda del que reparte: saca boca arriba <strong>las dos cartas de arriba</strong> de su montón y canta el total («seis»… «catorce»).</li>
+      <li>Después, por turnos, cada uno saca <strong>una carta</strong> de su montón, la pone encima y <strong>canta el nuevo total</strong>.</li>
       <li>La serie sigue hasta que alguien <strong>se pasa</strong>, <strong>se raja</strong> o <strong>clava 21</strong>.</li>
     </ol>
     <h4>Pasarse · 22 o más</h4>
-    <p>Te llevas <strong>todas las cartas de la serie</strong> y las metes <strong>debajo de tu montón</strong>. Se acaba tu turno, y el siguiente abre una serie nueva con dos cartas.</p>
+    <p>Metes <strong>las cartas de la serie debajo de tu montón</strong>. Pierdes el turno: el siguiente abre una serie nueva con dos cartas.</p>
     <h4>Rajarse · con 11 o más</h4>
-    <p>Si el total es de <strong>11 o más</strong> y no te atreves a sacar, puedes rajarte: recoges las cartas de la mesa y las metes boca abajo <strong>debajo de tu montón</strong>. Luego <strong>abres tú</strong> una serie nueva con las dos cartas de arriba de tu montón, y sigues sacando hasta que te pases, pares o hagas 21.</p>
+    <p>Con <strong>11 o más</strong>, si no te atreves a sacar, puedes rajarte: metes las cartas de la mesa boca abajo <strong>debajo de tu montón</strong>. Luego <strong>abres tú</strong> una serie nueva con dos cartas y sigues sacando hasta que te pases, pares o hagas 21.</p>
     <h4>Clavar 21</h4>
-    <p>Si el total queda en <strong>exactamente 21</strong>, retiras todas las cartas de la serie: con 3 o más jugadores <strong>salen del juego</strong>; a 2, <strong>te las quedas</strong> como botín. Después abres una serie nueva sacando <strong>todas las cartas que quieras</strong>, hasta que te pases, pares o vuelvas a hacer 21.</p>
+    <p>Con <strong>exactamente 21</strong> retiras la serie: con 3 o más jugadores <strong>sale del juego</strong>; a 2, <strong>te la quedas</strong> como botín. Luego abres una serie nueva sacando <strong>las cartas que quieras</strong>, hasta que te pases, pares o vuelvas a hacer 21.</p>
     <div class="note warn">
       <b>Rajarse no sale gratis</b>
-      <p>Te llevas las cartas de la mesa igual que si te pasaras, solo que sin la carta que habrías sacado. La diferencia está en el turno: al pasarte lo pierdes, y al rajarte <strong>abres tú</strong> la serie siguiente.</p>
+      <p>Te llevas las cartas de la mesa como al pasarte, solo que sin la carta que habrías sacado. La diferencia es el turno: al pasarte lo pierdes; al rajarte <strong>abres tú</strong>.</p>
     </div>
   </section>
 
@@ -2572,7 +2528,7 @@ tr:last-child td{border-bottom:0}
       <table>
         <thead><tr><th>Jugadores</th><th>Gana</th></tr></thead>
         <tbody>
-          <tr><td><strong>3 o más</strong></td><td>El que se ha quedado sin cartas. El resto puede seguir para repartirse los puestos.</td></tr>
+          <tr><td><strong>3 o más</strong></td><td>El que se queda sin cartas. El resto puede seguir para repartirse los puestos.</td></tr>
           <tr><td><strong>2</strong></td><td>Quien haya capturado <strong>más cartas haciendo 21</strong>. Si empatan, o nadie ha capturado nada, gana el que se queda sin cartas.</td></tr>
         </tbody>
       </table>
@@ -2592,19 +2548,19 @@ tr:last-child td{border-bottom:0}
       <li><span class="who">Cris</span><span class="seq"><b class="k" data-c="Ad"></b></span><span class="why">«¡veintiuno!»</span></li>
       <li class="hd">Cris retira la serie y abre sacando las que quiera</li>
     </ol>
-    <p class="sub">Con 20 en la mesa, a Cris solo la salvaban un as, una dama, un rey, una jota sobre ese rey, un comodín o una roja. Podía haberse rajado, pero habría cargado con las seis cartas de la mesa.</p>
+    <p class="sub">Con 20, a Cris solo la salvaban un as, una dama, un rey, una jota sobre ese rey, un comodín o una roja. Rajarse le habría costado las seis cartas de la mesa.</p>
   </section>
 
   <section id="bv-var">
     <h3 class="sec">Variantes</h3>
     <ul class="bul">
-      <li><strong>Carta repetida.</strong> Si pactáis esta regla: cuando juegas una carta del mismo valor que la anterior (un 7 sobre un 7, una jota sobre una jota), puedes, si quieres, sacar otra.</li>
-      <li><strong>Con 5 o más jugadores</strong> la partida puede ir demasiado rápida. Una opción es <strong>juntar dos barajas</strong>; si no salen cuentas iguales, los que tengan una más juegan antes.</li>
-      <li><strong>El 21 se pasa a la izquierda.</strong> Otra opción, que puede gustar incluso con menos jugadores: quien hace 21 no retira las cartas, sino que <strong>se las pasa al de su izquierda</strong>, que las mete debajo de su montón. Luego abre una serie nueva con las cartas que quiera.</li>
+      <li><strong>Carta repetida.</strong> Si lo pactáis: al jugar una carta del mismo rango que la anterior (un 7 sobre un 7, una jota sobre una jota), puedes sacar otra si quieres.</li>
+      <li><strong>Con 5 o más jugadores</strong> la partida puede ir demasiado rápida. Una opción es <strong>juntar dos barajas</strong>; si el reparto no sale igual, quien tenga una más juega antes.</li>
+      <li><strong>El 21 se pasa a la izquierda.</strong> Otra opción, también con menos jugadores: quien hace 21 no retira las cartas, sino que <strong>se las pasa al de su izquierda</strong>, que las mete debajo de su montón. Luego abre una serie nueva con las cartas que quiera.</li>
     </ul>
     <div class="note">
       <b>De dónde salen estas reglas</b>
-      <p>Resumen del reglamento original de David Parlett, en parlettgames.uk, en su versión de 2025, que incorpora mejoras de <em class="t">Chicken Out!</em>, el juego publicado a partir de este.</p>
+      <p>Resumen del reglamento original de David Parlett (parlettgames.uk), versión de 2025, con mejoras de <em class="t">Chicken Out!</em>, el juego publicado a partir de este.</p>
     </div>
   </section>
 </div>
@@ -2620,7 +2576,7 @@ tr:last-child td{border-bottom:0}
 
     <div class="rblock">
       <h3>Antes de empezar</h3>
-      <p>Cada uno recibe un <strong>vampiro</strong> (un comodín) y lo deja boca arriba delante: lo puede jugar <strong>una sola vez en toda la partida</strong>. El primero en repartir elige puntuar por <strong>filas</strong> (la Dama) o por <strong>columnas</strong> (el Rey); el otro, lo contrario.</p>
+      <p>Cada uno deja un <strong>vampiro</strong> (un comodín) boca arriba delante: lo puede jugar <strong>una sola vez en la partida</strong>. Quien reparte primero elige puntuar por <strong>filas</strong> (la Dama) o por <strong>columnas</strong> (el Rey); el otro, lo contrario.</p>
     </div>
 
     <div class="rblock">
@@ -2634,7 +2590,7 @@ tr:last-child td{border-bottom:0}
 
     <div class="rblock">
       <h3>Tu turno</h3>
-      <p>Pon una carta en una casilla vacía del ataúd (3 × 3) que <strong>toque por un lado</strong> a otra ya puesta. En diagonal no vale. Hasta llenar las nueve.</p>
+      <p>Pon una carta en una casilla vacía del ataúd (3 × 3) <strong>pegada por un lado</strong> a otra ya puesta; en diagonal no vale. Hasta llenar las nueve.</p>
     </div>
 
     <div class="rblock">
@@ -2643,7 +2599,7 @@ tr:last-child td{border-bottom:0}
       <div class="order" style="margin:.6em 0 0">
         <span>2 del mismo palo<em>×2</em></span><span>3 del mismo color<em>×3</em></span><span class="hi">3 del mismo palo<em>×5</em></span>
       </div>
-      <p class="sub" style="margin-top:10px">El vampiro deja a 0 su fila y su columna.</p>
+      <p class="sub" style="margin-top:10px">El vampiro deja a 0 su fila y su columna, para los dos.</p>
     </div>
 
     <div class="rblock">
@@ -2664,11 +2620,11 @@ tr:last-child td{border-bottom:0}
 
   <section id="dr-prep">
     <h3 class="sec">Preparación</h3>
-    <p class="sub">Un juego de cálculo para dos, que Parlett inventó en un retiro en la costa de East Sussex. Dice que es entretenido incluso jugando uno solo con las dos manos.</p>
+    <p class="sub">Un juego de cálculo para dos, inventado por Parlett en la costa de East Sussex. Según él, entretiene incluso jugando solo con las dos manos.</p>
     <ol class="steps">
-      <li>Baraja de <strong>54 cartas</strong>: las 52 más dos <strong>vampiros</strong>. Si no tenéis vampiros, sirven <strong>dos comodines</strong>.</li>
-      <li>Cada jugador recibe <strong>un vampiro</strong> y lo deja <strong>boca arriba delante</strong>. Puede jugarlo cuando quiera, pero <strong>una sola vez en toda la partida</strong>.</li>
-      <li>El que reparte primero anuncia, antes de repartir, cómo va a puntuar: <strong>a lo ancho, por filas</strong> (el camino de la Dama), o <strong>a lo alto, por columnas</strong> (el del Rey). Al otro le toca la dirección contraria… o negarse a jugar a algo tan absurdo, según el reglamento.</li>
+      <li>Baraja de <strong>54 cartas</strong>: las 52 más dos <strong>vampiros</strong> (o dos comodines).</li>
+      <li>Cada jugador deja <strong>un vampiro boca arriba delante</strong>. Puede jugarlo cuando quiera, pero <strong>una sola vez en la partida</strong>.</li>
+      <li>Antes del primer reparto, quien reparte anuncia cómo puntuará: <strong>por filas</strong> (el camino de la Dama) o <strong>por columnas</strong> (el del Rey). Al otro le toca la contraria.</li>
     </ol>
   </section>
 
@@ -2676,16 +2632,16 @@ tr:last-child td{border-bottom:0}
     <h3 class="sec">El reparto y el ataúd</h3>
     <ol class="steps">
       <li>Reparte <strong>4 cartas a cada uno</strong>, boca abajo.</li>
-      <li>Pon la siguiente <strong>boca arriba en la mesa</strong>: es el centro de un cuadrado de nueve cartas, en tres filas y tres columnas, como un tres en raya. Ese cuadrado es el <strong>ataúd</strong>, y la primera carta, <strong>el primer clavo</strong>.</li>
+      <li>Pon la siguiente <strong>boca arriba en la mesa</strong>: es <strong>el primer clavo</strong>, centro del <strong>ataúd</strong>, un cuadrado de 3 × 3 como un tres en raya.</li>
       <li>El resto, boca abajo: es el mazo.</li>
-      <li>Por turnos, empezando por el que no reparte, cada uno pone una carta boca arriba en una de las ocho casillas libres, <strong>pegada por un lado a una carta que ya esté puesta</strong>. Solo tocar por la esquina no vale.</li>
+      <li>Por turnos, empezando por el que no reparte, cada uno pone una carta boca arriba en una casilla libre <strong>pegada por un lado a otra ya puesta</strong>. Tocar solo por la esquina no vale.</li>
       <li>Se sigue hasta <strong>llenar las nueve casillas</strong>: cuatro cartas cada uno.</li>
     </ol>
     <div class="grid6">
       <div class="row"><b class="em"></b><b class="em ok"></b><b class="em"></b></div>
       <div class="row"><b class="em ok"></b><b class="k" data-c="8h"></b><b class="em ok"></b></div>
       <div class="row"><b class="em"></b><b class="em ok"></b><b class="em"></b></div>
-      <p class="cap">Al empezar solo hay cuatro casillas posibles: las que tocan al clavo por un lado. Las esquinas se abren cuando tienen una carta vecina.</p>
+      <p class="cap">Al empezar solo valen las cuatro casillas que tocan al clavo por un lado. Las esquinas se abren al tener una carta vecina.</p>
     </div>
   </section>
 
@@ -2703,7 +2659,7 @@ tr:last-child td{border-bottom:0}
         </tbody>
       </table>
     </div>
-    <p class="sub">Es decir: la dama solo le sirve a quien puntúa por filas, y el rey solo a quien puntúa por columnas. Al otro le valen cero.</p>
+    <p class="sub">La dama solo le sirve a quien puntúa por filas, y el rey a quien puntúa por columnas.</p>
     <h4>Multiplicadores</h4>
     <div class="scrollx">
       <table>
@@ -2715,25 +2671,25 @@ tr:last-child td{border-bottom:0}
         </tbody>
       </table>
     </div>
-    <p>Una jota, una dama o un rey que valgan 0 <strong>siguen contando por su palo y su color</strong> para multiplicar.</p>
+    <p>Una figura que valga 0 <strong>sigue contando por su palo y su color</strong> para multiplicar.</p>
     <div class="note">
       <b>No se acumulan: cuenta el mayor</b>
-      <p>Tres del mismo color siempre llevan dentro dos del mismo palo, así que una columna como 7♥ K♦ 9♦ cumple el ×2 y el ×3. Se aplica <strong>solo el ×3</strong>. No lo dice con esas palabras, pero se deduce del reglamento: su sistema de fichas da 1, 2, 3 o 5 por línea, nunca una combinación, y los ejemplos de la versión avanzada solo salen así.</p>
+      <p>Tres del mismo color siempre llevan dos del mismo palo: una columna como 7♥ K♦ 9♦ cumple el ×2 y el ×3, y se aplica <strong>solo el ×3</strong>. El reglamento no lo dice así, pero se deduce de su sistema de fichas (1, 2, 3 o 5 por línea, nunca combinados) y de los ejemplos de la versión avanzada.</p>
     </div>
   </section>
 
   <section id="dr-vamp">
     <h3 class="sec">El vampiro</h3>
-    <p>El vampiro <span class="seq"><b class="k" data-c="X"></b></span> se juega como cualquier otra carta: lo pones en una casilla libre en tu turno. Y <strong>chupa toda la puntuación de su fila y su columna</strong>: las dos líneas pasan a valer <strong>0 para los dos jugadores</strong>.</p>
+    <p>El vampiro <span class="seq"><b class="k" data-c="X"></b></span> se juega como otra carta, en una casilla libre en tu turno. <strong>Chupa la puntuación de su fila y su columna</strong>: valen <strong>0 para los dos jugadores</strong>.</p>
     <ul class="bul">
-      <li>Cada uno tiene uno, y solo puede jugarlo <strong>una vez en toda la partida</strong>, en el reparto que elija.</li>
-      <li>Si lo juegas, pones tres cartas normales en vez de cuatro, así que te sobra una. En el reparto siguiente te dan <strong>solo tres</strong>, para que vuelvas a tener cuatro.</li>
+      <li>Cada uno lo juega <strong>una sola vez en la partida</strong>, en el reparto que elija.</li>
+      <li>Si lo juegas, pones tres cartas normales en vez de cuatro y te sobra una. En el reparto siguiente recibes <strong>solo tres</strong>, para volver a tener cuatro.</li>
     </ul>
   </section>
 
   <section id="dr-punt">
     <h3 class="sec">Puntuación</h3>
-    <p>Al llenar el ataúd, cada uno puntúa <strong>su mejor línea</strong> en su dirección: la Dama su mejor fila, el Rey su mejor columna.</p>
+    <p>Al llenar el ataúd, cada uno puntúa <strong>su mejor línea</strong>: la Dama su mejor fila, el Rey su mejor columna.</p>
     <div class="grid6">
       <div class="row"><b class="k" data-c="7h"></b><b class="k" data-c="3h"></b><b class="k" data-c="Qs"></b></div>
       <div class="row"><b class="k" data-c="Kd"></b><b class="k" data-c="8h"></b><b class="k" data-c="5c"></b></div>
@@ -2758,24 +2714,24 @@ tr:last-child td{border-bottom:0}
     <p>La Dama se apunta <strong>40</strong> y el Rey <strong>78</strong>.</p>
     <div class="note">
       <b>Y si hubiera caído un vampiro</b>
-      <p>Si la Dama hubiera jugado su vampiro en la esquina de abajo a la izquierda, en lugar del 9♦, la columna 1 valdría 0 y el Rey bajaría de 78 a <strong>26</strong>. A ella le costaría su fila 3, pero su mejor fila, la de 40, seguiría intacta.</p>
+      <p>Con el vampiro de la Dama en lugar del 9♦, la columna 1 valdría 0 y el Rey bajaría de 78 a <strong>26</strong>. A ella le costaría su fila 3, pero su mejor fila, la de 40, seguiría intacta.</p>
     </div>
     <h4>Si las mejores líneas empatan</h4>
-    <p>Si la mejor línea de los dos vale lo mismo, cada uno puntúa <strong>su segunda mejor</strong>. Si también empatan, <strong>la tercera</strong>, aunque vuelvan a empatar.</p>
+    <p>Si las dos mejores valen lo mismo, cada uno puntúa <strong>su segunda mejor</strong>. Si también empatan, <strong>la tercera</strong>, aunque vuelvan a empatar.</p>
   </section>
 
   <section id="dr-fin">
     <h3 class="sec">La partida</h3>
     <ol class="steps">
-      <li>Se juegan <strong>seis repartos</strong>, repartiendo por turnos.</li>
-      <li>En cada uno, el que reparte retira el ataúd, coge el mazo de cartas sin usar y reparte <strong>otras 4 a cada uno</strong> y una boca arriba como primer clavo del ataúd nuevo.</li>
+      <li>Se juegan <strong>seis repartos</strong>, alternando quién reparte.</li>
+      <li>En cada uno, quien reparte retira el ataúd y, del mazo sin usar, da <strong>otras 4 a cada uno</strong> y una boca arriba como primer clavo.</li>
       <li>Gana quien sume <strong>más puntos en los seis repartos</strong>. Si empatan, gana quien más puntos hiciera <strong>en el sexto</strong>.</li>
     </ol>
   </section>
 
   <section id="dr-avanzada">
     <h3 class="sec">Versión avanzada</h3>
-    <p class="sub">Una variante desmesurada que añade dos combinaciones más, y en la que los multiplicadores <strong>sí se combinan</strong>.</p>
+    <p class="sub">Una variante desmesurada con dos combinaciones más, en la que los multiplicadores <strong>sí se combinan</strong>.</p>
     <div class="scrollx">
       <table>
         <thead><tr><th>La línea tiene</th><th class="num">Total</th></tr></thead>
@@ -2786,7 +2742,7 @@ tr:last-child td{border-bottom:0}
         </tbody>
       </table>
     </div>
-    <p>Lo del palo y el color se combina con lo del número y la escalera; dentro de cada grupo cuenta el mayor. Los ejemplos del reglamento:</p>
+    <p>Palo y color se combinan con número y escalera; dentro de cada grupo cuenta el mayor. Ejemplos del reglamento:</p>
     <div class="scrollx">
       <table>
         <thead><tr><th>Línea</th><th>Cálculo</th><th class="num">Puntos</th></tr></thead>
@@ -2799,10 +2755,10 @@ tr:last-child td{border-bottom:0}
         </tbody>
       </table>
     </div>
-    <p class="sub">En la práctica son casi imposibles: en cuanto hay dos cartas de la combinación puestas, el rival pone una tercera que la estropea.</p>
+    <p class="sub">En la práctica son casi imposibles: con dos cartas de la combinación puestas, el rival pone una tercera que la estropea.</p>
     <div class="note">
       <b>De dónde salen estas reglas</b>
-      <p>Resumen del reglamento original de David Parlett, en parlettgames.uk. El original tenía además un sistema de bonificaciones que el propio Parlett eliminó por complicado.</p>
+      <p>Resumen del reglamento original de David Parlett (parlettgames.uk). Parlett quitó del original un sistema de bonificaciones por complicado.</p>
     </div>
   </section>
 </div>
@@ -2867,7 +2823,7 @@ tr:last-child td{border-bottom:0}
 
   <section id="mt-cartas">
     <h3 class="sec">Cartas y orden</h3>
-    <p class="sub">Un juego de cartas raro: <strong>de información perfecta</strong>. Como se reparte toda la baraja, cada jugador sabe desde el principio dónde está cada carta. Se juega pensando, como un ajedrez.</p>
+    <p class="sub"><strong>Información perfecta</strong>: se reparte toda la baraja, así que cada jugador sabe desde el principio dónde está cada carta.</p>
     <p>Se usan <strong>20 cartas</strong> de una baraja francesa: el <strong>as, el 10, el rey, la dama y el 7</strong> de cada palo.</p>
     <h4>Dentro de cada palo</h4>
     <div class="order">
@@ -2882,12 +2838,12 @@ tr:last-child td{border-bottom:0}
       <b class="k big" data-c="Ad"></b>
       <em class="t" style="font-size:.72rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase">menor</em>
     </div>
-    <p class="sub">Tréboles, picas, corazones, diamantes. Quien haya jugado al Skat o al 66 reconocerá el 10 entre el as y el rey, y los valores 11, 10, 4 y 3.</p>
+    <p class="sub">Tréboles, picas, corazones, diamantes. El 10 entre el as y el rey y los valores 11, 10, 4 y 3 son los del Skat y el 66.</p>
   </section>
 
   <section id="mt-partida">
     <h3 class="sec">Las cuatro manos</h3>
-    <p>Una partida son <strong>4 manos</strong>, agrupadas en dos rondas. El truco está en que cada reparto <strong>se juega dos veces</strong>: una con cada mano.</p>
+    <p>Una partida son <strong>4 manos</strong> : cada reparto <strong>se juega dos veces</strong>, la segunda con las manos intercambiadas.</p>
     <div class="scrollx">
       <table>
         <thead><tr><th>Mano</th><th>Sale</th><th>Cartas</th></tr></thead>
@@ -2899,16 +2855,16 @@ tr:last-child td{border-bottom:0}
         </tbody>
       </table>
     </div>
-    <p class="sub">En cada mano sale el que reparte. En la 2.ª y la 4.ª, «el que reparte» es el que no repartió la anterior, aunque no haya barajado.</p>
+    <p class="sub">Sale el que reparte. En la 2.ª y la 4.ª cuenta como tal el que no repartió la anterior, aunque no baraje.</p>
     <div class="note">
       <b>Cada uno deja sus cartas delante</b>
-      <p>Las cartas jugadas no se mezclan: cada jugador las va dejando <strong>delante de sí</strong>. Así, al acabar la mano, cada uno recoge exactamente las diez suyas para intercambiarlas.</p>
+      <p>Las cartas jugadas no se mezclan: cada uno las deja <strong>delante de sí</strong> para recoger, al acabar la mano, sus diez e intercambiarlas.</p>
     </div>
   </section>
 
   <section id="mt-jugada">
     <h3 class="sec">La jugada</h3>
-    <p class="sub">Aquí no se habla de bazas sino de <strong>jugadas</strong>, igual que en un juego de tablero: una carta de salida y la respuesta del otro.</p>
+    <p class="sub">Aquí no hay bazas sino <strong>jugadas</strong>: una carta de salida y la respuesta del otro.</p>
     <ol class="steps">
       <li>El que sale juega <strong>la carta que quiera</strong>.</li>
       <li>El otro tiene que <strong>servir el palo</strong> si tiene alguna carta de ese palo.</li>
@@ -2932,7 +2888,7 @@ tr:last-child td{border-bottom:0}
   <section id="mt-mate">
     <h3 class="sec">El mate</h3>
     <p>Si sales con una carta que el otro <strong>no puede servir</strong> —no le queda ninguna de ese palo <em class="t">ni</em> ninguna de ese número—, le das <strong>mate</strong> y la mano termina ahí.</p>
-    <p>Puntúas <strong>el valor de la carta con la que das mate, multiplicado por el número de la jugada</strong>:</p>
+    <p>Puntúas <strong>el valor de la carta de mate × el número de la jugada</strong>:</p>
     <div class="scrollx">
       <table>
         <thead><tr><th>Carta</th><th class="num">Valor</th></tr></thead>
@@ -2948,11 +2904,11 @@ tr:last-child td{border-bottom:0}
     <p class="sub">Un mate con as en la tercera jugada vale 11 × 3 = 33.</p>
     <div class="note warn">
       <b>El 7 manda poco pero puntúa mucho</b>
-      <p>Es la carta más baja de su palo, pero un mate con un 7 vale <strong>7</strong>: más que con rey (4) o con dama (3).</p>
+      <p>Es la más baja de su palo, pero un mate con 7 vale <strong>7</strong>: más que con rey (4) o dama (3).</p>
     </div>
     <div class="note">
       <b>Mate tarde vale más</b>
-      <p>Cuanto más avanzada la jugada, más multiplica. Un mate con dama en la jugada 10 (30) vale casi lo mismo que uno con as en la tercera (33).</p>
+      <p>Un mate con dama en la jugada 10 (30) vale casi lo que uno con as en la tercera (33).</p>
     </div>
     <p>Si se juegan todas las cartas <strong>sin mate</strong>, la mano queda en <strong>tablas</strong> y nadie puntúa.</p>
   </section>
@@ -2989,30 +2945,30 @@ tr:last-child td{border-bottom:0}
     </ol>
     <div class="note warn">
       <b>Dónde se equivocó Ana</b>
-      <p>En la jugada 5 podía servir el número con el <strong>7♥</strong> en vez del 7♠. Perdía la jugada igual, pero se quedaba con una pica, y el 10♠ de Bru ya no le daba mate. Quedarte sin un palo <em class="t">y</em> sin un número a la vez es exactamente lo que el rival busca.</p>
+      <p>En la jugada 5 podía servir el número con el <strong>7♥</strong> en vez del 7♠. Perdía igual la jugada, pero conservaba una pica y el 10♠ de Bru ya no era mate. Quedarte a la vez sin un palo <em class="t">y</em> sin un número es lo que busca el rival.</p>
     </div>
   </section>
 
   <section id="mt-apartar">
     <h3 class="sec">Apartar una carta</h3>
-    <p class="sub">En el original, <em class="t">foreplace</em>. Una apuesta al empezar cada mano: te quitas una carta a cambio de puntuar más si ganas.</p>
+    <p class="sub">En el original, <em class="t">foreplace</em>: te quitas una carta a cambio de puntuar más si ganas la mano.</p>
     <ol class="steps">
-      <li>Antes de la primera jugada, por turno y <strong>empezando por el que va a salir</strong>, cada jugador puede <strong>apartar una carta</strong>: la saca de la mano y la deja boca arriba en la mesa, fuera de juego.</li>
+      <li>Antes de la primera jugada, <strong>empezando por el que va a salir</strong>, cada jugador puede <strong>apartar una carta</strong>: la deja boca arriba en la mesa, fuera de juego.</li>
       <li>Si el primero aparta una carta, el segundo <strong>no puede apartar una del mismo número ni del mismo palo</strong>.</li>
       <li>Si gana la mano <strong>quien apartó</strong>, puntúa el valor de la carta de mate × <strong>(jugadas + 1)</strong>.</li>
       <li>Si apartan <strong>los dos</strong>, la mano dura solo <strong>9 jugadas</strong>.</li>
-      <li>Si aparta <strong>solo uno</strong> y no hay mate en 9 jugadas, para la décima <strong>vuelve a usar la carta que jugó en la novena</strong>.</li>
+      <li>Si aparta <strong>solo uno</strong> y no hay mate en 9 jugadas, <strong>quien apartó</strong> juega en la décima <strong>la misma carta que jugó en la novena</strong>.</li>
     </ol>
     <div class="note">
       <b>Sobremate</b>
-      <p>Si quien apartó da mate en esa décima jugada, con la carta repetida, su puntuación <strong>se dobla</strong>: el valor de la carta × 22. En el original, <em class="t">overmate</em>.</p>
+      <p>Si quien apartó da mate en la décima jugada con la carta repetida, puntúa <strong>el doble</strong>: valor de la carta × 22. En el original, <em class="t">overmate</em>.</p>
     </div>
   </section>
 
   <section id="mt-var">
     <h3 class="sec">Variantes</h3>
     <h4>Jugada libre</h4>
-    <p>Una vez por mano, un jugador puede anunciar <strong>«jugada libre»</strong> y servir <strong>por número</strong> aunque tenga cartas del palo. Una vez usada, ya no la tiene ninguno de los dos hasta la mano siguiente.</p>
+    <p>Una sola vez por mano, entre los dos, un jugador puede anunciar <strong>«jugada libre»</strong> y servir <strong>por número</strong> aunque tenga cartas del palo.</p>
     <h4>Privilegio del rey</h4>
     <p>Si alguien sale con un <strong>rey</strong>, el otro tiene que responder <strong>con un rey</strong> si le queda alguno. Solo si no tiene reyes sirve el palo.</p>
     <h4>Privilegio de las figuras</h4>
@@ -3023,7 +2979,7 @@ tr:last-child td{border-bottom:0}
     <p>Una baraja especial de 20 cartas <strong>sin damas</strong>, con una copia más del <strong>A♦, 10♥, K♠ y 7♣</strong>. Si en una jugada salen dos cartas idénticas, <strong>vuelve a salir el mismo</strong> que salió.</p>
     <div class="note">
       <b>De dónde sale este juego</b>
-      <p>Lo publicó G. Capellen en Alemania en 1915, en un folleto titulado «¡Dos nuevos juegos de guerra!», junto con una variante del ajedrez. Pasó casi desapercibido hasta que Sid Sackson lo incluyó en <em class="t">A Gamut of Games</em> (1969). Resumen de las reglas de pagat.com, de John McLeod, basadas en una contribución de Doran Gaston.</p>
+      <p>Lo publicó G. Capellen en Alemania en 1915, en el folleto «¡Dos nuevos juegos de guerra!», junto a una variante del ajedrez. Lo rescató Sid Sackson en <em class="t">A Gamut of Games</em> (1969). Resumen de pagat.com (John McLeod), a partir de una contribución de Doran Gaston.</p>
     </div>
   </section>
 </div>
@@ -3061,7 +3017,7 @@ tr:last-child td{border-bottom:0}
 
     <div class="rblock">
       <h3>El cambio</h3>
-      <p>Tras ganar una baza y antes de robar, puedes <strong>cambiar el 7 de triunfo</strong> por la carta de triunfo que está boca arriba. Si esa carta es un 7 o menor, se cambia <strong>por el 2</strong>.</p>
+      <p>Quien acaba de ganar una baza, antes de robar, puede <strong>cambiar el 7 de triunfo</strong> por la carta de triunfo boca arriba. Si esa carta es un 7 o menor, se cambia <strong>por el 2</strong>.</p>
     </div>
 
     <div class="rblock">
@@ -3082,8 +3038,8 @@ tr:last-child td{border-bottom:0}
 
   <section id="br-cartas">
     <h3 class="sec">Cartas y valores</h3>
-    <p class="sub">De la misma familia que el Tute: un juego de bazas con triunfo en el que no se reparte todo al principio, sino que se va robando del mazo.</p>
-    <p>Se juega con la <strong>baraja española de 40 cartas</strong>. Este es el orden de mayor a menor en cada palo, y lo que vale cada carta al contar:</p>
+    <p class="sub">Familia del Tute: bazas con triunfo, pero robando del mazo en vez de repartirlo todo al principio.</p>
+    <p><strong>Baraja española de 40 cartas</strong>. Orden de cada palo, de mayor a menor, y puntos de cada carta:</p>
     <div class="scrollx">
       <table>
         <thead><tr><th>Carta</th><th class="num">Puntos</th></tr></thead>
@@ -3105,7 +3061,7 @@ tr:last-child td{border-bottom:0}
 
   <section id="br-prep">
     <h3 class="sec">Preparación y reparto</h3>
-    <p class="sub">Se juega normalmente a dos o a cuatro. A cuatro, por parejas: los compañeros se sientan enfrente.</p>
+    <p class="sub">A dos o a cuatro. A cuatro, por parejas, con los compañeros enfrente.</p>
     <h4>Con cuatro: sorteo de parejas</h4>
     <ol class="steps">
       <li>Cada uno saca una carta y la enseña. <strong>Las dos más altas juegan contra las dos más bajas.</strong></li>
@@ -3117,7 +3073,7 @@ tr:last-child td{border-bottom:0}
       <li>Reparte <strong>tres cartas a cada jugador</strong>, de una en una, en sentido contrario a las agujas del reloj.</li>
       <li>Descubre la siguiente carta: su palo es el <strong>triunfo</strong>. Se deja boca arriba junto al mazo, en el centro.</li>
     </ol>
-    <p>En los juegos siguientes, el turno de dar sigue rotando en el mismo sentido.</p>
+    <p>El turno de dar rota en ese mismo sentido.</p>
   </section>
 
   <section id="br-baza">
@@ -3126,8 +3082,7 @@ tr:last-child td{border-bottom:0}
       <li>Sale el jugador a la <strong>derecha del que da</strong>: el «mano». Juega una carta boca arriba.</li>
       <li>Los demás, por turno, juegan <strong>la carta que quieran</strong>: no hay obligación de asistir al palo ni de jugar triunfo.</li>
       <li>Gana la baza <strong>el triunfo más alto</strong>. Si nadie ha jugado triunfo, gana <strong>la carta más alta del palo de salida</strong>.</li>
-      <li>Cada jugador <strong>roba una carta</strong> del mazo, empezando por quien ganó la baza.</li>
-      <li>Quien ganó sale a la siguiente.</li>
+      <li>Cada jugador <strong>roba una carta</strong> del mazo, empezando por quien ganó la baza, que sale a la siguiente.</li>
     </ol>
     <ol class="play">
       <li class="hd">Triunfo: oros · Ana y Cris contra Bru y Dani</li>
@@ -3138,7 +3093,7 @@ tr:last-child td{border-bottom:0}
       <li class="hd">Gana Dani: 10 + 3 = 13 puntos para Bru y Dani</li>
     </ol>
     <h4>Cuándo se acaba</h4>
-    <p>Se juega robando hasta vaciar el mazo; la carta de triunfo boca arriba es la última que se roba. Luego se juegan <strong>las tres últimas bazas</strong> con lo que quede en la mano, ya sin robar.</p>
+    <p>Se roba hasta vaciar el mazo; la carta de triunfo boca arriba es la última. Luego se juegan <strong>las tres últimas bazas</strong> sin robar.</p>
     <div class="scrollx">
       <table>
         <thead><tr><th>Jugadores</th><th class="num">Bazas robando</th><th class="num">Sin robar</th><th class="num">Total</th></tr></thead>
@@ -3152,7 +3107,7 @@ tr:last-child td{border-bottom:0}
 
   <section id="br-cambio">
     <h3 class="sec">El cambio del siete y del dos</h3>
-    <p>Después de <strong>ganar una baza</strong> y <strong>antes de robar</strong>, cualquier jugador puede recoger la carta de triunfo que está boca arriba y dejar en su lugar:</p>
+    <p>Quien acaba de <strong>ganar una baza</strong>, <strong>antes de robar</strong>, puede recoger la carta de triunfo boca arriba y dejar en su lugar:</p>
     <div class="scrollx">
       <table>
         <thead><tr><th>Si la de triunfo es…</th><th>Se cambia por</th></tr></thead>
@@ -3166,22 +3121,22 @@ tr:last-child td{border-bottom:0}
       <b>Hasta la penúltima baza</b>
       <p>El cambio <strong>no se puede hacer después de jugada la penúltima baza</strong>.</p>
     </div>
-    <p class="sub">Con triunfo de oros y el as de oros boca arriba, quien tenga el 7 de oros y gane una baza se queda con el as, la carta más fuerte de la partida, a cambio de un 7 que no vale nada.</p>
+    <p class="sub">Con el as de oros boca arriba, quien tenga el 7 de oros y gane una baza se lleva el as, la carta más fuerte, a cambio de un 7 sin puntos.</p>
   </section>
 
   <section id="br-tanteo">
     <h3 class="sec">Tanteo</h3>
     <ol class="steps">
       <li>Acabado el juego, cada jugador o pareja <strong>suma los puntos de las cartas</strong> de sus bazas. Si se juega por parejas, el tanteo es común.</li>
-      <li>Gana el juego quien <strong>más puntos</strong> tenga. Como hay 120 en total, basta con <strong>61</strong>.</li>
+      <li>Gana el juego quien <strong>más puntos</strong> tenga: de 120, basta con <strong>61</strong>.</li>
       <li>Si cada uno hace <strong>60</strong>, hay empate y el juego <strong>se anula</strong>.</li>
-      <li>Antes de empezar se pacta <strong>cuántos juegos</strong> forman la partida. La gana quien antes llegue a ese número de juegos ganados.</li>
+      <li>Antes de empezar se pacta <strong>cuántos juegos ganados</strong> hacen falta para llevarse la partida.</li>
     </ol>
   </section>
 
   <section id="br-senas">
     <h3 class="sec">Las señas</h3>
-    <p>Jugando por parejas, <strong>no se puede decir ni enseñar</strong> al compañero lo que tienes. Pero sí se permite entenderse con <strong>señas</strong>, a escondidas de los rivales. Estas son las más admitidas:</p>
+    <p>Por parejas, <strong>no se puede decir ni enseñar</strong> al compañero lo que tienes, pero sí hacerle <strong>señas</strong> a escondidas de los rivales. Las más admitidas:</p>
     <div class="scrollx">
       <table>
         <thead><tr><th>Seña</th><th>Significa</th></tr></thead>
@@ -3198,12 +3153,12 @@ tr:last-child td{border-bottom:0}
         </tbody>
       </table>
     </div>
-    <p class="sub">La gracia está en que las vea tu compañero y no los rivales. Cada mesa acaba teniendo sus señas propias: pactadlas antes.</p>
+    <p class="sub">Cada mesa tiene sus señas propias: pactadlas antes.</p>
   </section>
 
   <section id="br-var">
     <h3 class="sec">Variantes</h3>
-    <p class="sub">La brisca se juega en medio mundo y cada sitio tiene sus costumbres. Estas aparecen en la Wikipedia en español; si en tu mesa se juega alguna, pactadla antes.</p>
+    <p class="sub">Costumbres recogidas en la Wikipedia en español. Si jugáis alguna, pactadla antes.</p>
     <ul class="bul">
       <li><strong>Cambio en cualquier momento.</strong> El 7 (o el 2) se puede cambiar en cualquier momento, incluso a mitad de baza, siempre que ya hayas ganado alguna baza y antes del último robo.</li>
       <li><strong>Enseñarse las cartas.</strong> Jugando por parejas, al principio los compañeros se intercambian las cartas para ver qué tiene el otro.</li>
@@ -3218,7 +3173,7 @@ tr:last-child td{border-bottom:0}
     </div>
     <div class="note">
       <b>De dónde salen estas reglas</b>
-      <p>Resumen del reglamento de <strong>Heraclio Fournier</strong>, el fabricante de naipes de Vitoria (nhfournier.es). Pagat no tiene todavía las reglas de la brisca y remite precisamente a esa página. Las variantes son de la Wikipedia en español.</p>
+      <p>Resumen del reglamento de <strong>Heraclio Fournier</strong>, el fabricante de naipes de Vitoria (nhfournier.es); Pagat no tiene reglas propias de la brisca y remite a esa página. Las variantes, de la Wikipedia en español.</p>
     </div>
   </section>
 </div>
@@ -3238,7 +3193,7 @@ tr:last-child td{border-bottom:0}
         <li><span class="lbl">A cada jugador</span><span style="margin-left:auto"><strong>5 cartas</strong></span></li>
         <li><span class="lbl">El resto</span><span style="margin-left:auto">mazo boca abajo</span></li>
       </ul>
-      <p class="sub" style="margin-top:10px">No se destapa ninguna carta: <strong>al empezar no hay triunfo</strong>. Lo fija el primer cante.</p>
+      <p class="sub" style="margin-top:10px">No se destapa ninguna carta: <strong>no hay triunfo</strong> hasta el primer cante.</p>
     </div>
 
     <div class="rblock">
@@ -3251,7 +3206,7 @@ tr:last-child td{border-bottom:0}
 
     <div class="rblock">
       <h3>La baza</h3>
-      <p><strong>No hay que asistir.</strong> Gana la carta más alta del palo de salida, o el triunfo más alto si ya lo hay. Tras cada baza se roba, empezando por quien la gana.</p>
+      <p><strong>No hay que asistir.</strong> Gana el triunfo más alto; si no hay ninguno en la baza, la carta más alta del palo de salida. Tras cada baza se roba, empezando por quien la gana.</p>
     </div>
 
     <div class="rblock">
@@ -3278,8 +3233,8 @@ tr:last-child td{border-bottom:0}
 
   <section id="qc-cartas">
     <h3 class="sec">Cartas y valores</h3>
-    <p class="sub">Un pariente de la Briscola italiana, que se juega en Sicilia: mismo orden y mismos valores, pero con <strong>cantes</strong>, que además de dar puntos deciden el triunfo. En otros sitios se le llama <em class="t">Marianna</em>, que es el juego del que sale.</p>
-    <p>Baraja de <strong>40 cartas</strong> de palos latinos. En Sicilia se usa la siciliana; la <strong>española</strong> es equivalente, con el rey, el caballo y la sota como figuras.</p>
+    <p class="sub">Pariente siciliano de la Briscola: mismo orden y valores, pero con <strong>cantes</strong> que dan puntos y deciden el triunfo. En otros sitios se le llama <em class="t">Marianna</em>, el juego del que sale.</p>
+    <p>Baraja de <strong>40 cartas</strong> de palos latinos: en Sicilia, la siciliana; la <strong>española</strong> es equivalente, con rey, caballo y sota.</p>
     <div class="scrollx">
       <table>
         <thead><tr><th>Carta</th><th class="num">Puntos</th></tr></thead>
@@ -3311,8 +3266,8 @@ tr:last-child td{border-bottom:0}
     <ol class="steps">
       <li>Sale a la primera baza el jugador a la <strong>derecha del que reparte</strong>.</li>
       <li>Cada uno juega <strong>la carta que quiera</strong>: no hay obligación de asistir al palo, ni antes ni después de que haya triunfo.</li>
-      <li>Mientras no haya triunfo, gana <strong>la carta más alta del palo de salida</strong>. Una carta de otro palo no puede ganar.</li>
       <li>Si ya hay triunfo y en la baza se ha jugado alguno, gana <strong>el triunfo más alto</strong>.</li>
+      <li>Si no, gana <strong>la carta más alta del palo de salida</strong>. Una carta de otro palo no puede ganar.</li>
       <li>Empezando por quien la ganó, cada jugador <strong>roba una carta</strong> del mazo para volver a tener cinco. Quien ganó sale a la siguiente.</li>
     </ol>
     <p class="sub">El mazo tiene 20 cartas: se juegan 5 bazas robando y las 5 últimas con lo que quede en la mano.</p>
@@ -3338,7 +3293,7 @@ tr:last-child td{border-bottom:0}
     </ul>
     <div class="note warn">
       <b>El triunfo cuenta al acabar la baza</b>
-      <p>Lo que decide la baza es el triunfo que haya <strong>cuando termina</strong>. Si la primera marianna se canta a mitad de baza, las cartas de ese palo que ya estuvieran en la mesa pasan a ser triunfo.</p>
+      <p>Decide el triunfo que haya <strong>cuando termina la baza</strong>: si la primera marianna se canta a mitad de baza, las cartas de ese palo ya jugadas en ella también son triunfo.</p>
     </div>
     <ol class="play">
       <li class="hd">Sin triunfo todavía · Ana y Cris contra Bru y Dani</li>
@@ -3363,20 +3318,20 @@ tr:last-child td{border-bottom:0}
 
   <section id="qc-cubrir">
     <h3 class="sec">Variante: cubrirse</h3>
-    <p class="sub">Se puede jugar en el 500 o en la Marianna. Permite formar una marianna entre los dos compañeros.</p>
+    <p class="sub">Vale en el 500 y en la Marianna: los compañeros forman una marianna entre los dos.</p>
     <ol class="steps">
-      <li>Si todavía <strong>no hay triunfo</strong> y a quien le toca salir tiene un rey o un caballo, antes de salir puede preguntar a su compañero: <strong>«¿Me cubres en…?»</strong>, nombrando el palo. Por ejemplo, «¿me cubres en oros?».</li>
+      <li>Si aún <strong>no hay triunfo</strong> y quien va a salir tiene un rey o un caballo, antes de salir puede preguntar a su compañero <strong>«¿Me cubres en…?»</strong> y el palo: «¿me cubres en oros?».</li>
       <li>Si el compañero tiene la otra carta de la marianna de ese palo, puede decir que sí.</li>
       <li>Entonces el primero <strong>sale con su rey o su caballo</strong>, y el compañero tiene que jugar <strong>la otra carta</strong> en esa baza.</li>
-      <li>Si ganan la baza, se apuntan <strong>20 puntos</strong> (en vez de los 40 de una marianna en una sola mano) y ese palo pasa a ser triunfo.</li>
-      <li>Si no la ganan, porque un rival juega el as o el tres de ese palo, no puntúan y sigue sin haber triunfo.</li>
+      <li>Si ganan la baza, se apuntan <strong>20 puntos</strong> (no los 40 de una marianna de un solo jugador) y ese palo pasa a ser triunfo.</li>
+      <li>Si un rival la gana con el as o el tres del palo, no puntúan y sigue sin haber triunfo.</li>
     </ol>
     <p>Una vez fijado el triunfo, ya no se puede formar una marianna entre compañeros.</p>
   </section>
 
   <section id="qc-marianna">
     <h3 class="sec">La Marianna, el juego original</h3>
-    <p class="sub">El 500 es la versión siciliana de la Marianna. Esta es la base, con lo que cambia:</p>
+    <p class="sub">El 500 es la versión siciliana de la Marianna. Lo que cambia:</p>
     <div class="scrollx">
       <table>
         <thead><tr><th></th><th>500</th><th>Marianna</th></tr></thead>
@@ -3394,7 +3349,7 @@ tr:last-child td{border-bottom:0}
     <p>En la Marianna, si en una misma baza cantan dos jugadores distintos, el triunfo lo marca el cante del que haya jugado <strong>más tarde</strong> en esa baza.</p>
     <h4>Otras costumbres de la Marianna</h4>
     <ul class="bul">
-      <li><strong>Cantar al empezar la baza.</strong> Solo se canta antes de que se juegue la primera carta; quien sale espera unos segundos por si alguien quiere cantar. Da pie a hacer como que vas a cantar para que otro se guarde el suyo.</li>
+      <li><strong>Cantar al empezar la baza.</strong> Solo se canta antes de la primera carta; quien sale espera unos segundos por si alguien canta. Da pie a amagar un cante para que otro se guarde el suyo.</li>
       <li><strong>Cantes más bajos:</strong> 20, 40, 60 y 80.</li>
       <li><strong>Solo canta quien sale.</strong> Para cantar hay que ganar una baza y tener la salida.</li>
       <li><strong>Triunfo fijo.</strong> El primer cante fija el triunfo y los demás solo dan puntos, como en el 500.</li>
@@ -3406,7 +3361,7 @@ tr:last-child td{border-bottom:0}
     </div>
     <div class="note">
       <b>De dónde salen estas reglas</b>
-      <p>Resumen de la página <em class="t">Marianna</em> de pagat.com, de John McLeod, basada en información de Paolo Ronzoni; el 500 (<em class="t">Cinquecento</em>) está descrito en ella como variante siciliana.</p>
+      <p>Resumen de la página <em class="t">Marianna</em> de pagat.com (John McLeod), con información de Paolo Ronzoni; el 500 (<em class="t">Cinquecento</em>) aparece ahí como variante siciliana.</p>
     </div>
   </section>
 </div>
