@@ -705,7 +705,7 @@ tr:last-child td{border-bottom:0}
         <span class="go" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 1.5 8.5 6 4 10.5"/></svg></span>
       </button>
     </li>
-    <li data-k="hearts a 2 dos jugadores corazones pareja variante baraja recortada 28 cartas triunfo trump cartas muertas dead card dama de picas luna 20 puntos gamerules riffle shuffle roll youtube">
+    <li data-k="hearts a 2 dos jugadores corazones pareja variante baraja recortada 28 cartas cartas muertas widow dead card dama de picas luna 20 puntos gamerules riffle shuffle roll youtube">
       <button class="tile" type="button" data-go="hearts2" style="--ac:var(--hearts2)">
         <span class="art" aria-hidden="true">
           <b class="k" data-c="Qs" style="--r:-8deg"></b>
@@ -1694,7 +1694,7 @@ tr:last-child td{border-bottom:0}
     </div>
     <div class="note">
       <b>¿Solo dos?</b>
-      <p>Tiene ficha propia: <a href="#/hearts2"><strong>Hearts a 2 jugadores</strong></a>. Cambia bastante: baraja de 28 cartas y <strong>corazones al triunfo</strong>.</p>
+      <p>Tiene ficha propia: <a href="#/hearts2"><strong>Hearts a 2 jugadores</strong></a>. Cambia bastante: baraja de 28 cartas, dos cartas muertas y <strong>sin pase</strong>.</p>
     </div>
   </section>
 
@@ -1836,7 +1836,7 @@ tr:last-child td{border-bottom:0}
 
 <!-- ================= HEARTS A 2 ================= -->
 <div class="wrap gv" id="g-hearts2" hidden style="--ac:var(--hearts2)">
-  <p class="kicker">Variante &middot; baraja de 28 y corazones al triunfo</p>
+  <p class="kicker">Variante &middot; baraja de 28 y dos cartas muertas</p>
   <h2>Hearts a 2</h2>
   <ul class="chips"><li>2 jugadores</li><li>28 cartas</li><li>13 cada uno</li><li>13 bazas</li><li>20 puntos por mano</li><li>15 min</li></ul>
 
@@ -1853,8 +1853,9 @@ tr:last-child td{border-bottom:0}
     </div>
 
     <div class="rblock">
-      <h3>Los corazones son triunfo</h3>
-      <p>Un corazón <strong>gana cualquier baza</strong> en la que se juegue. Pero cada corazón vale 1 punto en contra: cortar es <strong>ganar la baza y comerte el punto</strong>.</p>
+      <h3>La baza</h3>
+      <p>Sirve el palo de salida si puedes; si no, juega cualquier carta. Gana <strong>la más alta del palo de salida</strong>: no hay triunfo.</p>
+      <p>No abras con corazón hasta que alguien haya descartado uno.</p>
     </div>
 
     <div class="rblock">
@@ -1881,8 +1882,8 @@ tr:last-child td{border-bottom:0}
   <nav class="snav" aria-label="Secciones"><ul>
     <li><a href="#h2-baraja">La baraja</a></li>
     <li><a href="#h2-prep">Reparto</a></li>
-    <li><a href="#h2-triunfo">Triunfo</a></li>
     <li><a href="#h2-baza">La baza</a></li>
+    <li><a href="#h2-corazones">Corazones</a></li>
     <li><a href="#h2-punt">Puntos</a></li>
     <li><a href="#h2-fin">Fin</a></li>
     <li><a href="#h2-dif">Diferencias</a></li>
@@ -1906,7 +1907,7 @@ tr:last-child td{border-bottom:0}
     </div>
     <div class="note warn">
       <b>La dama sube de golpe</b>
-      <p>A la <span class="seq"><b class="k" data-c="Qs"></b></span> entre las picas solo la gana el <span class="seq"><b class="k" data-c="As"></b></span>. Si la tienes tú, es casi imposible soltarla sirviendo picas.</p>
+      <p>A la <span class="seq"><b class="k" data-c="Qs"></b></span> solo la gana el <span class="seq"><b class="k" data-c="As"></b></span>. Si la tienes tú, es casi imposible soltarla sirviendo picas.</p>
     </div>
     <p class="sub">Y quedan <strong>7 corazones</strong> (2, 4, 6, 8, 10, Q y A), que son los 7 puntos sueltos de la mano.</p>
   </section>
@@ -1933,40 +1934,34 @@ tr:last-child td{border-bottom:0}
     </div>
   </section>
 
-  <section id="h2-triunfo">
-    <h3 class="sec">Los corazones son triunfo</h3>
-    <p>Gana la baza <strong>el corazón más alto</strong>; si no se ha jugado ningún corazón, gana <strong>la carta más alta del palo de salida</strong>. Un corazón, por bajo que sea, <strong>corta cualquier otro palo</strong>.</p>
-    <div class="note warn">
-      <b>Cortar te da la baza y el punto</b>
-      <p>Los corazones son a la vez <strong>el triunfo y los puntos</strong>. Si cortas con un corazón ganas la baza, sí, pero ese corazón cae en tu montón y <strong>vale 1 punto en tu contra</strong>. Ganar bazas con triunfo aquí es pagar por ellas.</p>
-    </div>
-    <h4>Cuándo se pueden jugar</h4>
-    <p><strong>No se puede abrir con corazón hasta que estén «rotos»</strong>: se rompen la primera vez que alguien, sin poder servir, <strong>corta con un corazón</strong>. Desde entonces cualquiera puede abrir con ellos. Excepción: si <strong>solo te quedan corazones</strong>, abres con uno aunque no estén rotos.</p>
-    <p>La <strong>dama de picas es la excepción</strong>: se puede jugar <strong>en cualquier momento</strong>, desde la primera baza y sin que nada tenga que estar roto.</p>
-  </section>
-
   <section id="h2-baza">
     <h3 class="sec">La baza</h3>
     <ol class="steps">
       <li>Uno abre: <strong>ese es el palo de la baza</strong>.</li>
       <li>El otro <strong>sirve ese palo si lo tiene</strong>, con la carta que quiera.</li>
-      <li>Si <strong>no lo tiene</strong>, juega <strong>cualquier carta</strong>: ahí se corta con corazón o se suelta la dama.</li>
-      <li>Gana <strong>el corazón más alto</strong> jugado, o si no hay corazones, <strong>la carta más alta del palo de salida</strong>.</li>
+      <li>Si <strong>no lo tiene</strong>, juega <strong>cualquier carta</strong>: es el momento de soltar un corazón o la dama.</li>
+      <li>Gana <strong>la carta más alta del palo de salida</strong>. No hay triunfo.</li>
       <li>Quien gana la baza <strong>abre la siguiente</strong>. Se juega así hasta agotar las <strong>13 cartas</strong>.</li>
     </ol>
     <ol class="play">
-      <li class="hd">Bru abre con el as de tréboles</li>
-      <li><span class="who">Bru</span><span class="seq"><b class="k" data-c="Ac"></b></span><span class="why">la más alta del palo</span></li>
-      <li><span class="who">Ana</span><span class="seq"><b class="k" data-c="2h"></b></span><span class="why">sin tréboles: corta con corazón</span></li>
-      <li class="hd">Ana gana la baza con un 2… y se lleva 1 punto</li>
+      <li class="hd">Ana abre con el 2 de picas</li>
+      <li><span class="who">Ana</span><span class="seq"><b class="k" data-c="2s"></b></span><span class="why">palo de salida</span></li>
+      <li><span class="who">Bru</span><span class="seq"><b class="k" data-c="Qh"></b></span><span class="why">sin picas: descarta un corazón</span></li>
+      <li class="hd">Gana Ana con el 2 y se lleva 1 punto. Corazones rotos</li>
     </ol>
     <ol class="play">
       <li class="hd">Ana abre con el as de diamantes</li>
       <li><span class="who">Ana</span><span class="seq"><b class="k" data-c="Ad"></b></span><span class="why">va ganando</span></li>
       <li><span class="who">Bru</span><span class="seq"><b class="k" data-c="Qs"></b></span><span class="why">sin diamantes: le suelta la dama</span></li>
-      <li class="hd">La pica no gana nada: Ana se lleva la baza y sus 13 puntos</li>
+      <li class="hd">Ana se lleva la baza y sus 13 puntos</li>
     </ol>
-    <p class="sub">La clave del juego: la dama <strong>descartada en otro palo no gana la baza</strong>. Se la regalas a quien la gane.</p>
+  </section>
+
+  <section id="h2-corazones">
+    <h3 class="sec">Romper los corazones</h3>
+    <p><strong>No se puede abrir con corazón hasta que estén «rotos»</strong>: se rompen la primera vez que alguien, sin poder servir, <strong>descarta un corazón</strong>. Desde entonces cualquiera puede abrir con ellos.</p>
+    <p>Excepción: si <strong>solo te quedan corazones</strong>, abres con uno aunque no estén rotos.</p>
+    <p>La <strong>dama de picas</strong> no cuenta como corazón: se puede jugar, y también abrir con ella, <strong>en cualquier momento</strong>.</p>
   </section>
 
   <section id="h2-punt">
@@ -2024,7 +2019,6 @@ tr:last-child td{border-bottom:0}
         <thead><tr><th></th><th>Hearts de 4</th><th>Hearts a 2</th></tr></thead>
         <tbody>
           <tr><td><strong>Baraja</strong></td><td>52 completas</td><td>28: fuera 3, 5, 7, 9, J y K</td></tr>
-          <tr><td><strong>Triunfo</strong></td><td>No hay</td><td><strong>Los corazones</strong></td></tr>
           <tr><td><strong>Cartas sin repartir</strong></td><td>Ninguna</td><td>2 muertas, nadie las ve</td></tr>
           <tr><td><strong>Pase de 3 cartas</strong></td><td>Sí, rotando</td><td>No</td></tr>
           <tr><td><strong>Bazas por mano</strong></td><td class="num">13</td><td class="num">13</td></tr>
@@ -2037,6 +2031,10 @@ tr:last-child td{border-bottom:0}
     </div>
     <p>Las reglas del juego base están en la ficha de <a href="#/hearts"><strong>Hearts</strong></a>.</p>
     <div class="note">
+      <b>Pase opcional</b>
+      <p>El vídeo propone, si queréis pase, pasar <strong>una carta</strong> al rival una mano sí y otra no.</p>
+    </div>
+    <div class="note">
       <b>Hay otra versión por ahí</b>
       <p>Circula un Hearts de dos distinto, con la <strong>baraja entera</strong>: 13 cartas a cada uno, las otras 26 en un mazo y se roba una carta tras cada baza. No es la de esta ficha; si alguien te la propone, pactad cuál jugáis antes de repartir.</p>
     </div>
@@ -2048,14 +2046,14 @@ tr:last-child td{border-bottom:0}
       <li><strong>El as de picas es un peligro, no un seguro.</strong> Si abres con él y el rival sirve la dama, <strong>ganas la baza y te comes los 13</strong>. Mejor quitárselo de encima o quedarse picas pequeñas.</li>
       <li><strong>Saca picas bajas.</strong> Es la forma de forzar la dama: si al rival le quedan pocas picas y tiene que servir, la suelta y <strong>gana su propia baza de 13 puntos</strong>.</li>
       <li><strong>Si la dama te toca a ti, fuera cuanto antes.</strong> Espera una baza de otro palo en la que vayas a fallar y suéltala ahí: fuera de su palo no gana, así que se la lleva el rival. Cuanto más esperes, más riesgo de que te obliguen a servirla en picas.</li>
-      <li><strong>Cortar sale caro.</strong> Cada corazón con el que ganas una baza es un punto tuyo. A veces lo mejor es servir el palo y perder la baza a propósito.</li>
-      <li><strong>Guarda corazones bajos.</strong> Si tienes que cortar, mejor con el 2 que con el as: mismo efecto en la baza, y te evita quedarte con el corazón más alto para el final.</li>
+      <li><strong>Quédate fallo de un palo.</strong> Si te quedas sin tréboles o diamantes, podrás descartar corazones, o la dama, en las bazas del rival.</li>
+      <li><strong>Guarda corazones bajos.</strong> Cuando se abra con corazones, el 2 pierde la baza y el as se la lleva. Descarta primero los altos.</li>
       <li><strong>Cuenta las ocho cartas de punto.</strong> Siete corazones y la dama. Si acaba la mano y no aparecen todas, estaban en las dos muertas.</li>
       <li><strong>La luna es viable.</strong> Solo hay un rival y ocho cartas de punto. Y le da la vuelta al as de picas: lo que el resto de la mano es un lastre, yendo a por la luna es justo lo que necesitas para capturar la dama. Por lo mismo, si ves que el rival va limpio, córtale quedándote una baza de punto.</li>
     </ul>
     <div class="note">
       <b>De dónde salen estas reglas</b>
-      <p>Resumen de la versión de <em class="t">2 Player Hearts</em> de gamerules.com, la del vídeo de <em class="t">Riffle Shuffle &amp; Roll</em>.</p>
+      <p>Del vídeo <em class="t">How to Play 2 Player Hearts</em>, de Riffle Shuffle &amp; Roll. De gamerules.com salen el desempate y la excepción de quedarse solo con corazones.</p>
     </div>
   </section>
 </div>
