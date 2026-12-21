@@ -813,7 +813,7 @@ tr:last-child td{border-bottom:0}
       <ul class="bul">
         <li><strong>Capturar una carta</strong> del mismo valor.</li>
         <li><strong>Capturar un grupo</strong> que sume tu valor.</li>
-        <li><strong>No capturar</strong>: tu carta se queda en la mesa.</li>
+        <li><strong>Dejarla en la mesa</strong>, solo si no puede capturar nada. Si puede, capturar es obligatorio.</li>
       </ul>
       <p><strong>Escoba:</strong> si la captura vacía la mesa, 1 punto extra.</p>
     </div>
@@ -855,7 +855,7 @@ tr:last-child td{border-bottom:0}
       <b class="k big" data-c="3e"></b>
       <b class="k big" data-c="Rb"></b>
     </div>
-    <p class="sub">Oros, copas, espadas y bastos. Solo puntúan los <strong>oros</strong>.</p>
+    <p class="sub">Oros, copas, espadas y bastos. Los <strong>oros</strong> tienen puntos propios.</p>
     <h4>Valor de cada carta</h4>
     <div class="order">
       <span>A<em>1</em></span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>S<em>8</em></span><span>C<em>9</em></span><span>R<em>10</em></span>
@@ -872,7 +872,7 @@ tr:last-child td{border-bottom:0}
 
   <section id="sc-turno">
     <h3 class="sec">El turno</h3>
-    <p>Juegas <strong>una sola carta</strong>. Si capturas, te llevas tu carta y las capturadas a tu montón. Si no, tu carta se queda boca arriba en la mesa.</p>
+    <p>Juegas <strong>una sola carta</strong>. Si puede capturar, <strong>tienes que hacerlo</strong>: te llevas tu carta y las capturadas a tu montón. Si no puede, se queda boca arriba en la mesa.</p>
     <div class="note warn">
       <b>La regla que más se discute</b>
       <p>Si en la mesa hay una carta del mismo valor, <strong>debes llevarte esa</strong>: no puedes elegir una suma.</p>
@@ -1364,7 +1364,7 @@ tr:last-child td{border-bottom:0}
     <h3 class="sec">Preparación</h3>
     <ol class="steps">
       <li>Reparte <strong>13 cartas</strong> a cada jugador. Con 4 se usa la baraja entera; con 2 o 3, el resto se deja fuera.</li>
-      <li>En la primera partida abre quien tenga el <strong>3 de picas</strong>, y <strong>su jugada debe incluirlo</strong>: suelto, en pareja, en escalera…</li>
+      <li>En la primera partida abre quien tenga el <strong>3 de picas</strong>, y <strong>su jugada debe incluirlo</strong>: suelto, en pareja, en escalera… Si con 2 o 3 jugadores no salió repartido, abre quien tenga la carta más baja, y debe incluir esa.</li>
       <li>En las siguientes abre el ganador de la anterior, con lo que quiera.</li>
     </ol>
     <div class="note">
@@ -1906,7 +1906,7 @@ tr:last-child td{border-bottom:0}
     </div>
     <div class="note warn">
       <b>La dama sube de golpe</b>
-      <p>A la <span class="seq"><b class="k" data-c="Qs"></b></span> solo la gana el <span class="seq"><b class="k" data-c="As"></b></span>. Si la tienes tú, es casi imposible soltarla sirviendo picas.</p>
+      <p>A la <span class="seq"><b class="k" data-c="Qs"></b></span> entre las picas solo la gana el <span class="seq"><b class="k" data-c="As"></b></span>. Si la tienes tú, es casi imposible soltarla sirviendo picas.</p>
     </div>
     <p class="sub">Y quedan <strong>7 corazones</strong> (2, 4, 6, 8, 10, Q y A), que son los 7 puntos sueltos de la mano.</p>
   </section>
@@ -1966,7 +1966,7 @@ tr:last-child td{border-bottom:0}
       <li><span class="who">Bru</span><span class="seq"><b class="k" data-c="Qs"></b></span><span class="why">sin diamantes: le suelta la dama</span></li>
       <li class="hd">La pica no gana nada: Ana se lleva la baza y sus 13 puntos</li>
     </ol>
-    <p class="sub">La clave del juego: la dama de picas <strong>no gana bazas</strong>, así que se regala descartándola en una baza que gana el rival.</p>
+    <p class="sub">La clave del juego: la dama <strong>descartada en otro palo no gana la baza</strong>. Se la regalas a quien la gane.</p>
   </section>
 
   <section id="h2-punt">
@@ -2011,8 +2011,8 @@ tr:last-child td{border-bottom:0}
     <h3 class="sec">Fin de la partida</h3>
     <p>Cuando <strong>alguien llega a 100 puntos</strong>, pierde: gana <strong>el que tenga menos</strong>.</p>
     <div class="note">
-      <b>Si los dos pasan de 100 a la vez</b>
-      <p>Puede ocurrir con una luna. En ese caso <strong>se sigue jugando manos hasta deshacer el empate</strong>.</p>
+      <b>Si los dos llegan a 100 en la misma mano</b>
+      <p>Gana quien tenga menos. Si empatan, <strong>se juegan más manos hasta deshacer el empate</strong>.</p>
     </div>
     <p class="sub">A 20 puntos por mano, una partida completa son unas diez manos. Si queréis algo más corto, bajad el límite a 50.</p>
   </section>
@@ -2047,7 +2047,7 @@ tr:last-child td{border-bottom:0}
     <ul class="bul">
       <li><strong>El as de picas es un peligro, no un seguro.</strong> Si abres con él y el rival sirve la dama, <strong>ganas la baza y te comes los 13</strong>. Mejor quitárselo de encima o quedarse picas pequeñas.</li>
       <li><strong>Saca picas bajas.</strong> Es la forma de forzar la dama: si al rival le quedan pocas picas y tiene que servir, la suelta y <strong>gana su propia baza de 13 puntos</strong>.</li>
-      <li><strong>Si la dama te toca a ti, fuera cuanto antes.</strong> Espera una baza de otro palo en la que vayas a fallar y suéltala ahí: al no ganar bazas, se la lleva quien gane la baza. Cuanto más esperes, más riesgo de que te obliguen a servirla en picas.</li>
+      <li><strong>Si la dama te toca a ti, fuera cuanto antes.</strong> Espera una baza de otro palo en la que vayas a fallar y suéltala ahí: fuera de su palo no gana, así que se la lleva el rival. Cuanto más esperes, más riesgo de que te obliguen a servirla en picas.</li>
       <li><strong>Cortar sale caro.</strong> Cada corazón con el que ganas una baza es un punto tuyo. A veces lo mejor es servir el palo y perder la baza a propósito.</li>
       <li><strong>Guarda corazones bajos.</strong> Si tienes que cortar, mejor con el 2 que con el as: mismo efecto en la baza, y te evita quedarte con el corazón más alto para el final.</li>
       <li><strong>Cuenta las ocho cartas de punto.</strong> Siete corazones y la dama. Si acaba la mano y no aparecen todas, estaban en las dos muertas.</li>
@@ -2321,7 +2321,7 @@ tr:last-child td{border-bottom:0}
   <section id="bg-puja">
     <h3 class="sec">El palo bicho</h3>
     <ol class="steps">
-      <li>Cada uno elige su <strong>palo bicho</strong> (<em class="t">bug suit</em>): el palo del que intentará <strong>no llevarse cartas</strong>.</li>
+      <li>Cada uno mira su mano y elige su <strong>palo bicho</strong> (<em class="t">bug suit</em>): el palo del que intentará <strong>no llevarse cartas</strong>.</li>
       <li>Aparta la carta de puja de ese palo, boca abajo.</li>
       <li>Cuando todos están listos, <strong>se revelan a la vez</strong> y quedan boca arriba toda la mano: todos saben el bicho de todos.</li>
     </ol>
@@ -2724,7 +2724,7 @@ tr:last-child td{border-bottom:0}
     <h3 class="sec">La partida</h3>
     <ol class="steps">
       <li>Se juegan <strong>seis repartos</strong>, alternando quién reparte.</li>
-      <li>En cada uno, quien reparte retira el ataúd y, del mazo sin usar, da <strong>otras 4 a cada uno</strong> y una boca arriba como primer clavo.</li>
+      <li>En cada uno, quien reparte retira el ataúd y, del mazo sin usar, da <strong>otras 4 a cada uno</strong> (3 a quien conserve una carta tras jugar su vampiro) y una boca arriba como primer clavo.</li>
       <li>Gana quien sume <strong>más puntos en los seis repartos</strong>. Si empatan, gana quien más puntos hiciera <strong>en el sexto</strong>.</li>
     </ol>
   </section>
@@ -3320,7 +3320,7 @@ tr:last-child td{border-bottom:0}
     <h3 class="sec">Variante: cubrirse</h3>
     <p class="sub">Vale en el 500 y en la Marianna: los compañeros forman una marianna entre los dos.</p>
     <ol class="steps">
-      <li>Si aún <strong>no hay triunfo</strong> y quien va a salir tiene un rey o un caballo, antes de salir puede preguntar a su compañero <strong>«¿Me cubres en…?»</strong> y el palo: «¿me cubres en oros?».</li>
+      <li>Si aún <strong>no hay triunfo</strong> y quien va a salir tiene un rey o un caballo, antes de salir puede preguntar a su compañero <strong>si le cubre</strong> en ese palo: «¿me cubres en oros?».</li>
       <li>Si el compañero tiene la otra carta de la marianna de ese palo, puede decir que sí.</li>
       <li>Entonces el primero <strong>sale con su rey o su caballo</strong>, y el compañero tiene que jugar <strong>la otra carta</strong> en esa baza.</li>
       <li>Si ganan la baza, se apuntan <strong>20 puntos</strong> (no los 40 de una marianna de un solo jugador) y ese palo pasa a ser triunfo.</li>
