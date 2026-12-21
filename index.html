@@ -2604,7 +2604,7 @@ h3.sec{font-size:1.85rem}
     <h3 class="sec">La partida</h3>
     <ol class="steps">
       <li>Se juegan <strong>seis repartos</strong>, alternando quién reparte.</li>
-      <li>En cada uno, quien reparte retira el ataúd y, del mazo sin usar, da <strong>otras 4 a cada uno</strong> (3 a quien conserve una carta tras jugar su vampiro) y una boca arriba como primer clavo.</li>
+      <li>En cada uno, quien reparte retira el ataúd y, del mazo sin usar, da <strong>otras 4 a cada uno</strong> (3 a quien conserve una carta tras jugar su vampiro) y una boca arriba como primer clavo. Si en el sexto no alcanzan las cartas, se barajan las ya jugadas <em class="t">(deducido; el reglamento no lo dice)</em>.</li>
       <li>Gana quien sume <strong>más puntos en los seis repartos</strong>. Si empatan, gana quien más puntos hiciera <strong>en el sexto</strong>.</li>
     </ol>
   </section>
@@ -3368,7 +3368,7 @@ h3.sec{font-size:1.85rem}
       }
       p.addEventListener("scroll", titulo, {passive: true});
     });
-    tabs.forEach(function(a, i){ a.addEventListener("click", function(e){ e.preventDefault(); e.stopPropagation(); pagina(g, i); }); });
+    tabs.forEach(function(a, i){ a.addEventListener("click", function(e){ e.preventDefault(); e.stopPropagation(); closeLook(); pagina(g, i); }); });
     pager.addEventListener("scroll", function(){
       var i = Math.round(pager.scrollLeft / (pager.clientWidth || 1));
       if (P.destino !== null) { if (i === P.destino) P.destino = null; return; }   /* va de camino */
@@ -3442,13 +3442,25 @@ h3.sec{font-size:1.85rem}
   }
 
   /* ---- buscar dentro de las reglas ---- */
+  /* El texto tal como se lee: las cartas por su nombre («2 de corazones») y sin la
+     lista anidada, que tiene sus propias entradas. */
+  function texto(e){
+    var c = e.cloneNode(true);
+    c.querySelectorAll("ul,ol").forEach(function(l){ l.remove(); });
+    c.querySelectorAll(".k").forEach(function(k){
+      var sig = k.nextSibling;
+      while (sig && sig.nodeType === 3 && !sig.data.trim()) sig = sig.nextSibling;
+      k.textContent = " " + k.getAttribute("aria-label") + (sig && sig.nodeType === 1 && sig.classList.contains("k") ? ", " : " ");
+    });
+    var t = c.querySelector(".lbl,small") ? [].map.call(c.children, function(x){ return x.textContent; }).join(" ") : c.textContent;
+    return t.replace(/\s+/g, " ").replace(/ ([.,;:)])/g, "$1").trim();
+  }
   var indice = [];
   GAMES.forEach(function(g){
     PAG[g].panels.forEach(function(p, i){
       [].forEach.call(p.querySelectorAll("p,li,td,h3,h4,figcaption,.note>b,.as,.du"), function(e){
-        if (e.closest(".chips") || e.querySelector("p,li,td")) return;
-        var t = e.querySelector(".lbl,small") ? [].map.call(e.children, function(c){ return c.textContent; }).join(" ") : e.textContent;
-        t = t.replace(/\s+/g, " ").trim();
+        if (e.closest(".chips") || e.tagName !== "LI" && e.querySelector("p,li,td")) return;
+        var t = texto(e);
         if (t.length > (/^(P|LI)$/.test(e.tagName) ? 14 : 2)) indice.push({g: g, i: i, t: t, f: fold(t), id: i ? p.querySelector("section").id : null});
       });
     });

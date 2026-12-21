@@ -193,7 +193,8 @@ de 26 del que se roba tras cada baza— hay que pactar cuál se juega antes de r
 Los cuatro juegos de **David Parlett** (Duck Soup, Bugami, Bravado y Dracula) están
 resumidos de sus reglamentos originales en <https://www.parlettgames.uk/oricards/>. Donde
 el reglamento deja algo abierto y la ficha lo concreta, lo dice: por ejemplo, que en Dracula
-los multiplicadores no se acumulan, que se deduce de sus propios ejemplos.
+los multiplicadores no se acumulan, que se deduce de sus propios ejemplos, o que en el sexto
+reparto se barajan las cartas jugadas, porque con pocos vampiros usados el mazo no llega.
 
 La **Brisca** sigue el reglamento de Heraclio Fournier
 (<https://www.nhfournier.es/como-jugar/brisca/>): Pagat todavía no tiene reglas propias
