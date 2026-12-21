@@ -44,192 +44,149 @@
 }
 
 /* ---------- fondos: seis paletas, cada una en claro y oscuro ----------
-   Cada fondo redefine solo los neutros (fondo, superficies, tinta, líneas) y su
-   textura en --pat. Los acentos de cada juego son los mismos en todos.
+   Cada fondo redefine solo los neutros (fondo, superficies, tinta, líneas), y el
+   color de la cabecera (--felt) más abajo. Los acentos de cada juego son los mismos en todos.
    .bgv[data-bg] repite la paleta en pequeño para las muestras del panel. */
 :root, .bgv[data-bg="tapete"]{
   --bg:#e7eee4; --surface:#fffdf6; --surface-2:#f5f2e5; --ink:#16281f; --ink-2:#4c6157;
-  --ink-3:#7c8e84; --line:#ccd8c8; --line-soft:#dde5d9; --lattice:rgba(27,92,70,.08);
-  --lat2:transparent; --glow:rgba(255,252,240,.85); --emboss:rgba(27,92,70,.13);
+  --ink-3:#7c8e84; --line:#ccd8c8; --line-soft:#dde5d9;
   --shadow:0 2px 0 rgba(22,40,31,.05), 0 10px 26px -14px rgba(22,40,31,.45);
   --on-ac:#fffdf6;
-  --pat:repeating-linear-gradient(45deg, var(--lattice) 0 1px, transparent 1px 15px), repeating-linear-gradient(-45deg, var(--lattice) 0 1px, transparent 1px 15px);
-  --pat-size:auto; color-scheme:light;
+  color-scheme:light;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]),
   :root:not([data-theme="light"]) .bgv[data-bg="tapete"]{
     --bg:#0e2a20; --surface:#16392c; --surface-2:#1c4634; --ink:#f2ecdd; --ink-2:#a7c3b5;
-    --ink-3:#7c998b; --line:#2a5a46; --line-soft:#204d3b; --lattice:rgba(240,236,220,.06);
-    --lat2:transparent; --glow:rgba(90,190,150,.16); --emboss:rgba(0,0,0,.45);
+    --ink-3:#7c998b; --line:#2a5a46; --line-soft:#204d3b;
     --shadow:0 2px 0 rgba(0,0,0,.25), 0 12px 30px -16px rgba(0,0,0,.85); --on-ac:#0e2a20;
-    --pat:repeating-linear-gradient(45deg, var(--lattice) 0 1px, transparent 1px 15px), repeating-linear-gradient(-45deg, var(--lattice) 0 1px, transparent 1px 15px);
-    --pat-size:auto; color-scheme:dark;
+    color-scheme:dark;
   }
 }
 :root[data-theme="dark"],
 :root[data-theme="dark"] .bgv[data-bg="tapete"]{
   --bg:#0e2a20; --surface:#16392c; --surface-2:#1c4634; --ink:#f2ecdd; --ink-2:#a7c3b5;
-  --ink-3:#7c998b; --line:#2a5a46; --line-soft:#204d3b; --lattice:rgba(240,236,220,.06);
-  --lat2:transparent; --glow:rgba(90,190,150,.16); --emboss:rgba(0,0,0,.45);
+  --ink-3:#7c998b; --line:#2a5a46; --line-soft:#204d3b;
   --shadow:0 2px 0 rgba(0,0,0,.25), 0 12px 30px -16px rgba(0,0,0,.85); --on-ac:#0e2a20;
-  --pat:repeating-linear-gradient(45deg, var(--lattice) 0 1px, transparent 1px 15px), repeating-linear-gradient(-45deg, var(--lattice) 0 1px, transparent 1px 15px);
-  --pat-size:auto; color-scheme:dark;
+  color-scheme:dark;
 }
 :root[data-bg="madera"], .bgv[data-bg="madera"]{
   --bg:#eadcc5; --surface:#fffaf0; --surface-2:#f7ecda; --ink:#2b1d12; --ink-2:#6b5442;
-  --ink-3:#9a846f; --line:#dccab0; --line-soft:#e9dcc7; --lattice:rgba(120,72,30,.07);
-  --lat2:rgba(90,52,20,.16); --glow:rgba(255,246,228,.8); --emboss:rgba(110,62,24,.14);
+  --ink-3:#9a846f; --line:#dccab0; --line-soft:#e9dcc7;
   --shadow:0 2px 0 rgba(60,36,16,.05), 0 10px 26px -14px rgba(60,36,16,.45);
   --on-ac:#fffaf0;
-  --pat:repeating-linear-gradient(90deg, transparent 0 157px, var(--lat2) 157px 159px, transparent 159px 160px), repeating-linear-gradient(90deg, var(--lattice) 0 1px, transparent 1px 6px), repeating-linear-gradient(90deg, transparent 0 9px, var(--lattice) 9px 11px, transparent 11px 17px), repeating-linear-gradient(90deg, transparent 0 23px, var(--lattice) 23px 27px, transparent 27px 41px);
-  --pat-size:auto; color-scheme:light;
+  color-scheme:light;
 }
 @media (prefers-color-scheme: dark){
   :root[data-bg="madera"]:not([data-theme="light"]),
   :root:not([data-theme="light"]) .bgv[data-bg="madera"]{
     --bg:#2a1b10; --surface:#3a2718; --surface-2:#45301e; --ink:#f4e8d6; --ink-2:#cfb697;
-    --ink-3:#9f876c; --line:#5b4029; --line-soft:#4a3320; --lattice:rgba(255,220,170,.05);
-    --lat2:rgba(0,0,0,.4); --glow:rgba(220,150,80,.14); --emboss:rgba(0,0,0,.5);
+    --ink-3:#9f876c; --line:#5b4029; --line-soft:#4a3320;
     --shadow:0 2px 0 rgba(0,0,0,.25), 0 12px 30px -16px rgba(0,0,0,.85); --on-ac:#2a1b10;
-    --pat:repeating-linear-gradient(90deg, transparent 0 157px, var(--lat2) 157px 159px, transparent 159px 160px), repeating-linear-gradient(90deg, var(--lattice) 0 1px, transparent 1px 6px), repeating-linear-gradient(90deg, transparent 0 9px, var(--lattice) 9px 11px, transparent 11px 17px), repeating-linear-gradient(90deg, transparent 0 23px, var(--lattice) 23px 27px, transparent 27px 41px);
-    --pat-size:auto; color-scheme:dark;
+    color-scheme:dark;
   }
 }
 :root[data-bg="madera"][data-theme="dark"],
 :root[data-theme="dark"] .bgv[data-bg="madera"]{
   --bg:#2a1b10; --surface:#3a2718; --surface-2:#45301e; --ink:#f4e8d6; --ink-2:#cfb697;
-  --ink-3:#9f876c; --line:#5b4029; --line-soft:#4a3320; --lattice:rgba(255,220,170,.05);
-  --lat2:rgba(0,0,0,.4); --glow:rgba(220,150,80,.14); --emboss:rgba(0,0,0,.5);
+  --ink-3:#9f876c; --line:#5b4029; --line-soft:#4a3320;
   --shadow:0 2px 0 rgba(0,0,0,.25), 0 12px 30px -16px rgba(0,0,0,.85); --on-ac:#2a1b10;
-  --pat:repeating-linear-gradient(90deg, transparent 0 157px, var(--lat2) 157px 159px, transparent 159px 160px), repeating-linear-gradient(90deg, var(--lattice) 0 1px, transparent 1px 6px), repeating-linear-gradient(90deg, transparent 0 9px, var(--lattice) 9px 11px, transparent 11px 17px), repeating-linear-gradient(90deg, transparent 0 23px, var(--lattice) 23px 27px, transparent 27px 41px);
-  --pat-size:auto; color-scheme:dark;
+  color-scheme:dark;
 }
 :root[data-bg="burdeos"], .bgv[data-bg="burdeos"]{
   --bg:#f0e1df; --surface:#fffbf9; --surface-2:#f8ebe9; --ink:#2c1418; --ink-2:#6f4950;
-  --ink-3:#9d7e83; --line:#e3c8cb; --line-soft:#eddada; --lattice:rgba(128,20,40,.06);
-  --lat2:transparent; --glow:rgba(255,244,242,.85); --emboss:rgba(128,20,40,.13);
+  --ink-3:#9d7e83; --line:#e3c8cb; --line-soft:#eddada;
   --shadow:0 2px 0 rgba(60,16,26,.05), 0 10px 26px -14px rgba(60,16,26,.45);
   --on-ac:#fffbf9;
-  --pat:conic-gradient(from 45deg, var(--lattice) 0 25%, transparent 0 50%, var(--lattice) 0 75%, transparent 0);
-  --pat-size:30px 30px; color-scheme:light;
+  color-scheme:light;
 }
 @media (prefers-color-scheme: dark){
   :root[data-bg="burdeos"]:not([data-theme="light"]),
   :root:not([data-theme="light"]) .bgv[data-bg="burdeos"]{
     --bg:#2b0d14; --surface:#3d1520; --surface-2:#4a1b28; --ink:#f7e9e7; --ink-2:#d8b0b6;
-    --ink-3:#a9858b; --line:#652f3b; --line-soft:#52232e; --lattice:rgba(255,200,210,.045);
-    --lat2:transparent; --glow:rgba(200,60,90,.16); --emboss:rgba(0,0,0,.5);
+    --ink-3:#a9858b; --line:#652f3b; --line-soft:#52232e;
     --shadow:0 2px 0 rgba(0,0,0,.25), 0 12px 30px -16px rgba(0,0,0,.85); --on-ac:#2b0d14;
-    --pat:conic-gradient(from 45deg, var(--lattice) 0 25%, transparent 0 50%, var(--lattice) 0 75%, transparent 0);
-    --pat-size:30px 30px; color-scheme:dark;
+    color-scheme:dark;
   }
 }
 :root[data-bg="burdeos"][data-theme="dark"],
 :root[data-theme="dark"] .bgv[data-bg="burdeos"]{
   --bg:#2b0d14; --surface:#3d1520; --surface-2:#4a1b28; --ink:#f7e9e7; --ink-2:#d8b0b6;
-  --ink-3:#a9858b; --line:#652f3b; --line-soft:#52232e; --lattice:rgba(255,200,210,.045);
-  --lat2:transparent; --glow:rgba(200,60,90,.16); --emboss:rgba(0,0,0,.5);
+  --ink-3:#a9858b; --line:#652f3b; --line-soft:#52232e;
   --shadow:0 2px 0 rgba(0,0,0,.25), 0 12px 30px -16px rgba(0,0,0,.85); --on-ac:#2b0d14;
-  --pat:conic-gradient(from 45deg, var(--lattice) 0 25%, transparent 0 50%, var(--lattice) 0 75%, transparent 0);
-  --pat-size:30px 30px; color-scheme:dark;
+  color-scheme:dark;
 }
 :root[data-bg="marino"], .bgv[data-bg="marino"]{
   --bg:#e2e8f0; --surface:#fdfdfb; --surface-2:#eef2f6; --ink:#131d2b; --ink-2:#4a5a70;
-  --ink-3:#7c889a; --line:#c8d2df; --line-soft:#dae1ea; --lattice:rgba(30,55,95,.14);
-  --lat2:transparent; --glow:rgba(250,252,255,.85); --emboss:rgba(30,55,95,.14);
+  --ink-3:#7c889a; --line:#c8d2df; --line-soft:#dae1ea;
   --shadow:0 2px 0 rgba(16,28,48,.05), 0 10px 26px -14px rgba(16,28,48,.45);
   --on-ac:#fdfdfb;
-  --pat:radial-gradient(circle, var(--lattice) 0 1.2px, transparent 1.7px);
-  --pat-size:18px 18px; color-scheme:light;
+  color-scheme:light;
 }
 @media (prefers-color-scheme: dark){
   :root[data-bg="marino"]:not([data-theme="light"]),
   :root:not([data-theme="light"]) .bgv[data-bg="marino"]{
     --bg:#0e1829; --surface:#172437; --surface-2:#1d2d44; --ink:#eef1f6; --ink-2:#a8b7cb;
-    --ink-3:#7c8ba0; --line:#2a3d58; --line-soft:#213249; --lattice:rgba(200,220,255,.07);
-    --lat2:transparent; --glow:rgba(90,140,220,.16); --emboss:rgba(0,0,0,.5);
+    --ink-3:#7c8ba0; --line:#2a3d58; --line-soft:#213249;
     --shadow:0 2px 0 rgba(0,0,0,.25), 0 12px 30px -16px rgba(0,0,0,.85); --on-ac:#0e1829;
-    --pat:radial-gradient(circle, var(--lattice) 0 1.2px, transparent 1.7px);
-    --pat-size:18px 18px; color-scheme:dark;
+    color-scheme:dark;
   }
 }
 :root[data-bg="marino"][data-theme="dark"],
 :root[data-theme="dark"] .bgv[data-bg="marino"]{
   --bg:#0e1829; --surface:#172437; --surface-2:#1d2d44; --ink:#eef1f6; --ink-2:#a8b7cb;
-  --ink-3:#7c8ba0; --line:#2a3d58; --line-soft:#213249; --lattice:rgba(200,220,255,.07);
-  --lat2:transparent; --glow:rgba(90,140,220,.16); --emboss:rgba(0,0,0,.5);
+  --ink-3:#7c8ba0; --line:#2a3d58; --line-soft:#213249;
   --shadow:0 2px 0 rgba(0,0,0,.25), 0 12px 30px -16px rgba(0,0,0,.85); --on-ac:#0e1829;
-  --pat:radial-gradient(circle, var(--lattice) 0 1.2px, transparent 1.7px);
-  --pat-size:18px 18px; color-scheme:dark;
+  color-scheme:dark;
 }
-/* Papel: el grano es ruido SVG incrustado, sin ficheros aparte. Blanco: sin textura. */
 :root[data-bg="papel"], .bgv[data-bg="papel"]{
   --bg:#f6f1e6; --surface:#fffdf8; --surface-2:#f7f2e7; --ink:#221f1a; --ink-2:#5e574c;
-  --ink-3:#8f877a; --line:#e3dccd; --line-soft:#ece6d9; --lattice:transparent;
-  --lat2:transparent; --glow:rgba(255,255,255,.55); --emboss:rgba(80,64,40,.12);
+  --ink-3:#8f877a; --line:#e3dccd; --line-soft:#ece6d9;
   --shadow:0 2px 0 rgba(60,50,35,.05), 0 10px 26px -14px rgba(60,50,35,.45);
   --on-ac:#fffdf8; color-scheme:light;
-  --pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.36  0 0 0 0 0.29  0 0 0 0 0.2  4 0 0 0 -1.8'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.28'/%3E%3C/svg%3E");
-  --pat-size:200px 200px;
 }
 @media (prefers-color-scheme: dark){
   :root[data-bg="papel"]:not([data-theme="light"]),
   :root:not([data-theme="light"]) .bgv[data-bg="papel"]{
     --bg:#22201c; --surface:#2d2a25; --surface-2:#35312b; --ink:#f1ece2; --ink-2:#c3baab;
-    --ink-3:#938a7c; --line:#4a453c; --line-soft:#3c3831; --lattice:transparent;
-    --lat2:transparent; --glow:rgba(255,240,210,.05); --emboss:rgba(0,0,0,.5);
+    --ink-3:#938a7c; --line:#4a453c; --line-soft:#3c3831;
     --shadow:0 2px 0 rgba(0,0,0,.25), 0 12px 30px -16px rgba(0,0,0,.85); --on-ac:#22201c;
     color-scheme:dark;
-    --pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 0.94  0 0 0 0 0.82  4 0 0 0 -1.8'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.085'/%3E%3C/svg%3E");
-    --pat-size:200px 200px;
   }
 }
 :root[data-bg="papel"][data-theme="dark"],
 :root[data-theme="dark"] .bgv[data-bg="papel"]{
   --bg:#22201c; --surface:#2d2a25; --surface-2:#35312b; --ink:#f1ece2; --ink-2:#c3baab;
-  --ink-3:#938a7c; --line:#4a453c; --line-soft:#3c3831; --lattice:transparent;
-  --lat2:transparent; --glow:rgba(255,240,210,.05); --emboss:rgba(0,0,0,.5);
+  --ink-3:#938a7c; --line:#4a453c; --line-soft:#3c3831;
   --shadow:0 2px 0 rgba(0,0,0,.25), 0 12px 30px -16px rgba(0,0,0,.85); --on-ac:#22201c;
   color-scheme:dark;
-  --pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 0.94  0 0 0 0 0.82  4 0 0 0 -1.8'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.085'/%3E%3C/svg%3E");
-  --pat-size:200px 200px;
 }
 :root[data-bg="blanco"], .bgv[data-bg="blanco"]{
   --bg:#ffffff; --surface:#ffffff; --surface-2:#f6f6f5; --ink:#161616; --ink-2:#555555;
-  --ink-3:#8a8a8a; --line:#e4e4e2; --line-soft:#efefed; --lattice:transparent;
-  --lat2:transparent; --glow:rgba(255,255,255,0); --emboss:rgba(0,0,0,.07);
+  --ink-3:#8a8a8a; --line:#e4e4e2; --line-soft:#efefed;
   --shadow:0 2px 0 rgba(0,0,0,.04), 0 10px 26px -14px rgba(0,0,0,.28); --on-ac:#ffffff;
   color-scheme:light;
-  --pat:none;
-  --pat-size:auto;
 }
 @media (prefers-color-scheme: dark){
   :root[data-bg="blanco"]:not([data-theme="light"]),
   :root:not([data-theme="light"]) .bgv[data-bg="blanco"]{
     --bg:#121212; --surface:#1c1c1c; --surface-2:#242424; --ink:#f2f2f2; --ink-2:#b3b3b3;
-    --ink-3:#858585; --line:#333333; --line-soft:#2a2a2a; --lattice:transparent;
-    --lat2:transparent; --glow:rgba(255,255,255,0); --emboss:rgba(0,0,0,.5);
+    --ink-3:#858585; --line:#333333; --line-soft:#2a2a2a;
     --shadow:0 2px 0 rgba(0,0,0,.25), 0 12px 30px -16px rgba(0,0,0,.85); --on-ac:#121212;
     color-scheme:dark;
-    --pat:none;
-    --pat-size:auto;
   }
 }
 :root[data-bg="blanco"][data-theme="dark"],
 :root[data-theme="dark"] .bgv[data-bg="blanco"]{
   --bg:#121212; --surface:#1c1c1c; --surface-2:#242424; --ink:#f2f2f2; --ink-2:#b3b3b3;
-  --ink-3:#858585; --line:#333333; --line-soft:#2a2a2a; --lattice:transparent;
-  --lat2:transparent; --glow:rgba(255,255,255,0); --emboss:rgba(0,0,0,.5);
+  --ink-3:#858585; --line:#333333; --line-soft:#2a2a2a;
   --shadow:0 2px 0 rgba(0,0,0,.25), 0 12px 30px -16px rgba(0,0,0,.85); --on-ac:#121212;
   color-scheme:dark;
-  --pat:none;
-  --pat-size:auto;
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
-body{background-color:var(--bg); background-size:var(--pat-size), auto; background-attachment:fixed; color:var(--ink); font-family:var(--sans); -webkit-font-smoothing:antialiased}
+body{background-color:var(--bg); color:var(--ink); font-family:var(--sans); -webkit-font-smoothing:antialiased}
 img{max-width:100%}
 [hidden]{display:none !important}
 a{color:inherit}
@@ -360,7 +317,7 @@ h1{font-family:var(--display); margin:0 0 12px; text-wrap:balance}
 .lk-bg[aria-pressed="true"] .bgv{border-color:var(--ink); box-shadow:0 0 0 2px var(--surface), 0 0 0 4px var(--ink)}
 .bgv{
   display:block; position:relative; overflow:hidden;
-  background-color:var(--bg); background-image:var(--pat); background-size:var(--pat-size);
+  background:linear-gradient(var(--felt) 45%, var(--bg) 45%);
 }
 .bgv::after{
   content:""; position:absolute; left:16%; right:16%; top:36%; height:28%;
@@ -439,8 +396,9 @@ tr:last-child td{border-bottom:0}
    Portada: carteles de color. Juego: páginas que se pasan con el dedo.
    Va después de lo anterior y manda sobre ello. */
 :root{--display:'Figtree', -apple-system, system-ui, sans-serif; --sans:'Figtree', -apple-system, system-ui, sans-serif; --ivory:#fdf8ea; --felt:#0f4a35; --field:var(--felt)}
-:root[data-bg="madera"]{--felt:#51301a} :root[data-bg="burdeos"]{--felt:#64142a}
-:root[data-bg="marino"]{--felt:#162c52} :root[data-bg="papel"]{--felt:#3a332a} :root[data-bg="blanco"]{--felt:#1b1b1b}
+.bgv[data-bg="tapete"]{--felt:#0f4a35}
+:root[data-bg="madera"], .bgv[data-bg="madera"]{--felt:#51301a} :root[data-bg="burdeos"], .bgv[data-bg="burdeos"]{--felt:#64142a}
+:root[data-bg="marino"], .bgv[data-bg="marino"]{--felt:#162c52} :root[data-bg="papel"], .bgv[data-bg="papel"]{--felt:#3a332a} :root[data-bg="blanco"], .bgv[data-bg="blanco"]{--felt:#1b1b1b}
 [data-go="scopa"],#g-scopa{--tc:#8a5d07} [data-go="piramide"],#g-piramide{--tc:#24508f}
 [data-go="crisps"],#g-crisps{--tc:#ab460e} [data-go="tienlen"],#g-tienlen{--tc:#a81f2d}
 [data-go="golf"],#g-golf{--tc:#486815} [data-go="hearts"],#g-hearts{--tc:#96102f}
@@ -450,7 +408,7 @@ tr:last-child td{border-bottom:0}
 [data-go="brisca"],#g-brisca{--tc:#1a7043} [data-go="cinquecento"],#g-cinquecento{--tc:#972066}
 
 /* lectura: letra más grande, renglón corto, fondo liso */
-body{padding-top:0; overflow-x:clip; font-size:18px; line-height:1.5; background-image:none}
+body{padding-top:0; overflow-x:clip; font-size:18px; line-height:1.5}
 strong,.rlist .lbl{font-weight:700}
 p{text-wrap:pretty}
 p.sub, .rblock p, .rlist li, .note, table, .lede{font-size:1rem}
@@ -544,7 +502,7 @@ ol.steps li::before{width:1.9rem; height:1.9rem; font-size:1rem; top:-.08em; fon
 .note>b{font-size:1.05rem; letter-spacing:0; text-transform:none; font-weight:700}
 th{font-size:.9rem; letter-spacing:0; text-transform:none; color:var(--ink-2); font-weight:600}
 .pyr, .grid6{border:0}  
- 
+
 .grid6 .cap{font-size:.92rem}
 .order span{font-size:1rem; font-weight:700} .order>i{font-size:.92rem; letter-spacing:0; text-transform:none; font-weight:400}
 .grid6 .em{width:40px; height:56px}
@@ -641,7 +599,7 @@ h3.sec{font-size:1.85rem}
 .panel:focus{outline:none}
 /* pantallas muy estrechas (320 px) */
 @media (max-width:350px){
-  .mesa .k,.c4 .k,.mano .k{--kw:46px} .mesa .seq .k+.k{margin-left:-24px} .fil .k,.du .k{--kw:40px}
+  .mesa .k,.c4 .k,.mano .k{--kw:46px} .c4 .who{font-size:.76rem} .quien button{min-width:34px} .mesa .seq .k+.k{margin-left:-24px} .fil .k,.du .k{--kw:40px}
   .mesa .lin .seq .k+.k,.mesa .captura .seq .k+.k{margin-left:4px} .du .seq[style*="--n:8"] .k+.k{margin-left:-28px}
 }
 </style>
@@ -1371,7 +1329,7 @@ h3.sec{font-size:1.85rem}
     <ol class="steps">
       <li>Quien abre pone una jugada válida, que fija el tipo y la longitud de toda la baza.</li>
       <li>Los demás, por turno, responden con <strong>el mismo tipo, la misma cantidad de cartas y rango más alto</strong>. Se compara la carta más alta; si empatan en rango, manda el palo.</li>
-      <li>Quien no puede o no quiere, <strong>pasa</strong> y queda fuera hasta el final de esa baza.</li>
+      <li>Quien no puede o no quiere, <strong>pasa</strong> y queda fuera hasta el final de esa baza. Solo puede volver con un corte.</li>
       <li>Cuando todos los demás pasan, el último que jugó gana la baza y abre otra con lo que quiera.</li>
     </ol>
     <p class="sub">Si se abre con una escalera de tres, solo valen escaleras de <strong>exactamente tres</strong> cartas más altas. Una de cuatro no sirve.</p>
@@ -1393,6 +1351,7 @@ h3.sec{font-size:1.85rem}
     </div>
     <figure class="mesa"><figcaption>Los cortes</figcaption><div class="due"><div class="du si"><div><span class="seq"><b class="k" data-c="2h"></b></span><i aria-hidden="true"></i><span class="seq" style="--n:6"><b class="k" data-c="8s"></b><b class="k" data-c="8d"></b><b class="k" data-c="9c"></b><b class="k" data-c="9h"></b><b class="k" data-c="10s"></b><b class="k" data-c="10h"></b></span></div><small>3 parejas seguidas matan un 2</small></div><div class="du si"><div><span class="seq"><b class="k" data-c="2s"></b></span><i aria-hidden="true"></i><span class="seq" style="--n:4"><b class="k" data-c="5s"></b><b class="k" data-c="5c"></b><b class="k" data-c="5d"></b><b class="k" data-c="5h"></b></span></div><small>Un póker mata un 2</small></div><div class="du si"><div><span class="seq"><b class="k" data-c="2c"></b><b class="k" data-c="2d"></b></span><i aria-hidden="true"></i><span class="seq" style="--n:8"><b class="k" data-c="3s"></b><b class="k" data-c="3h"></b><b class="k" data-c="4s"></b><b class="k" data-c="4c"></b><b class="k" data-c="5c"></b><b class="k" data-c="5d"></b><b class="k" data-c="6s"></b><b class="k" data-c="6h"></b></span></div><small>4 parejas seguidas matan dos doses</small></div></div></figure>
     <p>Un corte puede cortarse a su vez con otro superior según la misma tabla. Si nadie lo corta, gana la baza.</p>
+    <p>Un corte se puede jugar <strong>aunque ya hayas pasado</strong> en esa baza.</p>
     <div class="note">
       <b>Variantes frecuentes</b>
       <p>En algunas mesas cinco parejas consecutivas matan un trío de doses; en otras no hay cortes. Se pacta antes, como el sentido de juego.</p>
@@ -1409,7 +1368,6 @@ h3.sec{font-size:1.85rem}
     </ul>
   </section>
 </div>
-
 
 <!-- ================= GOLF ================= -->
 <div class="wrap gv" id="g-golf" hidden style="--ac:var(--golf)">
@@ -2674,7 +2632,6 @@ h3.sec{font-size:1.85rem}
   </section>
 </div>
 
-
 <!-- ================= MATE ================= -->
 <div class="wrap gv" id="g-mate" hidden style="--ac:var(--mate)">
   <p class="kicker">Alemania, 1915 &middot; cartas que se juegan como un ajedrez</p>
@@ -2856,7 +2813,6 @@ h3.sec{font-size:1.85rem}
     </div>
   </section>
 </div>
-
 
 <!-- ================= BRISCA ================= -->
 <div class="wrap gv" id="g-brisca" hidden style="--ac:var(--brisca)">
@@ -3231,7 +3187,6 @@ h3.sec{font-size:1.85rem}
     return null;
   }
 
-
   var SUIT = {s:"sp", h:"he", d:"di", c:"cl"};
 
   /* ---- caras de carta: baraja inglesa (s h d c) y española (o p e b) ----
@@ -3475,7 +3430,7 @@ h3.sec{font-size:1.85rem}
   }
   function filtroJugadores(){
     var caja = document.querySelector(".quien");
-    [1, 2, 3, 4, 5, 6].forEach(function(n){
+    [1, 2, 3, 4, 5, 6, 7].forEach(function(n){
       var b = el("button"); b.type = "button"; b.textContent = n; b.setAttribute("aria-pressed", "false");
       b.addEventListener("click", function(){
         sois = sois === n ? 0 : n;
@@ -3490,11 +3445,11 @@ h3.sec{font-size:1.85rem}
   var indice = [];
   GAMES.forEach(function(g){
     PAG[g].panels.forEach(function(p, i){
-      [].forEach.call(p.querySelectorAll("p,li,td,h3,h4,figcaption,.note>b"), function(e){
+      [].forEach.call(p.querySelectorAll("p,li,td,h3,h4,figcaption,.note>b,.as,.du"), function(e){
         if (e.closest(".chips") || e.querySelector("p,li,td")) return;
-        var t = e.querySelector(".lbl") ? [].map.call(e.children, function(c){ return c.textContent; }).join(" ") : e.textContent;
+        var t = e.querySelector(".lbl,small") ? [].map.call(e.children, function(c){ return c.textContent; }).join(" ") : e.textContent;
         t = t.replace(/\s+/g, " ").trim();
-        if (t.length > (/^(P|LI|TD)$/.test(e.tagName) ? 14 : 2)) indice.push({g: g, i: i, t: t, f: fold(t), id: i ? p.querySelector("section").id : null});
+        if (t.length > (/^(P|LI)$/.test(e.tagName) ? 14 : 2)) indice.push({g: g, i: i, t: t, f: fold(t), id: i ? p.querySelector("section").id : null});
       });
     });
   });
@@ -3506,7 +3461,7 @@ h3.sec{font-size:1.85rem}
     if (t.length < 3) return 0;
     var vistos = {}, res = indice.filter(function(x){
       var k = x.g + x.i; if (x.f.indexOf(t) < 0 || vistos[k]) return false; return vistos[k] = true;
-    }).slice(0, 20);
+    });
     if (!res.length) return 0;
     var h = el("h2"); h.textContent = "En las reglas"; hits.appendChild(h);
     res.forEach(function(x){
@@ -3526,7 +3481,6 @@ h3.sec{font-size:1.85rem}
     hits.hidden = false;
     return res.length;
   }
-
 
   /* ---- aspecto: fondo y tema ---- */
   var root = document.documentElement;
@@ -3666,7 +3620,9 @@ h3.sec{font-size:1.85rem}
     irA(sec);
   });
   back.addEventListener("click", function(){
-    location.hash = "";
+    /* sustituye la ficha en el historial: «Atrás» no vuelve a abrirla */
+    history.replaceState(null, "", location.pathname + location.search);
+    route();
   });
   window.addEventListener("hashchange", route);
 

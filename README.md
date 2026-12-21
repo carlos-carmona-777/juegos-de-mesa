@@ -103,20 +103,19 @@ ficheros que queden en `fonts/`, subir `CACHE`, y hacer commit y push.
 
 El botón de la paleta, arriba a la derecha, abre el panel de aspecto: **seis fondos**
 (Tapete, Madera, Burdeos, Marino, Papel y Blanco) y el **tema** (Automático, Claro u Oscuro).
-Blanco es blanco puro y sin textura; en tema oscuro pasa a negro neutro. Para tenerlo
+Blanco es blanco puro; en tema oscuro pasa a negro neutro. Para tenerlo
 siempre blanco, elige también Claro. La elección
 se guarda en el propio móvil, en `localStorage` (`juegos-bg` y `juegos-theme`), y un
 script diminuto en el `<head>` la aplica antes de pintar para que no parpadee el verde.
 
 Cada fondo es una paleta en el `<style>`: redefine solo los neutros (`--bg`, `--surface`,
-`--ink`, `--line`…) y su textura en `--pat`, en claro y en oscuro. Las texturas son
-degradados CSS, salvo el grano del Papel, que es un filtro de ruido SVG incrustado. Los colores de acento de
+`--ink`, `--line`…), en claro y en oscuro, y el color de la cabecera (`--felt`). Los colores de acento de
 cada juego son los mismos en todos los fondos. Para añadir otro fondo:
 
 1. Copia los tres bloques de uno existente (claro, oscuro del sistema y oscuro forzado) y
    cámbiale el nombre y los colores. El selector `.bgv[data-bg="…"]` de cada bloque es el
    que pinta su muestra en el panel.
-2. Dale su color a la cabecera de la portada: `:root[data-bg="…"]{--felt:…}`, junto a los demás.
+2. Dale su color a la cabecera de la portada: `:root[data-bg="…"], .bgv[data-bg="…"]{--felt:…}`, junto a los demás.
 3. Añade su botón en el panel `#lookp`.
 4. Añade el nombre a `BGS` en el script y a la lista que valida el script del `<head>`.
 
