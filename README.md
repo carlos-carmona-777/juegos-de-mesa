@@ -111,13 +111,14 @@ script diminuto en el `<head>` la aplica antes de pintar para que no parpadee el
 Cada fondo es una paleta en el `<style>`: redefine solo los neutros (`--bg`, `--surface`,
 `--ink`, `--line`…) y su textura en `--pat`, en claro y en oscuro. Las texturas son
 degradados CSS, salvo el grano del Papel, que es un filtro de ruido SVG incrustado. Los colores de acento de
-cada juego son los mismos en todos los fondos. Para añadir un quinto fondo:
+cada juego son los mismos en todos los fondos. Para añadir otro fondo:
 
 1. Copia los tres bloques de uno existente (claro, oscuro del sistema y oscuro forzado) y
    cámbiale el nombre y los colores. El selector `.bgv[data-bg="…"]` de cada bloque es el
    que pinta su muestra en el panel.
-2. Añade su botón en el panel `#lookp`.
-3. Añade el nombre a `BGS` en el script y a la lista que valida el script del `<head>`.
+2. Dale su color a la cabecera de la portada: `:root[data-bg="…"]{--felt:…}`, junto a los demás.
+3. Añade su botón en el panel `#lookp`.
+4. Añade el nombre a `BGS` en el script y a la lista que valida el script del `<head>`.
 
 ## Editar el contenido
 
@@ -127,7 +128,8 @@ Las cartas se escriben con el componente `<b class="k">` y las jugadas con `<fig
 
 1. Duplica uno de esos bloques y cámbiale el `id` (`g-loquesea`).
 2. Añade un `<li>` en la lista `#list` con `data-go="loquesea"` y sus `data-k`
-   (palabras clave para el buscador).
+   (palabras clave para el buscador). Necesita su `.art` con dos cartas, que también salen en la
+   cabecera del juego, y su `.meta` con el número de jugadores, que usa «¿Cuántos sois?».
 3. Añade `"loquesea"` al array `GAMES` y su nombre a `TITLES`, en el `<script>`.
 4. Define un color de acento en `:root` y en los dos bloques de tema oscuro, y el color de
    su cartel (`--tc`) junto a los demás.

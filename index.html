@@ -638,6 +638,12 @@ h3.sec{font-size:1.85rem}
 .pyr.mesa .k{--kw:clamp(34px, calc((100vw - 74px) / 7), 50px)}
 .c4 .who{font-size:.88rem; padding-inline:0} .c4{column-gap:4px}
 .mano .who{font-size:.92rem; padding-inline:6px}
+.panel:focus{outline:none}
+/* pantallas muy estrechas (320 px) */
+@media (max-width:350px){
+  .mesa .k,.c4 .k,.mano .k{--kw:46px} .mesa .seq .k+.k{margin-left:-24px} .fil .k,.du .k{--kw:40px}
+  .mesa .lin .seq .k+.k,.mesa .captura .seq .k+.k{margin-left:4px} .du .seq[style*="--n:8"] .k+.k{margin-left:-28px}
+}
 </style>
 </head>
 <body>
@@ -3358,9 +3364,12 @@ h3.sec{font-size:1.85rem}
     else if (!m) return;
     else {
       var rank = m[1], suit = m[2] || "";
-      /* En Crisps! el palo da igual: se van alternando para que parezcan cartas de verdad. */
+      /* En Crisps! el palo da igual: se alternan, sin repetir una misma carta en la mesa. */
       nombre = rank === "X" ? "comodín" : (RANGO[rank] || rank) + (suit ? " de " + NOMBRE[suit] : "");
-      if (!suit && rank !== "X") { suit = "shcd".charAt([].indexOf.call(el.parentNode.children, el) % 4); code = rank + suit; }
+      if (!suit && rank !== "X") { 
+        var grupo = el.closest(".mesa") || el.parentNode, iguales = [].filter.call(grupo.querySelectorAll(".k"), function(k){ return k.getAttribute("data-c") === rank; });
+        suit = "shcd".charAt((iguales.indexOf(el) + (+rank || 0)) % 4); code = rank + suit;
+      }
       alto = suit && ES.indexOf(suit) >= 0 ? 154 : 140;
     }
     if (!HECHAS[code]) {
@@ -3392,9 +3401,9 @@ h3.sec{font-size:1.85rem}
       var p = el("div", "panel"); p.appendChild(s); pager.appendChild(p); panels.push(p);
     });
     box.insertBefore(nav, box.firstChild); box.appendChild(pager);
-    var P = PAG[g] = {pager: pager, tabs: tabs, panels: panels, i: 0};
+    var P = PAG[g] = {pager: pager, tabs: tabs, panels: panels, i: 0, destino: null};
     panels.forEach(function(p, i){
-      p.tabIndex = -1;
+      p.tabIndex = -1; p.setAttribute("role", "group"); p.setAttribute("aria-label", tabs[i].textContent);
       if (i + 1 < panels.length) {
         var b = el("button", "sig"), t = el("span"), n = el("b"); b.type = "button";
         t.appendChild(document.createTextNode("Siguiente")); n.textContent = tabs[i + 1].textContent; t.appendChild(n);
@@ -3407,12 +3416,18 @@ h3.sec{font-size:1.85rem}
     tabs.forEach(function(a, i){ a.addEventListener("click", function(e){ e.preventDefault(); e.stopPropagation(); pagina(g, i); }); });
     pager.addEventListener("scroll", function(){
       var i = Math.round(pager.scrollLeft / (pager.clientWidth || 1));
+      if (P.destino !== null) { if (i === P.destino) P.destino = null; return; }   /* va de camino */
       if (i !== P.i) marcar(P, i);
     }, {passive: true});
+    ["touchstart", "wheel"].forEach(function(ev){ pager.addEventListener(ev, function(){ P.destino = null; }, {passive: true}); });
   });
 
-  function marcar(P, i){
+  /* Solo la página a la vista se puede enfocar o leer con VoiceOver. */
+  function marcar(P, i, foco){
+    foco = foco || P.panels[P.i].contains(document.activeElement);
     P.i = i;
+    P.panels.forEach(function(p, n){ p.inert = n !== i; });
+    if (foco) P.panels[i].focus({preventScroll: true});
     P.tabs.forEach(function(a, n){ if (n === i) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
     var nav = P.tabs[i].closest(".snav"), a = P.tabs[i];
     nav.scrollTo({left: a.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2, behavior: animar() ? "smooth" : "auto"});
@@ -3424,9 +3439,10 @@ h3.sec{font-size:1.85rem}
     if (P) brand.classList.toggle("is-hidden", P.i === 0 && P.panels[0].scrollTop < 60);
   }
   function pagina(g, i, seco){
-    var P = PAG[g]; P.panels[i].scrollTop = 0;
-    P.pager.scrollTo({left: i * P.pager.clientWidth, behavior: seco || !animar() ? "instant" : "smooth"});
-    if (seco) marcar(P, i);
+    var P = PAG[g], x = i * P.pager.clientWidth; P.panels[i].scrollTop = 0;
+    P.destino = Math.abs(P.pager.scrollLeft - x) > 1 ? i : null;
+    marcar(P, i, true);
+    P.pager.scrollTo({left: x, behavior: seco || !animar() ? "instant" : "smooth"});
   }
   var pendiente = null;
   function abrir(g){
@@ -3438,9 +3454,13 @@ h3.sec{font-size:1.85rem}
     if (i < 0) return false;
     pagina(actual, i, seco); return true;
   }
-  window.addEventListener("resize", function(){ if (actual && home.hidden) pagina(actual, PAG[actual].i, true); });
+  window.addEventListener("resize", function(){ 
+    if (!actual || !home.hidden) return;
+    var P = PAG[actual];   /* al girar el móvil, la misma página y a la misma altura */
+    P.pager.scrollTo({left: P.i * P.pager.clientWidth, behavior: "instant"});
+  });
   document.addEventListener("keydown", function(e){
-    if (home.hidden !== true || !actual || !lookP.hidden || (e.key !== "ArrowRight" && e.key !== "ArrowLeft")) return;
+    if (e.altKey || e.metaKey || e.ctrlKey || e.shiftKey || home.hidden !== true || !actual || !lookP.hidden || (e.key !== "ArrowRight" && e.key !== "ArrowLeft")) return;
     var i = PAG[actual].i + (e.key === "ArrowRight" ? 1 : -1);
     if (PAG[actual].panels[i]) { e.preventDefault(); pagina(actual, i); }
   });
@@ -3470,10 +3490,11 @@ h3.sec{font-size:1.85rem}
   var indice = [];
   GAMES.forEach(function(g){
     PAG[g].panels.forEach(function(p, i){
-      [].forEach.call(p.querySelectorAll("p,li,td"), function(e){
+      [].forEach.call(p.querySelectorAll("p,li,td,h3,h4,figcaption,.note>b"), function(e){
         if (e.closest(".chips") || e.querySelector("p,li,td")) return;
-        var t = e.textContent.replace(/\s+/g, " ").trim();
-        if (t.length > 14) indice.push({g: g, i: i, t: t, f: fold(t), id: i ? p.querySelector("section").id : null});
+        var t = e.querySelector(".lbl") ? [].map.call(e.children, function(c){ return c.textContent; }).join(" ") : e.textContent;
+        t = t.replace(/\s+/g, " ").trim();
+        if (t.length > (/^(P|LI|TD)$/.test(e.tagName) ? 14 : 2)) indice.push({g: g, i: i, t: t, f: fold(t), id: i ? p.querySelector("section").id : null});
       });
     });
   });
