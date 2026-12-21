@@ -4,7 +4,7 @@
    Sube CACHE si cambias FUENTES, ICONOS o el manifest (el contenido de
    index.html se refresca por su cuenta). */
 
-const CACHE = "juegos-v6";
+const CACHE = "juegos-v7";
 
 /* Cuánto esperamos a la red antes de servir la copia guardada.
    En el metro, con una barra de cobertura, no queremos pantalla en blanco. */
@@ -18,11 +18,8 @@ const ASSETS = [
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./icons/icon-1024.png",
-  "./fonts/fonts.css",
-  "./fonts/rye-400-latin.woff2",
-  "./fonts/rye-400-latin-ext.woff2",
-  "./fonts/nunito-sans-400-latin.woff2",
-  "./fonts/nunito-sans-400-latin-ext.woff2"
+  "./fonts/figtree-latin.woff2",
+  "./fonts/figtree-latin-ext.woff2"
 ];
 
 self.addEventListener("install", (event) => {
