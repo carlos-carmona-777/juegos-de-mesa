@@ -15,7 +15,7 @@ Se instala en la pantalla de inicio del iPhone y funciona **sin conexión**.
 index.html              toda la app: contenido, estilos y lógica en un solo fichero
 manifest.webmanifest    nombre, iconos y modo pantalla completa
 sw.js                   service worker: guarda todo en caché para el modo offline
-fonts/                  Bodoni Moda + IBM Plex Sans autoalojadas (nada de CDN)
+fonts/                  Figtree autoalojada (nada de CDN); se declara al principio del <style>
 icons/                  iconos PNG, incluido el apple-touch-icon de 180 px
 .claude/launch.json     config para levantar el servidor local de pruebas
 ```
@@ -67,7 +67,8 @@ a volver a descargar la lista entera de `ASSETS`.
 
 ## Volver a la versión anterior
 
-El proyecto es un repositorio git con dos versiones etiquetadas:
+El aspecto actual se pasa por páginas. Hay dos aspectos anteriores etiquetados, con las reglas de
+entonces (las correcciones posteriores se pierden):
 
 | Etiqueta | Cómo es |
 |---|---|
@@ -77,18 +78,26 @@ El proyecto es un repositorio git con dos versiones etiquetadas:
 Para volver a la sobria:
 
 ```bash
-cd "/Users/carloscarmona/1_APPS/REGLAS JUEGOS" && git checkout sobria -- index.html
+cd "/Users/carloscarmona/1_APPS/REGLAS JUEGOS" && git checkout sobria -- index.html fonts
 ```
 
 Y para recuperar la festiva:
 
 ```bash
-cd "/Users/carloscarmona/1_APPS/REGLAS JUEGOS" && git checkout festiva -- index.html
+cd "/Users/carloscarmona/1_APPS/REGLAS JUEGOS" && git checkout festiva -- index.html fonts
 ```
 
-Solo cambia `index.html`; fuentes, iconos y service worker valen para las dos.
-Después de cambiar solo hay que hacer commit y push: al abrir la app con red, el
-móvil se trae la versión que haya publicada.
+Cada una usa sus propias letras: después hay que poner en `ASSETS` de `sw.js` los
+ficheros que queden en `fonts/`, subir `CACHE`, y hacer commit y push.
+
+## Cómo se ve y se navega
+
+- **Portada**: un cartel de color por juego (`--tc` en el CSS), «¿Cuántos sois?» filtra por
+  número de jugadores (lee el texto de `.meta`) y el buscador también busca dentro de las reglas.
+- **Juego**: el `.resumen` y cada `<section id>` son páginas que se pasan con el dedo, con las
+  pestañas de `.snav`, con «Siguiente» o con las flechas del teclado. Las monta el script al
+  arrancar: en el HTML la ficha sigue escrita de corrido. Debe haber un enlace en `.snav` por
+  cada `<section id>`, en el mismo orden.
 
 ## Fondo y tema
 
@@ -114,14 +123,14 @@ cada juego son los mismos en todos los fondos. Para añadir un quinto fondo:
 
 Las reglas están en `index.html`, un bloque `<div class="wrap gv" id="g-...">` por
 juego, cada uno con su panel `.resumen` arriba y las secciones de detalle debajo.
-Las cartas se escriben con el componente `<b class="k">`, que dibuja el palo desde
-el sprite SVG del principio del fichero (`#sp #he #di #cl` y `#oro #copa #esp #bas`). Para añadir un juego nuevo:
+Las cartas se escriben con el componente `<b class="k">` y las jugadas con `<figure class="mesa">`. Para añadir un juego nuevo:
 
 1. Duplica uno de esos bloques y cámbiale el `id` (`g-loquesea`).
 2. Añade un `<li>` en la lista `#list` con `data-go="loquesea"` y sus `data-k`
    (palabras clave para el buscador).
 3. Añade `"loquesea"` al array `GAMES` y su nombre a `TITLES`, en el `<script>`.
-4. Define un color de acento en `:root` y en los dos bloques de tema oscuro.
+4. Define un color de acento en `:root` y en los dos bloques de tema oscuro, y el color de
+   su cartel (`--tc`) junto a los demás.
 
 ### Cómo se escriben las cartas
 
@@ -137,10 +146,31 @@ data-c="9"     nueve sin palo (Crisps)
 Palos: `s` picas · `h` corazones · `d` diamantes · `c` tréboles ·
 `o` oros · `p` copas · `e` espadas · `b` bastos.
 Rangos: `A 2…10 J Q K` y `S` sota, `C` caballo, `R` rey.
-Comodín: `data-c="X"`, sin palo (dibuja una estrella; en Dracula hace de vampiro).
+Comodín: `data-c="X"`, sin palo (en Dracula hace de vampiro). Boca abajo: `data-c="dorso"`
+(inglesa) y `data-c="dorsoe"` (española).
 
-Modificadores: `class="k big"` la hace más grande, `class="k face"` dibuja los
-pips repartidos como en una carta de verdad (se usa en el abanico de portada).
+Los palos latinos salen con la baraja española (1, 10, 11 y 12, y los cortes del marco que
+distinguen cada palo) y los otros con la inglesa. Los dibujos son propios, en SVG, dentro del
+script y del sprite del principio. Sin palo (Crisps!) se alternan los cuatro.
+
+Modificadores: `class="k gana"` la rodea en dorado y `class="k off"` la oscurece.
+
+### Cómo se escribe una jugada
+
+```html
+<figure class="mesa">
+  <figcaption>Ana abre con el 2 de picas</figcaption>
+  <div class="sit c2">   <!-- c1 a c4: columnas -->
+    <div class="as win"><b class="who">Ana</b><span class="seq"><b class="k" data-c="2s"></b></span><small>palo de salida</small></div>
+    <div class="as"><b class="who">Bru</b><span class="seq"><b class="k" data-c="Qh"></b></span><small>sin picas</small></div>
+  </div>
+  <p class="fin">Gana Ana</p>
+</figure>
+```
+
+`as win` marca a quien gana. En vez de `sit`: `fil` pone una jugada por renglón, `due` compara
+dos («¿se puede responder?») y `lin` es una fila suelta de cartas; `mesa abanico`, una mano entera
+(con cuatro cartas o más, `style="--n:14"` en `.seq` dice cuántas hay).
 
 ## Sobre las reglas
 

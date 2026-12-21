@@ -12,7 +12,6 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" href="icons/icon-192.png">
-<!--FONTS--><link rel="stylesheet" href="fonts/fonts.css"><!--/FONTS-->
 <script>
   /* Fondo y tema guardados, antes de pintar: así no hay parpadeo del verde. */
   (function(){
@@ -24,16 +23,9 @@
   })();
 </script>
 <style>
-:root{
-  --red:#bd262d;
-  --display:'Rye', 'Bevan', Georgia, 'Times New Roman', serif;
-  --sans:'Nunito Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
-  --scopa:#966709; --piramide:#2b5796; --crisps:#b04f14; --tienlen:#ad2130;
-  --golf:#4a6b16; --hearts:#a01236; --hearts2:#74306b;
-  --ducksoup:#1d6e74; --bugami:#4d3fa0; --bravado:#3d6282; --dracula:#2f2a36;
-  --mate:#7a4b25; --brisca:#1f7a4a; --cinquecento:#a3246f;
-  --maxw:46rem;
-}
+@font-face{font-family:'Figtree'; font-weight:400 800; font-display:swap; src:url(fonts/figtree-latin-ext.woff2) format('woff2'); unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Figtree'; font-weight:400 800; font-display:swap; src:url(fonts/figtree-latin.woff2) format('woff2'); unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+:root{--red:#bd262d; --scopa:#966709; --piramide:#2b5796; --crisps:#b04f14; --tienlen:#ad2130; --golf:#4a6b16; --hearts:#a01236; --hearts2:#74306b; --ducksoup:#1d6e74; --bugami:#4d3fa0; --bravado:#3d6282; --dracula:#2f2a36; --mate:#7a4b25; --brisca:#1f7a4a; --cinquecento:#a3246f; --maxw:46rem}
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     --red:#f0787e;
@@ -237,16 +229,7 @@
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
-body{
-  background-color:var(--bg);
-  background-image:var(--pat), radial-gradient(130% 70% at 50% -10%, var(--glow), transparent 65%);
-  background-size:var(--pat-size), auto;
-  background-attachment:fixed;
-  color:var(--ink);
-  font-family:var(--sans); font-size:16px; line-height:1.55;
-  padding-top:env(safe-area-inset-top,0px);
-  -webkit-font-smoothing:antialiased;
-}
+body{background-color:var(--bg); background-size:var(--pat-size), auto; background-attachment:fixed; color:var(--ink); font-family:var(--sans); -webkit-font-smoothing:antialiased}
 img{max-width:100%}
 [hidden]{display:none !important}
 a{color:inherit}
@@ -254,118 +237,54 @@ a{color:inherit}
 @media (prefers-reduced-motion: reduce){*{animation:none !important; transition:none !important}}
 
 /* ---------- playing cards ---------- */
-.k{
-  --kw:34px; --ink-c:#1a1a1a; --pip-c:#1a1a1a;
-  position:relative; display:inline-block; flex:none; vertical-align:middle;
-  width:var(--kw); height:calc(var(--kw) * 1.4);
-  background:linear-gradient(158deg, #fffdf7 0%, #f6f1e2 100%);
-  border:1px solid rgba(22,40,31,.32); border-radius:calc(var(--kw) * .12);
-  box-shadow:0 1px 2px rgba(0,0,0,.22), inset 0 0 0 1px rgba(255,255,255,.65);
-  font-family:var(--sans); font-weight:800; font-style:normal; line-height:1;
-  color:var(--ink-c); overflow:hidden;
-}
-.k .kc{position:absolute; display:flex; flex-direction:column; align-items:center; line-height:.88}
-.k .kc i{font-style:normal; font-size:calc(var(--kw) * .33); letter-spacing:-.05em}
-.k .kc svg{width:calc(var(--kw) * .2); height:calc(var(--kw) * .2); fill:var(--pip-c); display:block; margin-top:calc(var(--kw) * .02)}
-.k .k1{top:6%; left:7%}
-.k .k2{bottom:6%; right:7%; transform:rotate(180deg)}
-.k .kp{
-  position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
-  width:calc(var(--kw) * .40); height:calc(var(--kw) * .40); fill:var(--pip-c);
-}
-.k .kl{
-  position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
-  font-size:calc(var(--kw) * .5); color:var(--ink-c); letter-spacing:-.05em;
-}
-.k .kf{position:absolute; inset:15% 22%}
-.k .kf svg{
-  position:absolute; left:var(--x); top:var(--y);
-  width:calc(var(--kw) * .18); height:calc(var(--kw) * .18); fill:var(--pip-c);
-  transform:translate(-50%,-50%) rotate(var(--rot,0deg));
-}
-.k.big{--kw:46px}
+.k{--ink-c:#1a1a1a; --pip-c:#1a1a1a; position:relative; display:inline-block; flex:none; vertical-align:middle; width:var(--kw); font-family:var(--sans); font-weight:800; font-style:normal; line-height:1; color:var(--ink-c); overflow:hidden}
+
 .seq{display:inline-flex; gap:4px; flex-wrap:wrap; align-items:center; vertical-align:middle}
 .sprite{position:absolute; width:0; height:0; overflow:hidden}
 
 /* ---------- topbar ---------- */
-.top{
-  position:sticky; top:env(safe-area-inset-top,0px); z-index:30;
-  background:color-mix(in srgb, var(--bg) 94%, transparent);
-  -webkit-backdrop-filter:saturate(170%) blur(14px); backdrop-filter:saturate(170%) blur(14px);
-  border-bottom:2px solid var(--line);
-}
-.top-in{
-  max-width:var(--maxw); margin:0 auto; padding:9px 16px;
-  display:flex; align-items:center; gap:10px; min-height:54px;
-}
-.brand{
-  font-family:var(--display); font-weight:400; font-size:1rem; letter-spacing:.005em;
-  margin-right:auto; display:flex; align-items:center; gap:9px; line-height:1.1;
-}
+.top{position:sticky; z-index:30}
+.top-in{max-width:var(--maxw); margin:0 auto; padding:9px 16px; display:flex; align-items:center; gap:10px}
+.brand{font-family:var(--display); margin-right:auto; display:flex; align-items:center; gap:9px; line-height:1.1}
 .brand .pips{display:inline-flex; gap:3px; flex:none}
 .brand .pips svg{width:13px; height:13px; display:block}
 .brand .pips svg:nth-child(1){fill:var(--ink)}
 .brand .pips svg:nth-child(2){fill:var(--red)}
-.iconbtn{
-  appearance:none; border:2px solid var(--line); background:var(--surface); color:var(--ink);
-  width:38px; height:38px; border-radius:11px; display:grid; place-items:center;
-  cursor:pointer; font-size:15px; line-height:1; padding:0; flex:none;
-}
-.iconbtn:active{background:var(--surface-2)}
+.iconbtn{appearance:none; display:grid; place-items:center; cursor:pointer; font-size:15px; line-height:1; padding:0; flex:none}
+
 .iconbtn svg{width:20px; height:20px; display:block}
-.iconbtn[aria-expanded="true"]{background:var(--surface-2); border-color:var(--ink-3)}
+.iconbtn[aria-expanded="true"]{border-color:var(--ink-3)}
 .brand .bt{transition:opacity .2s ease}
 .brand.is-hidden .bt{opacity:0}
-.back{
-  appearance:none; border:2px solid var(--line); background:var(--surface); color:var(--ink);
-  height:38px; border-radius:11px; padding:0 13px 0 10px; display:inline-flex; align-items:center; gap:5px;
-  font:inherit; font-size:.86rem; font-weight:800; cursor:pointer; flex:none;
-}
+.back{appearance:none; display:inline-flex; align-items:center; gap:5px; font:inherit; cursor:pointer; flex:none}
 
 /* ---------- layout ---------- */
 .wrap{max-width:var(--maxw); margin:0 auto; padding-inline:16px}
 main{padding-bottom:calc(52px + env(safe-area-inset-bottom,0px))}
 
-
 /* guirnalda */
-.bunting{
-  height:30px; margin:0 -16px 4px; flex:none;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='30' viewBox='0 0 80 30'%3E%3Cpath d='M0 4.5h80' stroke='%239a8a60' stroke-width='1.6' fill='none'/%3E%3Cpath d='M1 4h18l-9 20z' fill='%23d8a73c'/%3E%3Cpath d='M21 4h18l-9 20z' fill='%23c9404a'/%3E%3Cpath d='M41 4h18l-9 20z' fill='%235b8fd6'/%3E%3Cpath d='M61 4h18l-9 20z' fill='%234caa7e'/%3E%3C/svg%3E") repeat-x center top / 80px 30px;
-}
+
 .hero{padding-block:26px 6px; text-align:center}
-.fan{display:flex; justify-content:center; align-items:flex-end; margin:0 0 22px; padding-top:8px}
-.fan .k{--kw:70px; margin-inline:-13px; box-shadow:0 3px 10px -3px rgba(0,0,0,.4); transform:rotate(var(--r)) translateY(var(--y,0))}
-h1{
-  font-family:var(--display); font-weight:400; font-size:clamp(2.2rem,10.5vw,3.3rem);
-  line-height:1.02; margin:0 0 12px; text-wrap:balance; color:var(--ink);
-  text-shadow:1.5px 2px 0 var(--emboss);
-}
-.lede{margin:0 auto; color:var(--ink-2); max-width:30em; font-size:1rem}
+.fan{display:flex; justify-content:center; align-items:flex-end}
+.fan .k{transform:rotate(var(--r)) translateY(var(--y,0))}
+h1{font-family:var(--display); margin:0 0 12px; text-wrap:balance}
+.lede{margin:0 auto}
 
-.search{position:relative; margin-block:24px 0}
-.search input{
-  width:100%; font:inherit; font-size:1rem; font-weight:600; color:var(--ink);
-  background:var(--surface); border:2px solid var(--line); border-radius:14px;
-  padding:12px 14px 12px 40px;
-}
-.search input::placeholder{color:var(--ink-3); font-weight:400}
-.search>svg{position:absolute; left:14px; top:50%; transform:translateY(-50%); color:var(--ink-3)}
+.search{position:relative}
+.search input{width:100%; font:inherit; color:var(--ink); background:var(--surface); padding:12px 14px 12px 40px}
+.search input::placeholder{font-weight:400}
+.search>svg{position:absolute; top:50%; transform:translateY(-50%)}
 
-.tiles{list-style:none; margin:16px 0 0; padding:0; display:grid; gap:12px}
+.tiles{list-style:none; margin:16px 0 0; padding:0; display:grid}
 @media (min-width:620px){ .tiles{grid-template-columns:1fr 1fr} }
-.tile{
-  width:100%; display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:14px;
-  text-align:left; font:inherit; color:inherit; cursor:pointer;
-  background:var(--surface); border:2px solid var(--line); border-radius:16px;
-  padding:14px 14px 14px 12px; box-shadow:var(--shadow); position:relative; overflow:hidden;
-}
+.tile{width:100%; grid-template-columns:auto 1fr auto; gap:14px; text-align:left; font:inherit; cursor:pointer; position:relative; overflow:hidden}
 .tile::before{content:""; position:absolute; inset:0 auto 0 0; width:7px; background:var(--ac)}
-.tile:active{transform:translateY(1px)}
+
 .tile .art{display:flex; padding-left:8px; flex:none}
-.tile .art .k{--kw:37px; margin-inline:-3px; transform:rotate(var(--r))}
-.tile .nm{display:block; font-family:var(--display); font-weight:400; font-size:1.18rem; line-height:1.15; color:var(--ac)}
-.tile .meta{display:block; color:var(--ink-2); font-size:.8rem; margin-top:4px; font-weight:600}
-.tile .go{color:var(--ac); flex:none; display:grid; place-items:center; width:22px}
+.tile .art .k{transform:rotate(var(--r))}
+.tile .nm{display:block; font-family:var(--display)}
+.tile .meta{display:block}
+.tile .go{color:var(--ac); flex:none; place-items:center; width:22px}
 .tile .go svg{width:12px; height:12px; display:block}
 .empty{color:var(--ink-2); padding:22px 4px; font-size:.92rem; text-align:center}
 
@@ -392,11 +311,7 @@ h1{
   background:var(--surface); border:2px solid var(--ac); border-radius:18px;
   box-shadow:var(--shadow); overflow:hidden; margin:0 0 26px;
 }
-.rband{
-  background:var(--ac); color:var(--on-ac); padding:9px 16px;
-  font-family:var(--display); font-weight:400; font-size:1.05rem; letter-spacing:.06em;
-  display:flex; align-items:center; gap:10px;
-}
+.rband{background:var(--ac); color:var(--on-ac); padding:9px 16px; font-family:var(--display); font-weight:400; font-size:1.05rem; letter-spacing:.06em; align-items:center; gap:10px}
 .rband{position:relative; margin-bottom:9px}
 .rband::after{
   content:""; position:absolute; left:0; right:0; top:100%; height:9px; pointer-events:none;
@@ -405,40 +320,24 @@ h1{
 }
 .rband .dots{display:inline-flex; gap:4px; margin-left:auto; flex:none}
 .rband .dots span{width:8px; height:8px; background:currentColor; opacity:.5; transform:rotate(45deg)}
-.rblock{padding:14px 16px; border-top:2px dashed var(--line)}
+
 .rblock:first-of-type{border-top:0}
-.rblock h3{
-  font-size:.7rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase;
-  color:var(--ac); margin:0 0 8px;
-}
-.rblock p{margin:.35em 0; font-size:.93rem}
+.rblock h3{color:var(--ac); margin:0 0 8px}
+.rblock p{margin:.35em 0}
 .rblock p:first-of-type{margin-top:0}
 .rblock p:last-child{margin-bottom:0}
 .rlist{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:9px}
-.rlist li{display:flex; align-items:center; gap:10px 12px; font-size:.9rem; flex-wrap:wrap}
-.rlist .lbl{font-weight:800; flex:none}
+.rlist li{display:flex; gap:10px 12px; flex-wrap:wrap}
+.rlist .lbl{flex:none}
 .rlist .seq{margin-left:auto}
 .mini{display:flex; flex-wrap:wrap; gap:6px 14px; font-size:.9rem}
 .mini b{font-weight:800}
 
 /* section nav */
-.snav{
-  position:sticky; top:calc(env(safe-area-inset-top,0px) + 55px); z-index:20;
-  margin-inline:-16px; padding:9px 16px;
-  background:color-mix(in srgb, var(--bg) 93%, transparent);
-  -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px);
-  border-bottom:2px solid var(--line-soft);
-  overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none;
-}
+.snav{top:calc(env(safe-area-inset-top,0px) + 55px); z-index:20; margin-inline:-16px; border-bottom:2px solid var(--line-soft); overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none}
 .snav::-webkit-scrollbar{display:none}
-.snav ul{display:flex; gap:6px; list-style:none; margin:0; padding:0; width:max-content}
-.snav a{
-  display:block; text-decoration:none; transition:background-color .15s, color .15s, border-color .15s; font-size:.78rem; font-weight:800; white-space:nowrap;
-  color:var(--ink-2); background:var(--surface); border:2px solid var(--line);
-  border-radius:999px; padding:4px 12px;
-}
-
-.snav a[aria-current="true"]{background:var(--ac); border-color:var(--ac); color:var(--on-ac)}
+.snav ul{display:flex; list-style:none; margin:0; padding:0; width:max-content}
+.snav a{display:block; text-decoration:none; transition:background-color .15s, color .15s, border-color .15s; white-space:nowrap}
 
 /* ---------- panel de aspecto ---------- */
 .lookp{
@@ -453,13 +352,9 @@ h1{
   animation:lk-in .16s ease-out;
 }
 @keyframes lk-in{from{opacity:0; transform:translateY(-6px) scale(.98)} to{opacity:1; transform:none}}
-.lk-h{font-size:.7rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-3); margin:2px 2px 9px}
+.lk-h{font-weight:800; margin:2px 2px 9px}
 .lk-bgs{display:grid; grid-template-columns:repeat(3, 1fr); gap:12px 10px; margin:0 0 16px}
-.lk-bg{
-  appearance:none; background:none; border:0; padding:0; font:inherit; cursor:pointer;
-  display:flex; flex-direction:column; align-items:center; gap:6px;
-  color:var(--ink-2); font-size:.74rem; font-weight:700;
-}
+.lk-bg{appearance:none; background:none; border:0; padding:0; font:inherit; cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:6px; color:var(--ink-2); font-weight:700}
 .lk-bg .bgv{width:100%; height:64px; border-radius:11px; border:2px solid var(--line)}
 .lk-bg[aria-pressed="true"]{color:var(--ink); font-weight:800}
 .lk-bg[aria-pressed="true"] .bgv{border-color:var(--ink); box-shadow:0 0 0 2px var(--surface), 0 0 0 4px var(--ink)}
@@ -476,112 +371,273 @@ h1{
   display:grid; grid-template-columns:repeat(3, 1fr); gap:4px; padding:4px;
   background:var(--surface-2); border:2px solid var(--line-soft); border-radius:12px;
 }
-.lk-seg button{
-  appearance:none; border:0; background:none; font:inherit; cursor:pointer;
-  font-size:.8rem; font-weight:800; color:var(--ink-2); padding:8px 4px; border-radius:8px;
-}
+.lk-seg button{appearance:none; border:0; background:none; font:inherit; cursor:pointer; font-weight:800; color:var(--ink-2); padding:8px 4px; border-radius:8px}
 .lk-seg button[aria-pressed="true"]{background:var(--ink); color:var(--surface); box-shadow:0 1px 3px rgba(0,0,0,.18)}
 
 /* ---------- sections ---------- */
 section{padding-block:26px; border-top:2px solid var(--line-soft); scroll-margin-top:120px}
-h3.sec{
-  font-weight:800; font-size:1.3rem; margin:0 0 6px; letter-spacing:-.01em;
-  display:flex; align-items:center; gap:9px;
-}
+h3.sec{margin:0 0 6px; display:flex; align-items:center; gap:9px}
 h3.sec::before{
   content:""; width:11px; height:11px; background:var(--ac); transform:rotate(45deg);
   border-radius:2px; flex:none;
 }
-h4{font-size:.98rem; font-weight:800; margin:22px 0 4px}
+
 p{margin:.6em 0}
-p.sub{color:var(--ink-2); font-size:.92rem; margin-top:0}
+p.sub{color:var(--ink-2); margin-top:0}
 ul.bul{margin:.6em 0; padding-left:1.15em}
 ul.bul li{margin:.4em 0}
 ul.bul li::marker{color:var(--ac)}
-strong{font-weight:800}
+
 em.t{font-style:normal; color:var(--ink-2)}
 
 ol.steps{list-style:none; margin:.8em 0; padding:0; counter-reset:s}
-ol.steps li{counter-increment:s; position:relative; padding-left:2.4rem; margin:.8em 0}
-ol.steps li::before{
-  content:counter(s); position:absolute; left:0; top:.05em;
-  width:1.6rem; height:1.6rem; border-radius:50%;
-  background:var(--ac); color:var(--on-ac);
-  display:grid; place-items:center; font-weight:800; font-size:.82rem;
-  font-variant-numeric:tabular-nums;
-}
+ol.steps li{counter-increment:s; position:relative}
+ol.steps li::before{content:counter(s); position:absolute; left:0; border-radius:50%; background:var(--ac); color:var(--on-ac); display:grid; place-items:center; font-variant-numeric:tabular-nums}
 
-.note{
-  background:var(--surface-2); border:2px solid var(--line-soft); border-left:5px solid var(--ac);
-  border-radius:4px 14px 14px 4px; padding:12px 14px; margin:1.1em 0; font-size:.92rem;
-}
-.note>b{display:block; font-size:.7rem; letter-spacing:.13em; text-transform:uppercase; color:var(--ac); margin-bottom:5px; font-weight:800}
+.note{border-left:5px solid var(--ac); margin:1.1em 0}
+.note>b{display:block; color:var(--ac); margin-bottom:5px}
 .note.warn{border-left-color:var(--red)}
 .note.warn>b{color:var(--red)}
 .note p{margin:.4em 0}
 .note p:last-child{margin-bottom:0}
 
 .scrollx{overflow-x:auto; -webkit-overflow-scrolling:touch; margin:1.1em 0}
-table{border-collapse:collapse; width:100%; font-size:.9rem}
+table{border-collapse:collapse; width:100%}
 th,td{text-align:left; padding:9px 12px 9px 0; border-bottom:1px solid var(--line-soft); vertical-align:top}
-th{
-  font-size:.68rem; font-weight:800; letter-spacing:.11em; text-transform:uppercase; color:var(--ink-3);
-  border-bottom:2px solid var(--line); white-space:nowrap;
-}
+th{border-bottom:2px solid var(--line); white-space:nowrap}
 td.num, th.num{font-variant-numeric:tabular-nums; white-space:nowrap}
 tr:last-child td{border-bottom:0}
 
 /* ranking strip */
 .order{display:flex; flex-wrap:wrap; gap:5px; align-items:center; margin:1em 0}
-.order span{
-  background:var(--surface); border:2px solid var(--line); border-radius:7px;
-  padding:3px 8px; font-size:.88rem; font-weight:800; font-variant-numeric:tabular-nums;
-}
+.order span{background:var(--surface); border:2px solid var(--line); border-radius:7px; padding:3px 8px; font-variant-numeric:tabular-nums}
 .order span em{font-style:normal; font-size:.72em; color:var(--ink-3); margin-left:3px; font-weight:600}
 .order span.hi{background:var(--ac); border-color:var(--ac); color:var(--on-ac)}
 .order span.hi em{color:inherit; opacity:.7}
-.order>i{color:var(--ink-3); font-style:normal; font-size:.7rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase}
+.order>i{color:var(--ink-3); font-style:normal}
 
 /* pyramid diagram */
-.pyr{
-  display:flex; flex-direction:column; align-items:center; gap:3px; margin:1.2em 0;
-  padding:18px 8px 14px; background:var(--surface-2); border:2px solid var(--line-soft); border-radius:16px;
-}
+.pyr{display:flex; flex-direction:column; align-items:center; gap:3px; margin:1.2em 0; padding:18px 8px 14px; background:var(--surface-2); border-radius:16px}
 .pyr div{display:flex; gap:3px}
 .pyr b{
   width:clamp(17px,4.9vw,25px); height:clamp(24px,6.9vw,35px); border-radius:3px;
   background:linear-gradient(158deg, #fffdf7 0%, #f6f1e2 100%);
   border:1px solid rgba(22,40,31,.3);
 }
-.pyr b.free{border:2px solid var(--ac); box-shadow:0 0 0 2px color-mix(in srgb, var(--ac) 25%, transparent)}
-.pyr .cap{font-size:.76rem; color:var(--ink-2); margin-top:10px; text-align:center; font-weight:600}
 
 /* golf grid */
-.grid6{
-  display:flex; flex-direction:column; align-items:center; gap:6px; margin:1.2em 0;
-  padding:18px 8px 14px; background:var(--surface-2); border:2px solid var(--line-soft); border-radius:16px;
-}
-.grid6 .row{display:flex; gap:6px}
-.grid6 .dn{
-  width:34px; height:47.6px; border-radius:4px; flex:none;
-  background:
-    repeating-linear-gradient(45deg, color-mix(in srgb, var(--ac) 55%, transparent) 0 2px, transparent 2px 6px),
-    linear-gradient(158deg, #fffdf7 0%, #f6f1e2 100%);
-  border:1px solid rgba(22,40,31,.3);
-  box-shadow:0 1px 2px rgba(0,0,0,.22);
-}
-.grid6 .em{width:34px; height:47.6px; border-radius:4px; flex:none; border:2px dashed var(--line)}
+.grid6{display:flex; flex-direction:column; align-items:center; gap:6px; margin:1.2em 0; padding:18px 8px 14px; background:var(--surface-2); border-radius:16px}
+.grid6 .row{display:flex}
+
+.grid6 .em{border-radius:4px; flex:none; border:2px dashed var(--line)}
 .grid6 .em.ok{border-color:var(--ac); background:color-mix(in srgb, var(--ac) 14%, transparent)}
-.grid6 .cap{font-size:.76rem; color:var(--ink-2); margin:10px 0 0; text-align:center; font-weight:600}
+.grid6 .cap{color:var(--ink-2); margin:10px 0 0; text-align:center; font-weight:600}
 
 /* play-by-play example */
-.play{list-style:none; margin:1em 0; padding:0; border:2px solid var(--line-soft); border-radius:14px; overflow:hidden}
-.play li{display:flex; gap:10px; align-items:center; padding:9px 13px; font-size:.9rem; background:var(--surface); border-top:1px solid var(--line-soft)}
-.play li:first-child{border-top:0}
-.play li.hd{background:var(--surface-2); font-weight:800; font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; color:var(--ac)}
-.play .who{font-weight:800; width:2.6rem; flex:none}
-.play .seq{flex-wrap:nowrap}
-.play .why{margin-left:auto; color:var(--ink-2); font-size:.78rem; text-align:right}
+
+/* ================= ASPECTO «PÁGINAS» =================
+   Portada: carteles de color. Juego: páginas que se pasan con el dedo.
+   Va después de lo anterior y manda sobre ello. */
+:root{--display:'Figtree', -apple-system, system-ui, sans-serif; --sans:'Figtree', -apple-system, system-ui, sans-serif; --ivory:#fdf8ea; --felt:#0f4a35; --field:var(--felt)}
+:root[data-bg="madera"]{--felt:#51301a} :root[data-bg="burdeos"]{--felt:#64142a}
+:root[data-bg="marino"]{--felt:#162c52} :root[data-bg="papel"]{--felt:#3a332a} :root[data-bg="blanco"]{--felt:#1b1b1b}
+[data-go="scopa"],#g-scopa{--tc:#8a5d07} [data-go="piramide"],#g-piramide{--tc:#24508f}
+[data-go="crisps"],#g-crisps{--tc:#ab460e} [data-go="tienlen"],#g-tienlen{--tc:#a81f2d}
+[data-go="golf"],#g-golf{--tc:#486815} [data-go="hearts"],#g-hearts{--tc:#96102f}
+[data-go="hearts2"],#g-hearts2{--tc:#6c2a63} [data-go="ducksoup"],#g-ducksoup{--tc:#17666c}
+[data-go="bugami"],#g-bugami{--tc:#47399a} [data-go="bravado"],#g-bravado{--tc:#38597a}
+[data-go="dracula"],#g-dracula{--tc:#2b2633} [data-go="mate"],#g-mate{--tc:#6f4320}
+[data-go="brisca"],#g-brisca{--tc:#1a7043} [data-go="cinquecento"],#g-cinquecento{--tc:#972066}
+
+/* lectura: letra más grande, renglón corto, fondo liso */
+body{padding-top:0; overflow-x:clip; font-size:18px; line-height:1.5; background-image:none}
+strong,.rlist .lbl{font-weight:700}
+p{text-wrap:pretty}
+p.sub, .rblock p, .rlist li, .note, table, .lede{font-size:1rem}
+.k{--kw:40px} 
+
+/* barra */
+.top{top:0; padding-top:env(safe-area-inset-top,0px); background:var(--field); border-bottom:0; -webkit-backdrop-filter:none; backdrop-filter:none; color:var(--ivory); flex:none}
+.top-in{padding-block:6px; min-height:56px}
+ .brand .pips svg:nth-child(n){fill:currentColor}
+.iconbtn,.back{background:rgba(255,255,255,.14); border:0; color:var(--ivory); height:44px; border-radius:22px}
+.iconbtn{width:44px} .back{padding:0 16px 0 13px; font-size:.95rem; font-weight:700}
+.iconbtn:active,.iconbtn[aria-expanded="true"]{background:rgba(255,255,255,.28)}
+.top :focus-visible,.hero :focus-visible,.snav :focus-visible{outline-color:var(--ivory)}
+.lk-h{letter-spacing:0; text-transform:none; font-size:.95rem; color:var(--ink-2)} .lk-bg,.lk-seg button{font-size:.88rem}
+
+/* portada */
+
+.hero{margin-top:-1px; margin-inline:calc(50% - 50vw); padding:4px 16px 52px; background:var(--felt); color:var(--ivory); overflow:hidden}
+.fan{margin:0 0 16px; padding-top:10px}
+.fan .k{--kw:clamp(80px,23vw,120px); margin-inline:-17px; box-shadow:0 14px 26px -10px rgba(0,0,0,.6)}
+h1{color:inherit; text-shadow:none; margin-bottom:8px}
+.lede{color:inherit; opacity:.88; max-width:22em}
+.search{margin-block:-28px 0; z-index:1}
+.search input{border:0; border-radius:28px; height:56px; padding-left:50px; font-size:1.05rem; font-weight:400; box-shadow:0 10px 26px -10px rgba(0,0,0,.45)}
+.search input::placeholder{color:var(--ink-2)}
+.search>svg{left:20px; width:19px; height:19px; color:var(--ink-2)}
+.quien{display:flex; align-items:center; gap:6px; margin-top:20px}
+.quien span{margin-right:auto}
+.quien button{appearance:none; border:0; background:color-mix(in srgb, var(--ink) 9%, transparent); color:var(--ink); font:inherit; font-weight:700; min-width:42px; height:44px; padding:0 4px; border-radius:22px; cursor:pointer}
+.quien button[aria-pressed="true"]{background:var(--ink); color:var(--bg)}
+
+/* carteles */
+.tiles{grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:16px}
+@media (min-width:620px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tile{height:164px; padding:14px 14px 0; border:0; border-radius:16px; background:var(--tc); color:var(--ivory); box-shadow:none}
+.tile::before,.tile .go{display:none}
+.tile .nm{color:inherit; text-wrap:balance}
+.tile .meta{color:inherit; opacity:.92; font-size:.92rem; line-height:1.3; margin-top:5px; font-weight:400}
+.tile .art{position:absolute; right:6px; bottom:-46px; padding:0}
+.tile .art .k{--kw:76px; margin-inline:-9px; box-shadow:0 6px 16px -4px rgba(0,0,0,.5); transition:transform .22s ease}
+.tile .art .k:nth-child(2){translate:0 7px}
+.tile:active{transform:scale(.98)}
+@media (hover:hover){.tile:hover .art .k{transform:rotate(calc(var(--r) * 1.4)) translateY(-10px)}}
+
+/* resultados: reglas concretas dentro de los juegos */
+.hits{list-style:none; margin:22px 0 0; padding:0}
+.hits h2{font-family:var(--display); font-weight:800; font-size:1.5rem; margin:0 0 4px}
+.hits button{appearance:none; width:100%; text-align:left; font:inherit; color:inherit; background:none; border:0; border-bottom:1px solid var(--line); padding:13px 0; cursor:pointer; display:block}
+.hits b{display:block; color:var(--ac); font-weight:700}
+.hits mark{background:color-mix(in srgb, var(--ac) 24%, transparent); color:inherit; border-radius:3px}
+
+/* ---- juego: la pantalla no se mueve, se pasan páginas ---- */
+body.en-juego{height:100vh; height:100dvh; overflow:hidden; display:flex; flex-direction:column}
+.en-juego main{flex:1; min-height:0; padding:0}
+.gv{height:100%; max-width:none; padding:0; display:flex; flex-direction:column}
+.snav{position:static; flex:none; margin:-1px 0 0; padding:0 max(16px, calc(50vw - var(--maxw) / 2 + 16px)); background:var(--tc); border:0; -webkit-backdrop-filter:none; backdrop-filter:none}
+.snav ul{gap:22px}
+.snav a{background:none; border:0; border-radius:0; color:var(--ivory); opacity:.8; font-size:1rem; font-weight:600; padding:10px 0 11px; border-bottom:4px solid transparent}
+.snav a[aria-current="true"]{background:none; color:var(--ivory); opacity:1; border-color:var(--ivory)}
+.pager{flex:1; min-height:0; display:flex; overflow-x:auto; overflow-y:hidden; scroll-snap-type:x mandatory; overscroll-behavior-x:contain; scrollbar-width:none}
+.pager::-webkit-scrollbar{display:none}
+.panel{flex:0 0 100%; min-width:0; overflow-y:auto; overflow-x:hidden; scroll-snap-align:start; scroll-snap-stop:always; -webkit-overflow-scrolling:touch; padding:0 16px calc(24px + env(safe-area-inset-bottom,0px))}
+.panel>*{max-width:calc(var(--maxw) - 32px); margin-inline:auto}
+
+/* cabecera: solo en la primera página */
+.panel>.ghead{position:relative; overflow:hidden; max-width:none; margin-inline:-16px; padding:16px max(16px, calc(50vw - var(--maxw) / 2 + 16px)) 66px; background:var(--tc); color:var(--ivory)}
+.ghead h2{color:inherit; text-shadow:none; max-width:66%; margin-bottom:10px; position:relative; z-index:1}
+.ghead .kicker{color:inherit; opacity:.92; letter-spacing:0; text-transform:none; font-size:1rem; font-weight:400; line-height:1.35; max-width:62%; margin-bottom:12px}
+.ghead .chips{gap:2px 14px; margin:0; max-width:64%}
+.ghead .chips li{background:none; border:0; padding:0; color:inherit; font-size:.95rem; font-weight:700}
+.ghead .gart{position:absolute; right:max(-14px, calc(50vw - var(--maxw) / 2 - 4px)); top:12px; display:flex}
+.ghead .gart .k{--kw:88px; box-shadow:0 10px 22px -8px rgba(0,0,0,.6); transform:rotate(var(--r))}
+.ghead .gart .k:nth-child(2){margin-left:-52px; translate:0 34px}
+
+/* resumen */
+.panel>.resumen{position:relative; z-index:1; border:0; border-radius:20px; margin-top:-46px; margin-bottom:22px; box-shadow:0 14px 34px -18px rgba(0,0,0,.55)}
+.rband{display:none}
+.rblock{padding:17px 18px; border-top:1px solid var(--line)}
+.rband + .rblock{border-top:0}
+.rblock h3{font-family:var(--display); font-weight:800; line-height:1.15; letter-spacing:0; text-transform:none; margin-bottom:9px}
+
+/* páginas de detalle */
+.panel section{border:0; padding:24px 0 8px}
+h3.sec{font-family:var(--display); margin-bottom:14px; text-wrap:balance}
+h3.sec::before{display:none}
+h4{font-family:var(--display); font-weight:800; line-height:1.2; margin:28px 0 6px}
+ol.steps li{padding-left:2.7rem; margin:1em 0}
+ol.steps li::before{width:1.9rem; height:1.9rem; font-size:1rem; top:-.08em; font-weight:700}
+.note{border:0; border-radius:14px; padding:15px 16px; background:color-mix(in srgb, var(--ac) 11%, var(--bg))}
+.note.warn{background:color-mix(in srgb, var(--red) 11%, var(--bg))}
+.note>b{font-size:1.05rem; letter-spacing:0; text-transform:none; font-weight:700}
+th{font-size:.9rem; letter-spacing:0; text-transform:none; color:var(--ink-2); font-weight:600}
+.pyr, .grid6{border:0}  
+ 
+.grid6 .cap{font-size:.92rem}
+.order span{font-size:1rem; font-weight:700} .order>i{font-size:.92rem; letter-spacing:0; text-transform:none; font-weight:400}
+.grid6 .em{width:40px; height:56px}
+.sig{appearance:none; display:flex; align-items:center; gap:12px; width:100%; margin-top:26px; padding:15px 18px; border:0; border-radius:16px; background:var(--tc); color:var(--ivory); font:inherit; text-align:left; cursor:pointer}
+.sig span{flex:1} .sig b{display:block; font-family:var(--display); font-weight:800; line-height:1.15}
+.sig svg{width:18px; height:18px; flex:none}
+
+.tile{display:flex; flex-direction:column; align-items:flex-start; justify-content:flex-start}
+.tile>span:nth-child(2){order:-1}
+.quien{flex-wrap:wrap} .quien span{flex:0 0 100%; font-family:var(--display); font-weight:800}
+.quien button{flex:1}
+h1,.ghead h2,h3.sec{font-weight:800; letter-spacing:-.025em; line-height:1.05}
+h1{font-size:clamp(2.4rem,11.4vw,3.8rem)} .ghead h2{font-size:clamp(2.3rem,11vw,3.6rem)}
+h3.sec{font-size:1.85rem}
+.brand,.tile .nm{font-weight:800; letter-spacing:-.01em}
+.tile .nm{font-size:1.3rem; line-height:1.1}
+.brand{font-size:1.08rem}
+.rblock h3,h4,.sig b,.quien span{font-size:1.2rem}
+
+/* ---- cartas ---- */
+.k{background:#fdf9ec; border:0; height:calc(var(--kw) * 1.4); border-radius:calc(var(--kw) * .08); box-shadow:0 0 0 .5px rgba(0,0,0,.35), 0 1px 3px rgba(0,0,0,.3)}
+.k.es{height:calc(var(--kw) * 1.54)}
+.k>svg{display:block; width:100%; height:100%; font-family:var(--sans)}
+
+/* ---- mesa de fieltro ---- */
+.mesa{
+  --fil:#1d6b45; margin:22px 5px; padding:16px 12px; border-radius:16px; color:#fdf8ea; overflow:hidden;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 -.12'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23f)' opacity='.55'/%3E%3C/svg%3E"), radial-gradient(120% 90% at 50% 20%, #2f8a5b, #1d6b45 55%, #13502f);
+  box-shadow:0 0 0 5px #6a4123, 0 0 0 6px #3e2411, inset 0 2px 10px rgba(0,0,0,.45), 0 12px 24px -10px rgba(0,0,0,.6);
+}
+.mesa .k{--kw:58px; box-shadow:0 0 0 .5px rgba(0,0,0,.4), 0 4px 8px -1px rgba(0,0,0,.5)}
+.mesa figcaption{font-weight:700; font-size:1.05rem; line-height:1.25; text-align:center; margin-bottom:14px; text-wrap:balance}
+.mesa .fin{margin:16px -12px -16px; padding:11px 14px; background:#0d3a22; font-weight:700; font-size:1rem; line-height:1.3; text-align:center; color:#fdf8ea; text-wrap:balance}
+.sit{display:grid; gap:18px 8px; align-items:start}
+.sit.c1{grid-template-columns:1fr} .sit.c2{grid-template-columns:repeat(2,minmax(0,1fr))} .sit.c3{grid-template-columns:repeat(3,minmax(0,1fr))} .sit.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.as{display:flex; flex-direction:column; align-items:center; text-align:center; gap:7px; min-width:0}
+.as .who{font-weight:700; font-size:1rem; line-height:1.15; border-radius:20px; padding:2px 10px}
+.c3 .who,.c4 .who{padding-inline:4px}
+.as small{font-size:.9rem; line-height:1.25; text-wrap:balance}
+.as.win .who{background:#f4c542; color:#23180a}
+.mesa .win .k,.mesa .k.gana{box-shadow:0 0 0 3px #f4c542, 0 6px 12px -2px rgba(0,0,0,.55)}
+.mesa .k.off{filter:brightness(.55)}
+.mesa .seq{flex-wrap:nowrap; justify-content:center; gap:0}
+.mesa .seq .k+.k{margin-left:-26px}
+.mesa .lin{display:flex; justify-content:center}
+.mesa .lin .seq .k+.k{margin-left:6px}
+.captura .sit{grid-template-columns:1fr} .captura .seq .k+.k{margin-left:8px !important}
+.abanico .seq .k+.k{margin-left:calc((100cqw - 100px) / 13 - 40px) !important}
+.abanico{container-type:inline-size} .abanico .seq .k{--kw:56px}
+.c4 .k{--kw:56px} .val small{font-weight:700; font-size:1.05rem}
+.val small::after{content:" puntos"; font-weight:400; font-size:.9rem}
+.paso{font-style:normal; font-weight:700; opacity:.85; align-self:center}
+
+/* jugadas en fila */
+.fil{display:grid; gap:12px}
+.fil .as{display:grid; grid-template-columns:3.3rem auto minmax(0,1fr); align-items:center; gap:10px; text-align:left}
+.fil .as .who{justify-self:start; padding-inline:8px; margin-left:-4px} .fil .k{--kw:48px} .fil .seq{justify-content:flex-start} .fil .seq .k+.k{margin-left:-20px}
+
+/* se puede / no se puede */
+.due{display:grid; gap:18px} .du>div{display:flex; align-items:center; justify-content:center; gap:12px}
+.du .k{--kw:48px} .du .seq .k+.k{margin-left:-24px}
+.du i{flex:none; width:14px; height:14px; border:solid #fdf8ea; border-width:3px 3px 0 0; transform:rotate(45deg); margin-right:4px}
+.du small{display:block; text-align:center; font-size:.95rem; line-height:1.3; margin-top:9px; font-weight:600}
+.du small::before{display:inline-block; border-radius:12px; padding:0 9px; margin-right:7px; font-weight:700}
+.du.si small::before{content:"Sí"; background:#f4c542; color:#23180a} .du.no small::before{content:"No"; background:#8f1f27; color:#fff}
+.du.no .seq:last-child .k{filter:brightness(.6)}
+
+/* varias jugadas seguidas, de dos en dos */
+.mano{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:16px; margin:22px 5px}
+.mano .mesa{margin:0; padding-inline:8px; display:flex; flex-direction:column} .mano .mesa .fin{margin:auto -8px -16px; } .mano .sit{margin-bottom:16px}
+.mano .k{--kw:52px} .mano figcaption{font-size:1rem}
+.mano .fin{font-size:.95rem}
+
+/* pirámide y rejillas */
+.pyr.mesa,.grid6.mesa{border:0; background-color:var(--fil)}
+.pyr.mesa{gap:0; padding-inline:6px} .pyr.mesa div{gap:3px} .pyr.mesa div+div{margin-top:-34px}
+.pyr.mesa .k{width:var(--kw); height:calc(var(--kw) * 1.4); background:#fdf9ec; border:0; border-radius:4px}
+.pyr.mesa .fin,.grid6.mesa .fin,.grid6.mesa .cap{align-self:stretch}
+.grid6.mesa .cap{margin:14px 0 0; color:#fdf8ea; font-size:1rem; font-weight:600; line-height:1.3}
+.grid6.mesa .em{width:58px; height:81px; border-color:rgba(253,248,234,.45)} .grid6.mesa .em.ok{border-color:#f4c542; background:rgba(244,197,66,.2)}
+.grid6.mesa{gap:8px} .grid6 .row{gap:8px}
+
+/* cartas del resumen: también sobre fieltro */
+.rlist .seq{background:radial-gradient(120% 120% at 50% 0,#2f8a5b,#1a6340); padding:7px 8px; border-radius:10px; box-shadow:inset 0 1px 5px rgba(0,0,0,.4); gap:0; flex-wrap:nowrap}
+.rlist .seq .k+.k{margin-left:-10px}
+.rlist li{align-items:center}
+.resumen .mesa{margin:14px 5px 6px}
+.as.ancho{grid-column:1/-1}
+.abanico .seq .k+.k{margin-left:min(4px, calc((100cqw - 62px) / (var(--n) - 1) - 56px)) !important}
+.du .seq[style*="--n:8"] .k+.k{margin-left:-31px}
+.pyr.mesa .k{--kw:clamp(34px, calc((100vw - 74px) / 7), 50px)}
+.c4 .who{font-size:.88rem; padding-inline:0} .c4{column-gap:4px}
+.mano .who{font-size:.92rem; padding-inline:6px}
 </style>
 </head>
 <body>
@@ -591,10 +647,10 @@ tr:last-child td{border-bottom:0}
 <symbol id="sp" viewBox="0 0 100 100"><path d="M50 7S10 36 10 57c0 12 9 21 20 21 7 0 12-3 15-7-1 10-5 18-13 22h36c-8-4-12-12-13-22 3 4 8 7 15 7 11 0 20-9 20-21C90 36 50 7 50 7z"/></symbol>
 <symbol id="di" viewBox="0 0 100 100"><path d="M50 5l40 45-40 45L10 50z"/></symbol>
 <symbol id="cl" viewBox="0 0 100 100"><circle cx="50" cy="29" r="20"/><circle cx="25" cy="59" r="20"/><circle cx="75" cy="59" r="20"/><path d="M43 60h14c0 16 4 27 12 33H31c8-6 12-17 12-33z"/></symbol>
-<symbol id="oro" viewBox="0 0 100 100"><path d="M50 6a44 44 0 100 88 44 44 0 000-88zm0 12a32 32 0 110 64 32 32 0 010-64z"/><path d="M50 28a22 22 0 100 44 22 22 0 000-44zm0 9a13 13 0 110 26 13 13 0 010-26z"/></symbol>
-<symbol id="copa" viewBox="0 0 100 100"><path d="M44 6h12v11H44z"/><path d="M16 19h68c0 26-12 41-27 44v18h17v12H26V81h17V63C28 60 16 45 16 19z"/></symbol>
-<symbol id="esp" viewBox="0 0 100 100"><path d="M50 2 63 25v38H37V25z"/><path d="M21 63h58v13H21z"/><path d="M42 76h16v10H42z"/><circle cx="50" cy="92" r="8"/></symbol>
-<symbol id="bas" viewBox="0 0 100 100"><rect x="37" y="6" width="26" height="88" rx="13" transform="rotate(-35 50 50)"/><circle cx="61" cy="35" r="12"/><circle cx="40" cy="63" r="11"/></symbol>
+<symbol id="no" viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" fill="#e9ad2c" stroke="#7a4e0c" stroke-width="4"/><circle cx="50" cy="50" r="38" fill="none" stroke="#7a4e0c" stroke-width="3" stroke-dasharray="5 5"/><circle cx="50" cy="50" r="30" fill="#fff0b8" stroke="#7a4e0c" stroke-width="3"/><g fill="#c3372f"><ellipse cx="50" cy="33" rx="6" ry="11"/><ellipse cx="50" cy="67" rx="6" ry="11"/><ellipse cx="33" cy="50" rx="11" ry="6"/><ellipse cx="67" cy="50" rx="11" ry="6"/></g><circle cx="50" cy="50" r="9" fill="#2c5a9e" stroke="#7a4e0c" stroke-width="2.500"/></symbol>
+<symbol id="np" viewBox="0 0 92 112"><path d="M40 66h12l4 24H36z" fill="#e9ad2c" stroke="#5c1512" stroke-width="4"/><path d="M18 108c0-13 12-19 28-19s28 6 28 19z" fill="#e9ad2c" stroke="#5c1512" stroke-width="4" stroke-linejoin="round"/><path d="M8 14h76c2 32-12 54-38 54S6 46 8 14z" fill="#c9342d" stroke="#5c1512" stroke-width="4"/><path d="M12 32h68" stroke="#e9ad2c" stroke-width="7"/><path d="M27 42c2 9 7 14 13 17" stroke="#f3a59c" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="46" cy="14" rx="39" ry="9" fill="#e9ad2c" stroke="#5c1512" stroke-width="4"/><ellipse cx="46" cy="14" rx="27" ry="4.500" fill="#7d1d18"/></symbol>
+<symbol id="ne" viewBox="0 0 52 156"><path d="M26 3l9 16v84H17V19z" fill="#8fb8ea" stroke="#1d3f78" stroke-width="3.500" stroke-linejoin="round"/><path d="M26 12v88" stroke="#1d3f78" stroke-width="2.500"/><path d="M4 101c6 5 38 5 44 0v11c-6 4-38 4-44 0z" fill="#e9ad2c" stroke="#5a3a08" stroke-width="3.500" stroke-linejoin="round"/><path d="M20 115h12v24H20z" fill="#c3372f" stroke="#5a1a14" stroke-width="3.500"/><circle cx="26" cy="146" r="8" fill="#e9ad2c" stroke="#5a3a08" stroke-width="3.500"/></symbol>
+<symbol id="nb" viewBox="0 0 56 156"><path d="M18 152c-3-34-10-70-10-108C8 16 16 4 29 4s20 12 19 40c-1 38-7 74-10 108-4 3-16 3-20 0z" fill="#4c9e4f" stroke="#1c4d22" stroke-width="4" stroke-linejoin="round"/><path d="M20 22c-3 30 0 66 5 104" stroke="#94cf7e" stroke-width="5" fill="none" stroke-linecap="round"/><g fill="#d9843b" stroke="#5a2c0c" stroke-width="3"><ellipse cx="9" cy="54" rx="6" ry="9"/><ellipse cx="46" cy="38" rx="6" ry="9"/><ellipse cx="42" cy="88" rx="6" ry="9"/><ellipse cx="15" cy="104" rx="5" ry="8"/></g><path d="M18 146h20" stroke="#c3372f" stroke-width="6"/></symbol>
 </defs></svg>
 
 <header class="top">
@@ -627,22 +683,23 @@ tr:last-child td{border-bottom:0}
 
 <!-- ================= HOME ================= -->
 <div class="wrap" id="home">
-  <div class="bunting" aria-hidden="true"></div>
   <div class="hero">
     <div class="fan" aria-hidden="true">
-      <b class="k face" data-c="As" style="--r:-15deg; --y:6px"></b>
-      <b class="k face" data-c="Kh" style="--r:-5deg"></b>
-      <b class="k face" data-c="10d" style="--r:5deg"></b>
-      <b class="k face" data-c="Qc" style="--r:15deg; --y:6px"></b>
+      <b class="k" data-c="As" style="--r:-15deg; --y:6px"></b>
+      <b class="k" data-c="Kh" style="--r:-5deg"></b>
+      <b class="k" data-c="10d" style="--r:5deg"></b>
+      <b class="k" data-c="Qc" style="--r:15deg; --y:6px"></b>
     </div>
     <h1>Juegos de Mesa</h1>
-    <p class="lede">Las reglas de la casa, en el bolsillo. Cada juego abre con un resumen de una pantalla; debajo, el detalle para la duda que siempre sale a mitad de partida.</p>
+    <p class="lede">Las reglas de la casa, en el bolsillo.</p>
   </div>
 
   <div class="search">
     <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg>
     <input id="q" type="search" placeholder="Buscar juego, carta o regla…" autocomplete="off" aria-label="Buscar juego">
   </div>
+
+  <div class="quien" role="group" aria-label="Número de jugadores"><span>¿Cuántos sois?</span></div>
 
   <ul class="tiles" id="list">
     <li data-k="scopa italiano escoba oros primera sietebello settebello siete de oros baraja espanola 11 puntos captura suma">
@@ -651,7 +708,7 @@ tr:last-child td{border-bottom:0}
           <b class="k" data-c="7o" style="--r:-8deg"></b>
           <b class="k" data-c="Rp" style="--r:8deg"></b>
         </span>
-        <span><span class="nm">Scopa</span><span class="meta">2, 4 o 6 jugadores &middot; 40 cartas</span></span>
+        <span><span class="nm">Scopa</span><span class="meta">2, 4 o 6 jugadores</span></span>
         <span class="go" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 1.5 8.5 6 4 10.5"/></svg></span>
       </button>
     </li>
@@ -661,7 +718,7 @@ tr:last-child td{border-bottom:0}
           <b class="k" data-c="Ks" style="--r:-8deg"></b>
           <b class="k" data-c="6h" style="--r:8deg"></b>
         </span>
-        <span><span class="nm">Solitario Pirámide</span><span class="meta">1 jugador &middot; 52 cartas</span></span>
+        <span><span class="nm">Solitario Pirámide</span><span class="meta">1 jugador</span></span>
         <span class="go" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 1.5 8.5 6 4 10.5"/></svg></span>
       </button>
     </li>
@@ -671,7 +728,7 @@ tr:last-child td{border-bottom:0}
           <b class="k" data-c="9" style="--r:-8deg"></b>
           <b class="k" data-c="Q" style="--r:8deg"></b>
         </span>
-        <span><span class="nm">Crisps!</span><span class="meta">2 jugadores &middot; 40 cartas</span></span>
+        <span><span class="nm">Crisps!</span><span class="meta">2 jugadores</span></span>
         <span class="go" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 1.5 8.5 6 4 10.5"/></svg></span>
       </button>
     </li>
@@ -681,7 +738,7 @@ tr:last-child td{border-bottom:0}
           <b class="k" data-c="3s" style="--r:-8deg"></b>
           <b class="k" data-c="2h" style="--r:8deg"></b>
         </span>
-        <span><span class="nm">Tien Len</span><span class="meta">2–4 jugadores &middot; 52 cartas</span></span>
+        <span><span class="nm">Tien Len</span><span class="meta">2–4 jugadores</span></span>
         <span class="go" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 1.5 8.5 6 4 10.5"/></svg></span>
       </button>
     </li>
@@ -691,7 +748,7 @@ tr:last-child td{border-bottom:0}
           <b class="k" data-c="Kh" style="--r:-8deg"></b>
           <b class="k" data-c="2s" style="--r:8deg"></b>
         </span>
-        <span><span class="nm">Golf</span><span class="meta">2–6 jugadores &middot; 52 cartas</span></span>
+        <span><span class="nm">Golf</span><span class="meta">2–6 jugadores</span></span>
         <span class="go" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 1.5 8.5 6 4 10.5"/></svg></span>
       </button>
     </li>
@@ -701,7 +758,7 @@ tr:last-child td{border-bottom:0}
           <b class="k" data-c="Qs" style="--r:-8deg"></b>
           <b class="k" data-c="Ah" style="--r:8deg"></b>
         </span>
-        <span><span class="nm">Hearts</span><span class="meta">3–6 jugadores &middot; 52 cartas</span></span>
+        <span><span class="nm">Hearts</span><span class="meta">3–6 jugadores</span></span>
         <span class="go" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 1.5 8.5 6 4 10.5"/></svg></span>
       </button>
     </li>
@@ -711,7 +768,7 @@ tr:last-child td{border-bottom:0}
           <b class="k" data-c="Qs" style="--r:-8deg"></b>
           <b class="k" data-c="2h" style="--r:8deg"></b>
         </span>
-        <span><span class="nm">Hearts a 2</span><span class="meta">2 jugadores &middot; 28 cartas</span></span>
+        <span><span class="nm">Hearts a 2</span><span class="meta">2 jugadores</span></span>
         <span class="go" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 1.5 8.5 6 4 10.5"/></svg></span>
       </button>
     </li>
@@ -721,7 +778,7 @@ tr:last-child td{border-bottom:0}
           <b class="k" data-c="7s" style="--r:-8deg"></b>
           <b class="k" data-c="7h" style="--r:8deg"></b>
         </span>
-        <span><span class="nm">Duck Soup</span><span class="meta">2 jugadores &middot; 52 cartas</span></span>
+        <span><span class="nm">Duck Soup</span><span class="meta">2 jugadores</span></span>
         <span class="go" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 1.5 8.5 6 4 10.5"/></svg></span>
       </button>
     </li>
@@ -731,7 +788,7 @@ tr:last-child td{border-bottom:0}
           <b class="k" data-c="Ks" style="--r:-8deg"></b>
           <b class="k" data-c="8c" style="--r:8deg"></b>
         </span>
-        <span><span class="nm">Bugami</span><span class="meta">3–7 jugadores &middot; 52 cartas</span></span>
+        <span><span class="nm">Bugami</span><span class="meta">3–7 jugadores</span></span>
         <span class="go" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 1.5 8.5 6 4 10.5"/></svg></span>
       </button>
     </li>
@@ -741,7 +798,7 @@ tr:last-child td{border-bottom:0}
           <b class="k" data-c="Ks" style="--r:-8deg"></b>
           <b class="k" data-c="Ah" style="--r:8deg"></b>
         </span>
-        <span><span class="nm">Bravado</span><span class="meta">2–6 jugadores &middot; 52 cartas</span></span>
+        <span><span class="nm">Bravado</span><span class="meta">2–6 jugadores</span></span>
         <span class="go" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 1.5 8.5 6 4 10.5"/></svg></span>
       </button>
     </li>
@@ -751,7 +808,7 @@ tr:last-child td{border-bottom:0}
           <b class="k" data-c="X" style="--r:-8deg"></b>
           <b class="k" data-c="Qh" style="--r:8deg"></b>
         </span>
-        <span><span class="nm">Dracula</span><span class="meta">2 jugadores &middot; 54 cartas</span></span>
+        <span><span class="nm">Dracula</span><span class="meta">2 jugadores</span></span>
         <span class="go" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 1.5 8.5 6 4 10.5"/></svg></span>
       </button>
     </li>
@@ -761,7 +818,7 @@ tr:last-child td{border-bottom:0}
           <b class="k" data-c="Ac" style="--r:-8deg"></b>
           <b class="k" data-c="7d" style="--r:8deg"></b>
         </span>
-        <span><span class="nm">Mate</span><span class="meta">2 jugadores &middot; 20 cartas</span></span>
+        <span><span class="nm">Mate</span><span class="meta">2 jugadores</span></span>
         <span class="go" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 1.5 8.5 6 4 10.5"/></svg></span>
       </button>
     </li>
@@ -771,7 +828,7 @@ tr:last-child td{border-bottom:0}
           <b class="k" data-c="Ao" style="--r:-8deg"></b>
           <b class="k" data-c="3p" style="--r:8deg"></b>
         </span>
-        <span><span class="nm">Brisca</span><span class="meta">2 o 4 jugadores &middot; 40 cartas</span></span>
+        <span><span class="nm">Brisca</span><span class="meta">2 o 4 jugadores</span></span>
         <span class="go" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 1.5 8.5 6 4 10.5"/></svg></span>
       </button>
     </li>
@@ -781,7 +838,7 @@ tr:last-child td{border-bottom:0}
           <b class="k" data-c="Ro" style="--r:-8deg"></b>
           <b class="k" data-c="Co" style="--r:8deg"></b>
         </span>
-        <span><span class="nm">500</span><span class="meta">4 jugadores &middot; 40 cartas</span></span>
+        <span><span class="nm">500</span><span class="meta">4 jugadores</span></span>
         <span class="go" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 1.5 8.5 6 4 10.5"/></svg></span>
       </button>
     </li>
@@ -849,17 +906,13 @@ tr:last-child td{border-bottom:0}
       <li>El resto es el mazo, boca abajo.</li>
     </ol>
     <h4>Los cuatro palos</h4>
-    <div class="seq" style="gap:10px; margin:.8em 0">
-      <b class="k big" data-c="7o"></b>
-      <b class="k big" data-c="5p"></b>
-      <b class="k big" data-c="3e"></b>
-      <b class="k big" data-c="Rb"></b>
-    </div>
+    <figure class="mesa"><div class="sit c4"><div class="as"><b class="who">Oros</b><span class="seq"><b class="k" data-c="7o"></b></span></div><div class="as"><b class="who">Copas</b><span class="seq"><b class="k" data-c="5p"></b></span></div><div class="as"><b class="who">Espadas</b><span class="seq"><b class="k" data-c="3e"></b></span></div><div class="as"><b class="who">Bastos</b><span class="seq"><b class="k" data-c="Rb"></b></span></div></div></figure>
     <p class="sub">Oros, copas, espadas y bastos. Los <strong>oros</strong> tienen puntos propios.</p>
     <h4>Valor de cada carta</h4>
     <div class="order">
-      <span>A<em>1</em></span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>S<em>8</em></span><span>C<em>9</em></span><span>R<em>10</em></span>
+      <span>A<em>1</em></span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>Sota<em>8</em></span><span>Caballo<em>9</em></span><span>Rey<em>10</em></span>
     </div>
+    <figure class="mesa"><figcaption>Las figuras no valen lo que llevan impreso</figcaption><div class="sit c3"><div class="as"><b class="who">Sota</b><span class="seq"><b class="k" data-c="Se"></b></span><small>lleva un 10, vale 8</small></div><div class="as"><b class="who">Caballo</b><span class="seq"><b class="k" data-c="Cp"></b></span><small>lleva un 11, vale 9</small></div><div class="as"><b class="who">Rey</b><span class="seq"><b class="k" data-c="Ro"></b></span><small>lleva un 12, vale 10</small></div></div></figure>
     <div class="note">
       <b>Sin baraja española</b>
       <p>Sirve una francesa sin los 8, 9 y 10: <span class="seq"><b class="k" data-c="Js"></b></span> = 8, <span class="seq"><b class="k" data-c="Qc"></b></span> = 9, <span class="seq"><b class="k" data-c="Ks"></b></span> = 10, y los oros son los diamantes <span class="seq"><b class="k" data-c="7d"></b></span>.</p>
@@ -877,15 +930,9 @@ tr:last-child td{border-bottom:0}
       <b>La regla que más se discute</b>
       <p>Si en la mesa hay una carta del mismo valor, <strong>debes llevarte esa</strong>: no puedes elegir una suma.</p>
     </div>
-    <h4>Un ejemplo</h4>
-    <p class="sub">Mesa:</p>
-    <div class="seq" style="margin:.5em 0">
-      <b class="k big" data-c="2o"></b>
-      <b class="k big" data-c="5e"></b>
-      <b class="k big" data-c="7o"></b>
-      <b class="k big" data-c="Rb"></b>
-    </div>
-    <p>Juegas un <span class="seq"><b class="k" data-c="7p"></b></span>: como hay un 7 suelto, te llevas el <strong>7 de oros</strong>, no 2 + 5. Sin ese 7 en la mesa, capturarías 2 + 5.</p>
+    <h4>Dos ejemplos</h4>
+    <figure class="mesa captura"><figcaption>Hay un 7 en la mesa</figcaption><div class="sit c2"><div class="as"><b class="who">En la mesa</b><span class="seq" style="--n:4"><b class="k" data-c="2o"></b><b class="k" data-c="5e"></b><b class="k gana" data-c="7o"></b><b class="k" data-c="Rb"></b></span></div><div class="as"><b class="who">Juegas</b><span class="seq"><b class="k" data-c="7p"></b></span></div></div><p class="fin">Te llevas el 7 de oros. No puedes elegir 2 + 5.</p></figure>
+    <figure class="mesa captura"><figcaption>No hay ningún 7</figcaption><div class="sit c2"><div class="as"><b class="who">En la mesa</b><span class="seq"><b class="k gana" data-c="2o"></b><b class="k gana" data-c="5e"></b><b class="k" data-c="Rb"></b></span></div><div class="as"><b class="who">Juegas</b><span class="seq"><b class="k" data-c="7p"></b></span></div></div><p class="fin">Te llevas el 2 y el 5, que suman 7.</p></figure>
     <div class="note">
       <b>Última baza</b>
       <p>Cuando se acaba el mazo y se juegan las últimas cartas, lo que quede en la mesa es del último que capturó. No cuenta como escoba.</p>
@@ -896,6 +943,7 @@ tr:last-child td{border-bottom:0}
     <h3 class="sec">La escoba</h3>
     <p>Si tu captura deja la mesa <strong>vacía</strong>, haces escoba: <strong>1 punto</strong> que se suma al recuento final.</p>
     <p class="sub">Márcala dejando esa carta atravesada y boca arriba en tu montón.</p>
+    <figure class="mesa captura"><figcaption>La mesa queda vacía</figcaption><div class="sit c2"><div class="as"><b class="who">En la mesa</b><span class="seq"><b class="k gana" data-c="3o"></b><b class="k gana" data-c="4e"></b></span></div><div class="as"><b class="who">Juegas</b><span class="seq"><b class="k" data-c="7b"></b></span></div></div><p class="fin">3 + 4 = 7. Te lo llevas todo: escoba.</p></figure>
     <div class="note warn">
       <b>Excepción</b>
       <p>La escoba con la <strong>última carta de la última mano</strong> no cuenta.</p>
@@ -924,6 +972,7 @@ tr:last-child td{border-bottom:0}
         <tbody><tr><td>Puntos</td><td class="num">21</td><td class="num">18</td><td class="num">16</td><td class="num">15</td><td class="num">14</td><td class="num">13</td><td class="num">12</td><td class="num">10</td></tr></tbody>
       </table>
     </div>
+    <figure class="mesa"><figcaption>Tu mejor carta de cada palo</figcaption><div class="sit c4"><div class="as"><b class="who">21</b><span class="seq"><b class="k" data-c="7o"></b></span></div><div class="as"><b class="who">18</b><span class="seq"><b class="k" data-c="6p"></b></span></div><div class="as"><b class="who">16</b><span class="seq"><b class="k" data-c="Ae"></b></span></div><div class="as"><b class="who">21</b><span class="seq"><b class="k" data-c="7b"></b></span></div></div><p class="fin">21 + 18 + 16 + 21 = 76</p></figure>
     <div class="note">
       <b>Empates</b>
       <p>Si hay empate en cartas, en oros o en la primera, ese punto <strong>no se lo lleva nadie</strong>.</p>
@@ -943,7 +992,8 @@ tr:last-child td{border-bottom:0}
       <li><strong>Scopa d'Assi.</strong> Jugar un as limpia toda la mesa, pero no cuenta como escoba.</li>
       <li><strong>Napola.</strong> Quien reúna el as, el 2 y el 3 de oros se lleva 3 puntos extra.</li>
     </ul>
-  </section>
+  <figure class="mesa"><figcaption>Napola</figcaption><div class="lin"><span class="seq"><b class="k" data-c="Ao"></b><b class="k" data-c="2o"></b><b class="k" data-c="3o"></b></span></div><p class="fin">As, 2 y 3 de oros: 3 puntos extra</p></figure>
+    </section>
 </div>
 
 <!-- ================= PIRÁMIDE ================= -->
@@ -967,16 +1017,7 @@ tr:last-child td{border-bottom:0}
     <div class="rblock">
       <h3>Movimientos válidos</h3>
       <p>Retirar <strong>dos cartas libres que sumen 13</strong>:</p>
-      <div class="seq" style="margin:.7em 0 .3em">
-        <b class="k" data-c="As"></b>
-        <b class="k" data-c="Qh"></b>
-        <span style="color:var(--ink-3); font-weight:800; margin:0 4px">·</span>
-        <b class="k" data-c="5d"></b>
-        <b class="k" data-c="8c"></b>
-        <span style="color:var(--ink-3); font-weight:800; margin:0 4px">·</span>
-        <b class="k" data-c="Ks"></b>
-        <em class="t" style="font-size:.85rem">solo</em>
-      </div>
+      <figure class="mesa"><div class="sit c3"><div class="as"><b class="who">A + Q</b><span class="seq"><b class="k" data-c="As"></b><b class="k" data-c="Qh"></b></span></div><div class="as"><b class="who">5 + 8</b><span class="seq"><b class="k" data-c="5d"></b><b class="k" data-c="8c"></b></span></div><div class="as"><b class="who">K solo</b><span class="seq"><b class="k" data-c="Ks"></b></span></div></div></figure>
       <p class="sub">Libre = sin ninguna carta encima. El rey ya vale 13 y se va sin pareja.</p>
     </div>
 
@@ -1000,16 +1041,7 @@ tr:last-child td{border-bottom:0}
       <li>Reparte <strong>28 cartas</strong> boca arriba en una pirámide de 7 filas (de 1 a 7 cartas). Cada carta tapa en parte las <strong>dos</strong> de debajo.</li>
       <li>Las <strong>24 restantes</strong> son el mazo. A su lado irá el descarte.</li>
     </ol>
-    <div class="pyr">
-      <div><b></b></div>
-      <div><b></b><b></b></div>
-      <div><b></b><b></b><b></b></div>
-      <div><b></b><b></b><b></b><b></b></div>
-      <div><b></b><b></b><b></b><b></b><b></b></div>
-      <div><b></b><b></b><b></b><b></b><b></b><b></b></div>
-      <div><b class="free"></b><b class="free"></b><b class="free"></b><b class="free"></b><b class="free"></b><b class="free"></b><b class="free"></b></div>
-      <span class="cap">Al empezar solo la fila de abajo está libre</span>
-    </div>
+    <div class="pyr mesa"><div><b class="k" data-c="9c"></b></div><div><b class="k" data-c="Jd"></b><b class="k" data-c="4s"></b></div><div><b class="k" data-c="6h"></b><b class="k" data-c="10c"></b><b class="k" data-c="2d"></b></div><div><b class="k" data-c="Ks"></b><b class="k" data-c="3h"></b><b class="k" data-c="8s"></b><b class="k" data-c="Qd"></b></div><div><b class="k" data-c="5c"></b><b class="k" data-c="7d"></b><b class="k" data-c="Ah"></b><b class="k" data-c="9s"></b><b class="k" data-c="Jc"></b></div><div><b class="k" data-c="10h"></b><b class="k" data-c="2c"></b><b class="k" data-c="6s"></b><b class="k" data-c="Kd"></b><b class="k" data-c="4h"></b><b class="k" data-c="8d"></b></div><div><b class="k gana" data-c="3s"></b><b class="k gana" data-c="Qh"></b><b class="k gana" data-c="5d"></b><b class="k gana" data-c="7c"></b><b class="k gana" data-c="As"></b><b class="k gana" data-c="10d"></b><b class="k gana" data-c="6c"></b></div><p class="fin">Al empezar solo está libre la fila de abajo</p></div>
     <h4>Valor de cada carta</h4>
     <div class="order">
       <span>A<em>1</em></span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>J<em>11</em></span><span>Q<em>12</em></span><span class="hi">K<em>13</em></span>
@@ -1019,29 +1051,8 @@ tr:last-child td{border-bottom:0}
   <section id="pi-juego">
     <h3 class="sec">Cómo se juega</h3>
     <p>Retira <strong>parejas de cartas libres que sumen exactamente 13</strong>. El rey se retira solo.</p>
-    <div class="scrollx">
-      <table>
-        <thead><tr><th colspan="3">Parejas que suman 13</th><th>Va sola</th></tr></thead>
-        <tbody>
-          <tr>
-            <td><span class="seq"><b class="k" data-c="As"></b><b class="k" data-c="Qh"></b></span></td>
-            <td><span class="seq"><b class="k" data-c="4c"></b><b class="k" data-c="9d"></b></span></td>
-            <td><span class="seq"><b class="k" data-c="6h"></b><b class="k" data-c="7s"></b></span></td>
-            <td rowspan="3" style="vertical-align:middle"><span class="seq"><b class="k" data-c="Ks"></b></span></td>
-          </tr>
-          <tr>
-            <td><span class="seq"><b class="k" data-c="2d"></b><b class="k" data-c="Jc"></b></span></td>
-            <td><span class="seq"><b class="k" data-c="5s"></b><b class="k" data-c="8h"></b></span></td>
-            <td></td>
-          </tr>
-          <tr>
-            <td><span class="seq"><b class="k" data-c="3c"></b><b class="k" data-c="10d"></b></span></td>
-            <td></td>
-            <td></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
+    <figure class="mesa"><figcaption>Parejas que suman 13</figcaption><div class="sit c3"><div class="as"><b class="who">A + Q</b><span class="seq"><b class="k" data-c="As"></b><b class="k" data-c="Qh"></b></span></div><div class="as"><b class="who">2 + J</b><span class="seq"><b class="k" data-c="2d"></b><b class="k" data-c="Jc"></b></span></div><div class="as"><b class="who">3 + 10</b><span class="seq"><b class="k" data-c="3c"></b><b class="k" data-c="10d"></b></span></div><div class="as"><b class="who">4 + 9</b><span class="seq"><b class="k" data-c="4c"></b><b class="k" data-c="9d"></b></span></div><div class="as"><b class="who">5 + 8</b><span class="seq"><b class="k" data-c="5s"></b><b class="k" data-c="8h"></b></span></div><div class="as"><b class="who">6 + 7</b><span class="seq"><b class="k" data-c="6h"></b><b class="k" data-c="7s"></b></span></div></div></figure>
+    <figure class="mesa"><figcaption>El rey se va solo</figcaption><div class="sit c1"><div class="as"><b class="who">K = 13</b><span class="seq"><b class="k" data-c="Ks"></b></span></div></div></figure>
     <h4>Qué se puede emparejar</h4>
     <ul class="bul">
       <li>Dos cartas libres <strong>de la pirámide</strong>.</li>
@@ -1058,6 +1069,7 @@ tr:last-child td{border-bottom:0}
     <h3 class="sec">Mazo y descarte</h3>
     <p>Cuando no encuentres jugada, levanta una carta del mazo y ponla en el descarte. Puedes emparejarla enseguida o dejarla ahí.</p>
     <p>Al agotarse el mazo, <strong>da la vuelta al descarte</strong> sin barajar: conserva el orden y es el nuevo mazo. Lo habitual son <strong>3 pasadas</strong> en total.</p>
+    <figure class="mesa"><div class="sit c3"><div class="as"><b class="who">Mazo</b><span class="seq"><b class="k" data-c="dorso"></b></span></div><div class="as"><b class="who">Descarte</b><span class="seq"><b class="k gana" data-c="9c"></b></span></div><div class="as"><b class="who">Libre en la pirámide</b><span class="seq"><b class="k gana" data-c="4h"></b></span></div></div><p class="fin">9 + 4 = 13: se van las dos</p></figure>
     <div class="note">
       <b>Dificultad</b>
       <p>Con <strong>una sola pasada</strong> se gana muy pocas veces. Con <strong>pasadas ilimitadas</strong> es bastante asequible. Decídelo antes de empezar y no lo cambies a mitad.</p>
@@ -1146,6 +1158,7 @@ tr:last-child td{border-bottom:0}
       <li>Descubre <strong>1 carta boca arriba</strong> junto al mazo.</li>
       <li>Se juegan rondas hasta que alguien juega su última carta.</li>
     </ol>
+    <figure class="mesa"><figcaption>El centro de la mesa</figcaption><div class="sit c3"><div class="as"><b class="who">Mazo de robo</b><span class="seq"><b class="k" data-c="dorso"></b></span><small>11 cartas</small></div><div class="as"><b class="who">Boca arriba</b><span class="seq"><b class="k" data-c="7"></b></span><small>1 carta</small></div><div class="as"><b class="who">Apartadas</b><span class="seq"><b class="k" data-c="dorso"></b></span><small>4 cartas, no se usan</small></div></div></figure>
     <h4>El mazo</h4>
     <p class="sub">Cuatro copias de cada rango, de menor a mayor:</p>
     <div class="order">
@@ -1170,27 +1183,9 @@ tr:last-child td{border-bottom:0}
     <p>O <strong>juegas una combinación</strong> o <strong>pasas</strong>.</p>
     <p>Quien abre la ronda juega <strong>cualquier</strong> combinación. Después, cada jugada debe ser <strong>igual o más fuerte</strong> que la anterior.</p>
     <h4>Combinaciones estándar</h4>
-    <div class="scrollx">
-      <table>
-        <thead><tr><th>Combinación</th><th>Qué es</th><th>Ejemplo</th></tr></thead>
-        <tbody>
-          <tr><td><strong>Individual</strong></td><td>Una carta suelta</td><td><span class="seq"><b class="k" data-c="8"></b></span></td></tr>
-          <tr><td><strong>Pareja</strong></td><td>2 cartas iguales</td><td><span class="seq"><b class="k" data-c="6"></b><b class="k" data-c="6"></b></span></td></tr>
-          <tr><td><strong>Secuencia</strong></td><td>3 o más consecutivas</td><td><span class="seq"><b class="k" data-c="4"></b><b class="k" data-c="5"></b><b class="k" data-c="6"></b></span></td></tr>
-          <tr><td><strong>Escalera</strong></td><td>2 o más parejas consecutivas</td><td><span class="seq"><b class="k" data-c="7"></b><b class="k" data-c="7"></b><b class="k" data-c="8"></b><b class="k" data-c="8"></b></span></td></tr>
-        </tbody>
-      </table>
-    </div>
+    <figure class="mesa"><div class="sit c2"><div class="as"><b class="who">Individual</b><span class="seq"><b class="k" data-c="8"></b></span><small>una carta</small></div><div class="as"><b class="who">Pareja</b><span class="seq"><b class="k" data-c="6"></b><b class="k" data-c="6"></b></span><small>2 iguales</small></div><div class="as"><b class="who">Secuencia</b><span class="seq"><b class="k" data-c="4"></b><b class="k" data-c="5"></b><b class="k" data-c="6"></b></span><small>3 o más seguidas</small></div><div class="as"><b class="who">Escalera</b><span class="seq" style="--n:4"><b class="k" data-c="7"></b><b class="k" data-c="7"></b><b class="k" data-c="8"></b><b class="k" data-c="8"></b></span><small>2 o más parejas seguidas</small></div></div></figure>
     <h4>Combinaciones especiales</h4>
-    <div class="scrollx">
-      <table>
-        <thead><tr><th>Combinación</th><th>Qué es</th><th>Ejemplo</th></tr></thead>
-        <tbody>
-          <tr><td><strong>Trío</strong></td><td>3 cartas iguales</td><td><span class="seq"><b class="k" data-c="9"></b><b class="k" data-c="9"></b><b class="k" data-c="9"></b></span></td></tr>
-          <tr><td><strong>Póker</strong></td><td>4 cartas iguales</td><td><span class="seq"><b class="k" data-c="3"></b><b class="k" data-c="3"></b><b class="k" data-c="3"></b><b class="k" data-c="3"></b></span></td></tr>
-        </tbody>
-      </table>
-    </div>
+    <figure class="mesa"><div class="sit c2"><div class="as"><b class="who">Trío</b><span class="seq"><b class="k" data-c="9"></b><b class="k" data-c="9"></b><b class="k" data-c="9"></b></span><small>3 iguales</small></div><div class="as"><b class="who">Póker</b><span class="seq" style="--n:4"><b class="k" data-c="3"></b><b class="k" data-c="3"></b><b class="k" data-c="3"></b><b class="k" data-c="3"></b></span><small>4 iguales</small></div></div></figure>
     <div class="note warn">
       <b>Las damas no encadenan</b>
       <p>La dama <strong>no entra en secuencias ni escaleras</strong>: solo suelta, en pareja, en trío o en póker.</p>
@@ -1212,6 +1207,7 @@ tr:last-child td{border-bottom:0}
       <li>La anterior es una especial de <strong>la misma longitud</strong> y rango <strong>menor</strong>.</li>
       <li>La anterior es una especial <strong>más corta</strong>: un póker pisa cualquier trío.</li>
     </ul>
+    <figure class="mesa"><figcaption>¿Se puede responder?</figcaption><div class="due"><div class="du si"><div><span class="seq"><b class="k" data-c="7"></b><b class="k" data-c="7"></b></span><i aria-hidden="true"></i><span class="seq"><b class="k" data-c="7"></b><b class="k" data-c="7"></b></span></div><small>Pareja sobre pareja: igualar vale</small></div><div class="du si"><div><span class="seq"><b class="k" data-c="Q"></b></span><i aria-hidden="true"></i><span class="seq"><b class="k" data-c="5"></b><b class="k" data-c="5"></b><b class="k" data-c="5"></b></span></div><small>Trío sobre una dama sola</small></div><div class="du si"><div><span class="seq"><b class="k" data-c="8"></b><b class="k" data-c="8"></b><b class="k" data-c="8"></b></span><i aria-hidden="true"></i><span class="seq" style="--n:4"><b class="k" data-c="3"></b><b class="k" data-c="3"></b><b class="k" data-c="3"></b><b class="k" data-c="3"></b></span></div><small>Póker sobre cualquier trío</small></div><div class="du no"><div><span class="seq"><b class="k" data-c="9"></b><b class="k" data-c="9"></b></span><i aria-hidden="true"></i><span class="seq"><b class="k" data-c="4"></b><b class="k" data-c="4"></b><b class="k" data-c="4"></b></span></div><small>Trío sobre una pareja que no es de damas</small></div></div></figure>
     <div class="note warn">
       <b>Solo las damas se cortan</b>
       <p>Un trío o un póker solo entran sobre una dama sola, dos damas u otra especial. Por eso una dama gana la ronda casi siempre… salvo que el rival guarde un trío.</p>
@@ -1277,20 +1273,8 @@ tr:last-child td{border-bottom:0}
 
   <section id="cr-ej">
     <h3 class="sec">Ejemplo de dos rondas</h3>
-    <ol class="play">
-      <li class="hd">Ronda 1 · abre Ana</li>
-      <li><span class="who">Ana</span><span class="seq"><b class="k" data-c="4"></b><b class="k" data-c="4"></b></span><span class="why">pareja</span></li>
-      <li><span class="who">Bru</span><span class="seq"><b class="k" data-c="4"></b><b class="k" data-c="4"></b></span><span class="why">iguala, y vale</span></li>
-      <li><span class="who">Ana</span><span class="seq"><b class="k" data-c="9"></b><b class="k" data-c="9"></b></span><span class="why">pareja mayor</span></li>
-      <li><span class="who">Bru</span><span style="font-weight:800">pasa</span><span class="why">fin de ronda</span></li>
-      <li class="hd">Roban · Ana elige primero, Bru se lleva la otra</li>
-      <li class="hd">Ronda 2 · abre Ana</li>
-      <li><span class="who">Ana</span><span class="seq"><b class="k" data-c="8"></b></span><span class="why">individual</span></li>
-      <li><span class="who">Bru</span><span class="seq"><b class="k" data-c="Q"></b></span><span class="why">dama, la más alta</span></li>
-      <li><span class="who">Ana</span><span class="seq"><b class="k" data-c="6"></b><b class="k" data-c="6"></b><b class="k" data-c="6"></b></span><span class="why">trío sobre dama sola</span></li>
-      <li><span class="who">Bru</span><span class="seq"><b class="k" data-c="10"></b><b class="k" data-c="10"></b><b class="k" data-c="10"></b></span><span class="why">trío mayor</span></li>
-      <li><span class="who">Ana</span><span style="font-weight:800">pasa</span><span class="why">Bru roba primero y abre</span></li>
-    </ol>
+    <figure class="mesa"><figcaption>Ronda 1 · abre Ana</figcaption><div class="fil"><div class="as"><b class="who">Ana</b><span class="seq"><b class="k" data-c="4"></b><b class="k" data-c="4"></b></span><small>pareja</small></div><div class="as"><b class="who">Bru</b><span class="seq"><b class="k" data-c="4"></b><b class="k" data-c="4"></b></span><small>iguala, y vale</small></div><div class="as win"><b class="who">Ana</b><span class="seq"><b class="k" data-c="9"></b><b class="k" data-c="9"></b></span><small>pareja mayor</small></div><div class="as"><b class="who">Bru</b><em class="paso">pasa</em><small>fin de ronda</small></div></div><p class="fin">Roban · Ana elige primero, Bru se lleva la otra</p></figure>
+    <figure class="mesa"><figcaption>Ronda 2 · abre Ana</figcaption><div class="fil"><div class="as"><b class="who">Ana</b><span class="seq"><b class="k" data-c="8"></b></span><small>individual</small></div><div class="as"><b class="who">Bru</b><span class="seq"><b class="k" data-c="Q"></b></span><small>dama, la más alta</small></div><div class="as"><b class="who">Ana</b><span class="seq"><b class="k" data-c="6"></b><b class="k" data-c="6"></b><b class="k" data-c="6"></b></span><small>trío sobre dama sola</small></div><div class="as win"><b class="who">Bru</b><span class="seq"><b class="k" data-c="10"></b><b class="k" data-c="10"></b><b class="k" data-c="10"></b></span><small>trío mayor</small></div><div class="as"><b class="who">Ana</b><em class="paso">pasa</em><small>Bru roba primero y abre</small></div></div></figure>
     <div class="note">
       <b>Créditos</b>
       <p>Crisps · diseño de Shreesh Bhat, desarrollo y nombre de Sean Ross. Resumen basado en el reglamento oficial v1.11 (27-sep-2025).</p>
@@ -1349,14 +1333,7 @@ tr:last-child td{border-bottom:0}
       <span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>J</span><span>Q</span><span>K</span><span>A</span><span class="hi">2</span>
     </div>
     <h4>Y el palo desempata</h4>
-    <div class="seq" style="gap:8px; margin:.8em 0; align-items:center">
-      <em class="t" style="font-size:.72rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase">menor</em>
-      <b class="k big" data-c="7s"></b>
-      <b class="k big" data-c="7c"></b>
-      <b class="k big" data-c="7d"></b>
-      <b class="k big" data-c="7h"></b>
-      <em class="t" style="font-size:.72rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase">mayor</em>
-    </div>
+    <figure class="mesa"><div class="sit c4"><div class="as"><b class="who">Picas</b><span class="seq"><b class="k" data-c="7s"></b></span><small>el menor</small></div><div class="as"><b class="who">Tréboles</b><span class="seq"><b class="k" data-c="7c"></b></span></div><div class="as"><b class="who">Diamantes</b><span class="seq"><b class="k" data-c="7d"></b></span></div><div class="as"><b class="who">Corazones</b><span class="seq"><b class="k gana" data-c="7h"></b></span><small>el mayor</small></div></div></figure>
     <p>Entre dos cartas del mismo rango gana la del palo más alto. La más fuerte es el <span class="seq"><b class="k" data-c="2h"></b></span> y la más débil el <span class="seq"><b class="k" data-c="3s"></b></span>.</p>
   </section>
 
@@ -1375,24 +1352,13 @@ tr:last-child td{border-bottom:0}
 
   <section id="tl-jug">
     <h3 class="sec">Jugadas válidas</h3>
-    <div class="scrollx">
-      <table>
-        <thead><tr><th>Jugada</th><th>Qué es</th><th>Ejemplo</th></tr></thead>
-        <tbody>
-          <tr><td><strong>Individual</strong></td><td>Una carta</td><td><span class="seq"><b class="k" data-c="9h"></b></span></td></tr>
-          <tr><td><strong>Pareja</strong></td><td>2 del mismo rango</td><td><span class="seq"><b class="k" data-c="Ks"></b><b class="k" data-c="Kd"></b></span></td></tr>
-          <tr><td><strong>Trío</strong></td><td>3 del mismo rango</td><td><span class="seq"><b class="k" data-c="7s"></b><b class="k" data-c="7c"></b><b class="k" data-c="7h"></b></span></td></tr>
-          <tr><td><strong>Póker</strong></td><td>4 del mismo rango</td><td><span class="seq"><b class="k" data-c="5s"></b><b class="k" data-c="5c"></b><b class="k" data-c="5d"></b><b class="k" data-c="5h"></b></span></td></tr>
-          <tr><td><strong>Escalera</strong></td><td>3 o más seguidas, palos libres</td><td><span class="seq"><b class="k" data-c="6c"></b><b class="k" data-c="7d"></b><b class="k" data-c="8s"></b></span></td></tr>
-          <tr><td><strong>Escalera de parejas</strong></td><td>3 o más parejas seguidas</td><td><span class="seq"><b class="k" data-c="4s"></b><b class="k" data-c="4c"></b><b class="k" data-c="5c"></b><b class="k" data-c="5h"></b><b class="k" data-c="6s"></b><b class="k" data-c="6d"></b></span></td></tr>
-        </tbody>
-      </table>
-    </div>
+    <figure class="mesa"><div class="sit c2"><div class="as"><b class="who">Individual</b><span class="seq"><b class="k" data-c="9h"></b></span><small>una carta</small></div><div class="as"><b class="who">Pareja</b><span class="seq"><b class="k" data-c="Ks"></b><b class="k" data-c="Kd"></b></span><small>2 iguales</small></div><div class="as"><b class="who">Trío</b><span class="seq"><b class="k" data-c="7s"></b><b class="k" data-c="7c"></b><b class="k" data-c="7h"></b></span><small>3 iguales</small></div><div class="as"><b class="who">Póker</b><span class="seq" style="--n:4"><b class="k" data-c="5s"></b><b class="k" data-c="5c"></b><b class="k" data-c="5d"></b><b class="k" data-c="5h"></b></span><small>4 iguales</small></div><div class="as"><b class="who">Escalera</b><span class="seq"><b class="k" data-c="6c"></b><b class="k" data-c="7d"></b><b class="k" data-c="8s"></b></span><small>3 o más seguidas, de cualquier palo</small></div><div class="as ancho"><b class="who">Escalera de parejas</b><span class="seq" style="--n:6"><b class="k" data-c="4s"></b><b class="k" data-c="4c"></b><b class="k" data-c="5c"></b><b class="k" data-c="5h"></b><b class="k" data-c="6s"></b><b class="k" data-c="6d"></b></span><small>3 o más parejas seguidas</small></div></div></figure>
     <div class="note warn">
       <b>El 2 no encadena</b>
       <p>Los doses <strong>no entran en escaleras</strong> ni en escaleras de parejas. La escalera más alta acaba en el as.</p>
     </div>
-  </section>
+  <figure class="mesa"><figcaption>El final de la escalera</figcaption><div class="sit c2"><div class="as"><b class="who">Vale</b><span class="seq"><b class="k" data-c="Qd"></b><b class="k" data-c="Ks"></b><b class="k" data-c="Ah"></b></span></div><div class="as"><b class="who">No vale</b><span class="seq"><b class="k off" data-c="Ks"></b><b class="k off" data-c="Ah"></b><b class="k off" data-c="2c"></b></span></div></div></figure>
+    </section>
 
   <section id="tl-baza">
     <h3 class="sec">La baza</h3>
@@ -1403,7 +1369,8 @@ tr:last-child td{border-bottom:0}
       <li>Cuando todos los demás pasan, el último que jugó gana la baza y abre otra con lo que quiera.</li>
     </ol>
     <p class="sub">Si se abre con una escalera de tres, solo valen escaleras de <strong>exactamente tres</strong> cartas más altas. Una de cuatro no sirve.</p>
-  </section>
+  <figure class="mesa"><figcaption>Una baza de parejas</figcaption><div class="fil"><div class="as"><b class="who">Ana</b><span class="seq"><b class="k" data-c="6s"></b><b class="k" data-c="6d"></b></span><small>abre con pareja</small></div><div class="as"><b class="who">Bru</b><span class="seq"><b class="k" data-c="9c"></b><b class="k" data-c="9h"></b></span><small>pareja más alta</small></div><div class="as"><b class="who">Cris</b><em class="paso">pasa</em><small>queda fuera de la baza</small></div><div class="as win"><b class="who">Dani</b><span class="seq"><b class="k" data-c="Kc"></b><b class="k" data-c="Kd"></b></span><small>pareja más alta</small></div></div><p class="fin">Ana y Bru pasan: gana Dani, que abre la siguiente</p></figure>
+    </section>
 
   <section id="tl-cortes">
     <h3 class="sec">Cortes contra los doses</h3>
@@ -1418,6 +1385,7 @@ tr:last-child td{border-bottom:0}
         </tbody>
       </table>
     </div>
+    <figure class="mesa"><figcaption>Los cortes</figcaption><div class="due"><div class="du si"><div><span class="seq"><b class="k" data-c="2h"></b></span><i aria-hidden="true"></i><span class="seq" style="--n:6"><b class="k" data-c="8s"></b><b class="k" data-c="8d"></b><b class="k" data-c="9c"></b><b class="k" data-c="9h"></b><b class="k" data-c="10s"></b><b class="k" data-c="10h"></b></span></div><small>3 parejas seguidas matan un 2</small></div><div class="du si"><div><span class="seq"><b class="k" data-c="2s"></b></span><i aria-hidden="true"></i><span class="seq" style="--n:4"><b class="k" data-c="5s"></b><b class="k" data-c="5c"></b><b class="k" data-c="5d"></b><b class="k" data-c="5h"></b></span></div><small>Un póker mata un 2</small></div><div class="du si"><div><span class="seq"><b class="k" data-c="2c"></b><b class="k" data-c="2d"></b></span><i aria-hidden="true"></i><span class="seq" style="--n:8"><b class="k" data-c="3s"></b><b class="k" data-c="3h"></b><b class="k" data-c="4s"></b><b class="k" data-c="4c"></b><b class="k" data-c="5c"></b><b class="k" data-c="5d"></b><b class="k" data-c="6s"></b><b class="k" data-c="6h"></b></span></div><small>4 parejas seguidas matan dos doses</small></div></div></figure>
     <p>Un corte puede cortarse a su vez con otro superior según la misma tabla. Si nadie lo corta, gana la baza.</p>
     <div class="note">
       <b>Variantes frecuentes</b>
@@ -1493,9 +1461,9 @@ tr:last-child td{border-bottom:0}
       <li>Cada jugador <strong>destapa dos</strong> de sus seis, las que quiera, sin moverlas.</li>
       <li>Empieza el de la izquierda del que reparte y se sigue en el sentido de las agujas del reloj.</li>
     </ol>
-    <div class="grid6">
-      <div class="row"><b class="k" data-c="Kd"></b><b class="dn"></b><b class="dn"></b></div>
-      <div class="row"><b class="dn"></b><b class="dn"></b><b class="k" data-c="2c"></b></div>
+    <div class="grid6 mesa">
+      <div class="row"><b class="k" data-c="Kd"></b><b class="k" data-c="dorso"></b><b class="k" data-c="dorso"></b></div>
+      <div class="row"><b class="k" data-c="dorso"></b><b class="k" data-c="dorso"></b><b class="k" data-c="2c"></b></div>
       <p class="cap">Dos destapadas al principio y cuatro por descubrir. Lo que se anula son las <strong>columnas</strong>, no las filas.</p>
     </div>
     <div class="note">
@@ -1521,7 +1489,7 @@ tr:last-child td{border-bottom:0}
     </div>
     <h4>Parejas en columna</h4>
     <p>Si las <strong>dos cartas de una columna</strong> son del mismo rango (dos 7, dos J…), la columna vale <strong>0</strong>, valgan lo que valgan por separado.</p>
-    <div class="grid6">
+    <div class="grid6 mesa">
       <div class="row"><b class="k" data-c="7h"></b><b class="k" data-c="Ks"></b><b class="k" data-c="2d"></b></div>
       <div class="row"><b class="k" data-c="7s"></b><b class="k" data-c="9c"></b><b class="k" data-c="Qs"></b></div>
       <p class="cap">Columna 1: <strong>7 + 7 = 0</strong> &middot; columna 2: <strong>0 + 9 = 9</strong> &middot; columna 3: <strong>−2 + 10 = 8</strong>. Total de la ronda: <strong>17</strong>.</p>
@@ -1544,14 +1512,8 @@ tr:last-child td{border-bottom:0}
       <b>Del descarte, obligado a usarla</b>
       <p>La carta del descarte <strong>no se puede tirar de vuelta</strong>: si la coges, va a tu rejilla.</p>
     </div>
-    <ol class="play">
-      <li class="hd">Turno de Ana</li>
-      <li><span class="who">Ana</span><span class="seq"><b class="k" data-c="Kh"></b></span><span class="why">roba del mazo</span></li>
-      <li><span class="who">Ana</span><span class="seq"><b class="k" data-c="Qs"></b></span><span class="why">cambia su dama por el rey</span></li>
-      <li class="hd">Turno de Bru · la dama está arriba del descarte</li>
-      <li><span class="who">Bru</span><span class="seq"><b class="k" data-c="Qd"></b></span><span class="why">ya tiene una Q: la coge y hace columna</span></li>
-      <li class="hd">La columna de damas de Bru vale 0</li>
-    </ol>
+    <figure class="mesa"><figcaption>Turno de Ana</figcaption><div class="sit c2"><div class="as"><b class="who">Ana</b><span class="seq"><b class="k" data-c="Kh"></b></span><small>roba del mazo</small></div><div class="as"><b class="who">Ana</b><span class="seq"><b class="k" data-c="Qs"></b></span><small>cambia su dama por el rey</small></div></div></figure>
+    <figure class="mesa"><figcaption>Turno de Bru · la dama está arriba del descarte</figcaption><div class="sit c1"><div class="as"><b class="who">Bru</b><span class="seq"><b class="k" data-c="Qd"></b></span><small>ya tiene una Q: la coge y hace columna</small></div></div><p class="fin">La columna de damas de Bru vale 0</p></figure>
     <div class="note">
       <b>Si se acaba el mazo</b>
       <p>Baraja el descarte, menos su carta de arriba, y forma un mazo nuevo.</p>
@@ -1723,7 +1685,8 @@ tr:last-child td{border-bottom:0}
       <li><strong>Los corazones altos</strong> (A, K, Q): ganan bazas que no quieres.</li>
       <li><strong>Un palo corto entero</strong> (dos o tres cartas): quedarte «fallo» te deja descartar lo que quieras cuando salga.</li>
     </ul>
-  </section>
+  <figure class="mesa"><figcaption>Tres buenas candidatas</figcaption><div class="lin"><span class="seq"><b class="k" data-c="Qs"></b><b class="k" data-c="Ah"></b><b class="k" data-c="Kh"></b></span></div><p class="fin">La dama de picas y los corazones altos</p></figure>
+    </section>
 
   <section id="hr-baza">
     <h3 class="sec">La baza</h3>
@@ -1734,14 +1697,7 @@ tr:last-child td{border-bottom:0}
       <li>Gana <strong>la carta más alta del palo de salida</strong>. Quien gana se lleva las cartas boca abajo y <strong>abre la siguiente</strong>.</li>
     </ol>
     <p class="sub">No hay triunfo: solo puede ganar una carta del palo de salida.</p>
-    <ol class="play">
-      <li class="hd">Más adelante · abre Bru con diamantes</li>
-      <li><span class="who">Bru</span><span class="seq"><b class="k" data-c="Ad"></b></span><span class="why">va ganando</span></li>
-      <li><span class="who">Cris</span><span class="seq"><b class="k" data-c="3d"></b></span><span class="why">sirve</span></li>
-      <li><span class="who">Dani</span><span class="seq"><b class="k" data-c="Qs"></b></span><span class="why">sin diamantes: le suelta la dama</span></li>
-      <li><span class="who">Ana</span><span class="seq"><b class="k" data-c="7d"></b></span><span class="why">sirve</span></li>
-      <li class="hd">Bru se lleva la baza y sus 13 puntos</li>
-    </ol>
+    <figure class="mesa"><figcaption>Más adelante · abre Bru con diamantes</figcaption><div class="sit c2"><div class="as win"><b class="who">Bru</b><span class="seq"><b class="k" data-c="Ad"></b></span><small>va ganando</small></div><div class="as"><b class="who">Cris</b><span class="seq"><b class="k" data-c="3d"></b></span><small>sirve</small></div><div class="as"><b class="who">Dani</b><span class="seq"><b class="k" data-c="Qs"></b></span><small>sin diamantes: le suelta la dama</small></div><div class="as"><b class="who">Ana</b><span class="seq"><b class="k" data-c="7d"></b></span><small>sirve</small></div></div><p class="fin">Bru se lleva la baza y sus 13 puntos</p></figure>
     <h4>Las dos prohibiciones</h4>
     <div class="note warn">
       <b>Primera baza limpia</b>
@@ -1792,6 +1748,7 @@ tr:last-child td{border-bottom:0}
       <li><strong>26 puntos a cada uno de los demás</strong>, y cero para él. Es la forma habitual.</li>
       <li><strong>−26 para él</strong> y cero a los demás. Cambia mucho cuando alguien va muy adelantado.</li>
     </ul>
+    <figure class="mesa abanico"><figcaption>Las 14 cartas de la luna</figcaption><div class="lin"><span class="seq" style="--n:14"><b class="k" data-c="2h"></b><b class="k" data-c="3h"></b><b class="k" data-c="4h"></b><b class="k" data-c="5h"></b><b class="k" data-c="6h"></b><b class="k" data-c="7h"></b><b class="k" data-c="8h"></b><b class="k" data-c="9h"></b><b class="k" data-c="10h"></b><b class="k" data-c="Jh"></b><b class="k" data-c="Qh"></b><b class="k" data-c="Kh"></b><b class="k" data-c="Ah"></b><b class="k" data-c="Qs"></b></span></div><p class="fin">13 corazones + la dama de picas = 26 puntos</p></figure>
     <div class="note warn">
       <b>Todos o nada</b>
       <p>Si se te escapa un solo corazón, no hay luna: te comes los 25 puntos que sí has cogido.</p>
@@ -1901,6 +1858,7 @@ tr:last-child td{border-bottom:0}
         </tbody>
       </table>
     </div>
+    <figure class="mesa abanico"><figcaption>Un palo completo</figcaption><div class="lin"><span class="seq" style="--n:7"><b class="k" data-c="2s"></b><b class="k" data-c="4s"></b><b class="k" data-c="6s"></b><b class="k" data-c="8s"></b><b class="k" data-c="10s"></b><b class="k" data-c="Qs"></b><b class="k" data-c="As"></b></span></div><p class="fin">Siete cartas; de menor a mayor</p></figure>
     <h4>El orden dentro de cada palo</h4>
     <div class="order">
       <i>bajo</i><span>2</span><span>4</span><span>6</span><span>8</span><span>10</span><span>Q</span><span class="hi">A</span><i>alto</i>
@@ -1943,23 +1901,14 @@ tr:last-child td{border-bottom:0}
       <li>Gana <strong>la carta más alta del palo de salida</strong>. No hay triunfo.</li>
       <li>Quien gana la baza <strong>abre la siguiente</strong>. Se juega así hasta agotar las <strong>13 cartas</strong>.</li>
     </ol>
-    <ol class="play">
-      <li class="hd">Ana abre con el 2 de picas</li>
-      <li><span class="who">Ana</span><span class="seq"><b class="k" data-c="2s"></b></span><span class="why">palo de salida</span></li>
-      <li><span class="who">Bru</span><span class="seq"><b class="k" data-c="Qh"></b></span><span class="why">sin picas: descarta un corazón</span></li>
-      <li class="hd">Gana Ana con el 2 y se lleva 1 punto. Corazones rotos</li>
-    </ol>
-    <ol class="play">
-      <li class="hd">Ana abre con el as de diamantes</li>
-      <li><span class="who">Ana</span><span class="seq"><b class="k" data-c="Ad"></b></span><span class="why">va ganando</span></li>
-      <li><span class="who">Bru</span><span class="seq"><b class="k" data-c="Qs"></b></span><span class="why">sin diamantes: le suelta la dama</span></li>
-      <li class="hd">Ana se lleva la baza y sus 13 puntos</li>
-    </ol>
+    <figure class="mesa"><figcaption>Ana abre con el 2 de picas</figcaption><div class="sit c2"><div class="as win"><b class="who">Ana</b><span class="seq"><b class="k" data-c="2s"></b></span><small>palo de salida</small></div><div class="as"><b class="who">Bru</b><span class="seq"><b class="k" data-c="Qh"></b></span><small>sin picas: descarta un corazón</small></div></div><p class="fin">Gana Ana con el 2 y se lleva 1 punto. Corazones rotos</p></figure>
+    <figure class="mesa"><figcaption>Ana abre con el as de diamantes</figcaption><div class="sit c2"><div class="as win"><b class="who">Ana</b><span class="seq"><b class="k" data-c="Ad"></b></span><small>va ganando</small></div><div class="as"><b class="who">Bru</b><span class="seq"><b class="k" data-c="Qs"></b></span><small>sin diamantes: le suelta la dama</small></div></div><p class="fin">Ana se lleva la baza y sus 13 puntos</p></figure>
   </section>
 
   <section id="h2-corazones">
     <h3 class="sec">Romper los corazones</h3>
     <p><strong>No se puede abrir con corazón hasta que estén «rotos»</strong>: se rompen la primera vez que alguien, sin poder servir, <strong>descarta un corazón</strong>. Desde entonces cualquiera puede abrir con ellos.</p>
+    <figure class="mesa"><figcaption>Se rompen los corazones</figcaption><div class="sit c2"><div class="as win"><b class="who">Ana</b><span class="seq"><b class="k" data-c="10c"></b></span><small>abre con tréboles</small></div><div class="as"><b class="who">Bru</b><span class="seq"><b class="k" data-c="8h"></b></span><small>sin tréboles: descarta un corazón</small></div></div><p class="fin">Gana Ana y se lleva 1 punto. Ya se puede abrir con corazón</p></figure>
     <p>Excepción: si <strong>solo te quedan corazones</strong>, abres con uno aunque no estén rotos.</p>
     <p>La <strong>dama de picas</strong> no cuenta como corazón: se puede jugar, y también abrir con ella, <strong>en cualquier momento</strong>.</p>
   </section>
@@ -1985,6 +1934,7 @@ tr:last-child td{border-bottom:0}
     <p>Pueden ser <strong>corazones o la dama de picas</strong>: entonces hay <strong>menos de 20 puntos en juego</strong>, y no se sabe cuáles faltan hasta el final.</p>
     <h4>La luna</h4>
     <p>Si un jugador se lleva <strong>todos los corazones y la dama de picas</strong>, ha hecho la luna: <strong>0 puntos para él y 20 para el rival</strong>.</p>
+    <figure class="mesa abanico"><figcaption>Las 8 cartas de la luna</figcaption><div class="lin"><span class="seq" style="--n:8"><b class="k" data-c="2h"></b><b class="k" data-c="4h"></b><b class="k" data-c="6h"></b><b class="k" data-c="8h"></b><b class="k" data-c="10h"></b><b class="k" data-c="Qh"></b><b class="k" data-c="Ah"></b><b class="k" data-c="Qs"></b></span></div><p class="fin">7 corazones + la dama de picas = 20 puntos</p></figure>
     <div class="note">
       <b>La luna con cartas muertas</b>
       <p>Basta con llevarse <strong>todas las cartas de punto repartidas</strong>: las muertas no cuentan.</p>
@@ -2140,7 +2090,9 @@ tr:last-child td{border-bottom:0}
     <div class="order">
       <i>pierde</i><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>J</span><span>Q</span><span>K</span><span class="hi">A</span><i>gana</i>
     </div>
-  </section>
+  <figure class="mesa"><figcaption>En el Duck</figcaption><div class="sit c2"><div class="as"><b class="who">Ana</b><span class="seq"><b class="k" data-c="9s"></b></span><small>sale</small></div><div class="as win"><b class="who">Bru</b><span class="seq"><b class="k" data-c="4s"></b></span><small>del mismo palo</small></div></div><p class="fin">Gana Bru: el 4 es la más baja</p></figure>
+    <figure class="mesa"><figcaption>En el Soup, con las mismas cartas</figcaption><div class="sit c2"><div class="as win"><b class="who">Ana</b><span class="seq"><b class="k" data-c="9s"></b></span><small>sale</small></div><div class="as"><b class="who">Bru</b><span class="seq"><b class="k" data-c="4s"></b></span><small>del mismo palo</small></div></div><p class="fin">Gana Ana: el 9 es la más alta</p></figure>
+    </section>
 
   <section id="ds-baza">
     <h3 class="sec">La baza</h3>
@@ -2151,15 +2103,7 @@ tr:last-child td{border-bottom:0}
       <li>Si juega <strong>de otro palo</strong>, gana el que salió, salvo que sea del mismo rango: eso es un <a href="#ds-quack"><strong>Quack</strong></a>.</li>
     </ol>
     <h4>Cuánto vale cada baza</h4>
-    <div class="scrollx">
-      <table>
-        <thead><tr><th>La baza tiene</th><th>Se guarda</th><th class="num">Vale</th></tr></thead>
-        <tbody>
-          <tr><td><span class="seq"><b class="k" data-c="9s"></b><b class="k" data-c="4s"></b></span> dos cartas <strong>del mismo palo</strong></td><td>Boca abajo</td><td class="num">1</td></tr>
-          <tr><td><span class="seq"><b class="k" data-c="6d"></b><b class="k" data-c="Qc"></b></span> dos cartas <strong>de palos distintos</strong></td><td>Boca arriba</td><td class="num"><strong>2</strong></td></tr>
-        </tbody>
-      </table>
-    </div>
+    <figure class="mesa"><div class="sit c2"><div class="as"><b class="who">Vale 1</b><span class="seq"><b class="k" data-c="9s"></b><b class="k" data-c="4s"></b></span><small>mismo palo: se guarda boca abajo</small></div><div class="as"><b class="who">Vale 2</b><span class="seq"><b class="k" data-c="6d"></b><b class="k" data-c="Qc"></b></span><small>dos palos: se guarda boca arriba</small></div></div></figure>
     <div class="note warn">
       <b>No servir le regala una baza doble al otro</b>
       <p>Si respondes con otro palo, el que salió se lleva la baza <strong>y vale 2</strong>, porque tiene dos palos.</p>
@@ -2192,14 +2136,7 @@ tr:last-child td{border-bottom:0}
         </tbody>
       </table>
     </div>
-    <ol class="play">
-      <li class="hd">Sale Ana</li>
-      <li><span class="who">Ana</span><span class="seq"><b class="k" data-c="7s"></b></span><span class="why">sale</span></li>
-      <li><span class="who">Bru</span><span class="seq"><b class="k" data-c="7h"></b></span><span class="why">«Quack!»</span></li>
-      <li><span class="who">Ana</span><span class="seq"><b class="k" data-c="7d"></b></span><span class="why">«Quack-quack»</span></li>
-      <li><span class="who">Bru</span><span class="seq"><b class="k" data-c="3d"></b></span><span class="why">no tiene el cuarto siete</span></li>
-      <li class="hd">Ana gana las dos: 2 + 1, porque el 3♦ es del palo del 7♦</li>
-    </ol>
+    <figure class="mesa"><figcaption>Sale Ana</figcaption><div class="sit c2"><div class="as"><b class="who">Ana</b><span class="seq"><b class="k" data-c="7s"></b></span><small>sale</small></div><div class="as"><b class="who">Bru</b><span class="seq"><b class="k" data-c="7h"></b></span><small>«Quack!»</small></div><div class="as win"><b class="who">Ana</b><span class="seq"><b class="k" data-c="7d"></b></span><small>«Quack-quack»</small></div><div class="as"><b class="who">Bru</b><span class="seq"><b class="k" data-c="3d"></b></span><small>no tiene el cuarto siete</small></div></div><p class="fin">Ana gana las dos: 2 + 1, porque el 3♦ es del palo del 7♦</p></figure>
   </section>
 
   <section id="ds-punt">
@@ -2324,6 +2261,7 @@ tr:last-child td{border-bottom:0}
       <li>Cuando todos están listos, <strong>se revelan a la vez</strong> y quedan boca arriba toda la mano: todos saben el bicho de todos.</li>
     </ol>
     <p>Dos jugadores pueden elegir el mismo palo. Un palo solo resta <strong>a quien lo eligió</strong>.</p>
+    <figure class="mesa"><figcaption>Se revelan las cartas de puja</figcaption><div class="sit c2"><div class="as"><b class="who">Ana</b><span class="seq"><b class="k" data-c="2h"></b></span><small>no quiere corazones</small></div><div class="as"><b class="who">Bru</b><span class="seq"><b class="k" data-c="2c"></b></span><small>no quiere tréboles</small></div><div class="as"><b class="who">Cris</b><span class="seq"><b class="k" data-c="2s"></b></span><small>no quiere picas</small></div><div class="as"><b class="who">Dani</b><span class="seq"><b class="k" data-c="2d"></b></span><small>no quiere diamantes</small></div></div></figure>
     <h4>Misère</h4>
     <p>Si dejas <strong>las cuatro cartas de puja boca abajo</strong>, pides misère: te comprometes a <strong>no ganar ninguna baza</strong>, y no tienes palo bicho.</p>
   </section>
@@ -2336,14 +2274,7 @@ tr:last-child td{border-bottom:0}
       <li>Gana <strong>la más alta del palo de salida</strong>, y su ganador sale a la siguiente.</li>
       <li>Las cartas sobrantes del reparto se añaden a <strong>la última baza</strong>, para quien la gane.</li>
     </ol>
-    <ol class="play">
-      <li class="hd">Bichos: Ana ♥ · Bru ♣ · Cris ♠ · Dani ♦ · sale Ana</li>
-      <li><span class="who">Ana</span><span class="seq"><b class="k" data-c="Qs"></b></span><span class="why">sale a picas</span></li>
-      <li><span class="who">Bru</span><span class="seq"><b class="k" data-c="Ks"></b></span><span class="why">sirve, y va ganando</span></li>
-      <li><span class="who">Cris</span><span class="seq"><b class="k" data-c="3s"></b></span><span class="why">sirve bajo</span></li>
-      <li><span class="who">Dani</span><span class="seq"><b class="k" data-c="8c"></b></span><span class="why">sin picas: le cuela a Bru su bicho</span></li>
-      <li class="hd">Bru gana la baza con 1 bicho: el 8♣</li>
-    </ol>
+    <figure class="mesa"><figcaption>Bichos: Ana ♥ · Bru ♣ · Cris ♠ · Dani ♦ · sale Ana</figcaption><div class="sit c2"><div class="as"><b class="who">Ana</b><span class="seq"><b class="k" data-c="Qs"></b></span><small>sale a picas</small></div><div class="as win"><b class="who">Bru</b><span class="seq"><b class="k" data-c="Ks"></b></span><small>sirve, y va ganando</small></div><div class="as"><b class="who">Cris</b><span class="seq"><b class="k" data-c="3s"></b></span><small>sirve bajo</small></div><div class="as"><b class="who">Dani</b><span class="seq"><b class="k" data-c="8c"></b></span><small>sin picas: le cuela a Bru su bicho</small></div></div><p class="fin">Bru gana la baza con 1 bicho: el 8♣</p></figure>
     <p class="sub">Las picas son el bicho de Cris, pero esta baza la gana Bru: no le cuentan. Solo pesan los bichos <strong>de las bazas que ganas tú</strong>.</p>
   </section>
 
@@ -2492,12 +2423,7 @@ tr:last-child td{border-bottom:0}
     </div>
     <h4>Las rojas no revientan</h4>
     <p>Si una carta <strong>roja</strong> llevaría el total a <strong>22 o más</strong>, <strong>la restas</strong>. Si cabe sin pasarte, se suma: no se resta por gusto. La jota tiene el color de la carta que copia.</p>
-    <ol class="play">
-      <li class="hd">El total va por 19 · tres cartas posibles</li>
-      <li><span class="who">+</span><span class="seq"><b class="k" data-c="7h"></b></span><span class="why">roja: 26 no vale, resta → 12</span></li>
-      <li><span class="who">+</span><span class="seq"><b class="k" data-c="7c"></b></span><span class="why">negra: 26, te pasas</span></li>
-      <li><span class="who">+</span><span class="seq"><b class="k" data-c="2h"></b></span><span class="why">roja, pero cabe: suma → 21</span></li>
-    </ol>
+    <figure class="mesa"><figcaption>El total va por 19 · tres cartas posibles</figcaption><div class="sit c3"><div class="as"><b class="who">+</b><span class="seq"><b class="k" data-c="7h"></b></span><small>roja: 26 no vale, resta → 12</small></div><div class="as"><b class="who">+</b><span class="seq"><b class="k" data-c="7c"></b></span><small>negra: 26, te pasas</small></div><div class="as win"><b class="who">+</b><span class="seq"><b class="k" data-c="2h"></b></span><small>roja, pero cabe: suma → 21</small></div></div></figure>
   </section>
 
   <section id="bv-serie">
@@ -2535,17 +2461,7 @@ tr:last-child td{border-bottom:0}
 
   <section id="bv-ej">
     <h3 class="sec">Ejemplo de una serie</h3>
-    <ol class="play">
-      <li class="hd">Abre Ana, con dos cartas</li>
-      <li><span class="who">Ana</span><span class="seq"><b class="k" data-c="6c"></b></span><span class="why">«seis»</span></li>
-      <li><span class="who">Ana</span><span class="seq"><b class="k" data-c="8d"></b></span><span class="why">«catorce»</span></li>
-      <li><span class="who">Bru</span><span class="seq"><b class="k" data-c="5s"></b></span><span class="why">«diecinueve»</span></li>
-      <li><span class="who">Cris</span><span class="seq"><b class="k" data-c="9h"></b></span><span class="why">28 no, es roja: resta · «diez»</span></li>
-      <li><span class="who">Ana</span><span class="seq"><b class="k" data-c="Jc"></b></span><span class="why">copia el 9♥: +9 · «diecinueve»</span></li>
-      <li><span class="who">Bru</span><span class="seq"><b class="k" data-c="Ks"></b></span><span class="why">rey · «veinte»</span></li>
-      <li><span class="who">Cris</span><span class="seq"><b class="k" data-c="Ad"></b></span><span class="why">«¡veintiuno!»</span></li>
-      <li class="hd">Cris retira la serie y abre sacando las que quiera</li>
-    </ol>
+    <figure class="mesa"><figcaption>Abre Ana, con dos cartas</figcaption><div class="sit c3"><div class="as"><b class="who">Ana</b><span class="seq"><b class="k" data-c="6c"></b></span><small>«seis»</small></div><div class="as"><b class="who">Ana</b><span class="seq"><b class="k" data-c="8d"></b></span><small>«catorce»</small></div><div class="as"><b class="who">Bru</b><span class="seq"><b class="k" data-c="5s"></b></span><small>«diecinueve»</small></div><div class="as"><b class="who">Cris</b><span class="seq"><b class="k" data-c="9h"></b></span><small>28 no, es roja: resta · «diez»</small></div><div class="as"><b class="who">Ana</b><span class="seq"><b class="k" data-c="Jc"></b></span><small>copia el 9♥: +9 · «diecinueve»</small></div><div class="as"><b class="who">Bru</b><span class="seq"><b class="k" data-c="Ks"></b></span><small>rey · «veinte»</small></div><div class="as win"><b class="who">Cris</b><span class="seq"><b class="k" data-c="Ad"></b></span><small>«¡veintiuno!»</small></div></div><p class="fin">Cris retira la serie y abre sacando las que quiera</p></figure>
     <p class="sub">Con 20, a Cris solo la salvaban un as, una dama, un rey, una jota sobre ese rey, un comodín o una roja. Rajarse le habría costado las seis cartas de la mesa.</p>
   </section>
 
@@ -2635,7 +2551,7 @@ tr:last-child td{border-bottom:0}
       <li>Por turnos, empezando por el que no reparte, cada uno pone una carta boca arriba en una casilla libre <strong>pegada por un lado a otra ya puesta</strong>. Tocar solo por la esquina no vale.</li>
       <li>Se sigue hasta <strong>llenar las nueve casillas</strong>: cuatro cartas cada uno.</li>
     </ol>
-    <div class="grid6">
+    <div class="grid6 mesa">
       <div class="row"><b class="em"></b><b class="em ok"></b><b class="em"></b></div>
       <div class="row"><b class="em ok"></b><b class="k" data-c="8h"></b><b class="em ok"></b></div>
       <div class="row"><b class="em"></b><b class="em ok"></b><b class="em"></b></div>
@@ -2670,6 +2586,7 @@ tr:last-child td{border-bottom:0}
       </table>
     </div>
     <p>Una figura que valga 0 <strong>sigue contando por su palo y su color</strong> para multiplicar.</p>
+    <figure class="mesa"><figcaption>Los tres multiplicadores</figcaption><div class="fil"><div class="as"><b class="who">×2</b><span class="seq"><b class="k" data-c="7h"></b><b class="k" data-c="3h"></b><b class="k" data-c="Qs"></b></span><small>dos del mismo palo</small></div><div class="as"><b class="who">×3</b><span class="seq"><b class="k" data-c="7h"></b><b class="k" data-c="Kd"></b><b class="k" data-c="9d"></b></span><small>tres rojas</small></div><div class="as"><b class="who">×5</b><span class="seq"><b class="k" data-c="4c"></b><b class="k" data-c="6c"></b><b class="k" data-c="9c"></b></span><small>tres del mismo palo</small></div></div></figure>
     <div class="note">
       <b>No se acumulan: cuenta el mayor</b>
       <p>Tres del mismo color siempre llevan dos del mismo palo: una columna como 7♥ K♦ 9♦ cumple el ×2 y el ×3, y se aplica <strong>solo el ×3</strong>. El reglamento no lo dice así, pero se deduce de su sistema de fichas (1, 2, 3 o 5 por línea, nunca combinados) y de los ejemplos de la versión avanzada.</p>
@@ -2683,12 +2600,13 @@ tr:last-child td{border-bottom:0}
       <li>Cada uno lo juega <strong>una sola vez en la partida</strong>, en el reparto que elija.</li>
       <li>Si lo juegas, pones tres cartas normales en vez de cuatro y te sobra una. En el reparto siguiente recibes <strong>solo tres</strong>, para volver a tener cuatro. Si lo juegas en el sexto reparto, la que sobra se queda sin jugar: no hay reparto siguiente <em class="t">(deducido; el reglamento no lo dice)</em>.</li>
     </ul>
-  </section>
+  <div class="grid6 mesa"><figcaption>El vampiro en una esquina</figcaption><div class="row"><b class="k off" data-c="7h"></b><b class="k" data-c="3h"></b><b class="k" data-c="Qs"></b></div><div class="row"><b class="k off" data-c="Kd"></b><b class="k" data-c="8h"></b><b class="k" data-c="5c"></b></div><div class="row"><b class="k" data-c="X"></b><b class="k off" data-c="2s"></b><b class="k off" data-c="6h"></b></div><p class="fin">Su fila y su columna valen 0 para los dos</p></div>
+    </section>
 
   <section id="dr-punt">
     <h3 class="sec">Puntuación</h3>
     <p>Al llenar el ataúd, cada uno puntúa <strong>su mejor línea</strong>: la Dama su mejor fila, el Rey su mejor columna.</p>
-    <div class="grid6">
+    <div class="grid6 mesa">
       <div class="row"><b class="k" data-c="7h"></b><b class="k" data-c="3h"></b><b class="k" data-c="Qs"></b></div>
       <div class="row"><b class="k" data-c="Kd"></b><b class="k" data-c="8h"></b><b class="k" data-c="5c"></b></div>
       <div class="row"><b class="k" data-c="9d"></b><b class="k" data-c="2s"></b><b class="k" data-c="6h"></b></div>
@@ -2741,18 +2659,7 @@ tr:last-child td{border-bottom:0}
       </table>
     </div>
     <p>Palo y color se combinan con número y escalera; dentro de cada grupo cuenta el mayor. Ejemplos del reglamento:</p>
-    <div class="scrollx">
-      <table>
-        <thead><tr><th>Línea</th><th>Cálculo</th><th class="num">Puntos</th></tr></thead>
-        <tbody>
-          <tr><td><span class="seq"><b class="k" data-c="8h"></b><b class="k" data-c="3h"></b><b class="k" data-c="8s"></b></span></td><td>19 · pareja de ochos ×2 · dos corazones ×2</td><td class="num">76</td></tr>
-          <tr><td><span class="seq"><b class="k" data-c="8c"></b><b class="k" data-c="9h"></b><b class="k" data-c="10d"></b></span></td><td>27 · escalera ×3</td><td class="num">81</td></tr>
-          <tr><td><span class="seq"><b class="k" data-c="8h"></b><b class="k" data-c="9s"></b><b class="k" data-c="10h"></b></span></td><td>27 · escalera ×3 · dos corazones ×2</td><td class="num">162</td></tr>
-          <tr><td><span class="seq"><b class="k" data-c="8h"></b><b class="k" data-c="9d"></b><b class="k" data-c="10h"></b></span></td><td>27 · escalera ×3 · tres rojas ×3</td><td class="num">243</td></tr>
-          <tr><td><span class="seq"><b class="k" data-c="8h"></b><b class="k" data-c="9h"></b><b class="k" data-c="10h"></b></span></td><td>27 · escalera ×3 · tres corazones ×5</td><td class="num"><strong>405</strong></td></tr>
-        </tbody>
-      </table>
-    </div>
+    <figure class="mesa"><figcaption>Puntos de cada línea</figcaption><div class="fil"><div class="as"><b class="who">76</b><span class="seq"><b class="k" data-c="8h"></b><b class="k" data-c="3h"></b><b class="k" data-c="8s"></b></span><small>19 · dos ochos ×2 · dos corazones ×2</small></div><div class="as"><b class="who">81</b><span class="seq"><b class="k" data-c="8c"></b><b class="k" data-c="9h"></b><b class="k" data-c="10d"></b></span><small>27 · escalera ×3</small></div><div class="as"><b class="who">162</b><span class="seq"><b class="k" data-c="8h"></b><b class="k" data-c="9s"></b><b class="k" data-c="10h"></b></span><small>27 · escalera ×3 · dos corazones ×2</small></div><div class="as"><b class="who">243</b><span class="seq"><b class="k" data-c="8h"></b><b class="k" data-c="9d"></b><b class="k" data-c="10h"></b></span><small>27 · escalera ×3 · tres rojas ×3</small></div><div class="as"><b class="who">405</b><span class="seq"><b class="k" data-c="8h"></b><b class="k" data-c="9h"></b><b class="k" data-c="10h"></b></span><small>27 · escalera ×3 · tres corazones ×5</small></div></div></figure>
     <p class="sub">En la práctica son casi imposibles: con dos cartas de la combinación puestas, el rival pone una tercera que la estropea.</p>
     <div class="note">
       <b>De dónde salen estas reglas</b>
@@ -2828,14 +2735,7 @@ tr:last-child td{border-bottom:0}
       <i>alta</i><span class="hi">A</span><span>10</span><span>K</span><span>Q</span><span>7</span><i>baja</i>
     </div>
     <h4>Los palos, para desempatar</h4>
-    <div class="seq" style="gap:8px; margin:.8em 0; align-items:center">
-      <em class="t" style="font-size:.72rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase">mayor</em>
-      <b class="k big" data-c="Ac"></b>
-      <b class="k big" data-c="As"></b>
-      <b class="k big" data-c="Ah"></b>
-      <b class="k big" data-c="Ad"></b>
-      <em class="t" style="font-size:.72rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase">menor</em>
-    </div>
+    <figure class="mesa"><div class="sit c4"><div class="as"><b class="who">Tréboles</b><span class="seq"><b class="k" data-c="Ac"></b></span><small>el mayor</small></div><div class="as"><b class="who">Picas</b><span class="seq"><b class="k" data-c="As"></b></span></div><div class="as"><b class="who">Corazones</b><span class="seq"><b class="k" data-c="Ah"></b></span></div><div class="as"><b class="who">Diamantes</b><span class="seq"><b class="k" data-c="Ad"></b></span><small>el menor</small></div></div></figure>
     <p class="sub">Tréboles, picas, corazones, diamantes. El 10 entre el as y el rey y los valores 11, 10, 4 y 3 son los del Skat y el 66.</p>
   </section>
 
@@ -2870,22 +2770,16 @@ tr:last-child td{border-bottom:0}
       <li>Si se sirvió el palo, gana <strong>la carta más alta</strong>. Si se sirvió el número, gana <strong>el palo más alto</strong>.</li>
       <li>Quien gana la jugada <strong>sale a la siguiente</strong>.</li>
     </ol>
-    <div class="scrollx">
-      <table>
-        <thead><tr><th>Sale</th><th>Responde</th><th>Cómo</th><th>Gana</th></tr></thead>
-        <tbody>
-          <tr><td><span class="seq"><b class="k" data-c="Kh"></b></span></td><td><span class="seq"><b class="k" data-c="Ah"></b></span></td><td>Palo</td><td>Responde: <strong>A</strong> sobre K</td></tr>
-          <tr><td><span class="seq"><b class="k" data-c="10c"></b></span></td><td><span class="seq"><b class="k" data-c="Qc"></b></span></td><td>Palo</td><td>Sale: <strong>10</strong> sobre Q</td></tr>
-          <tr><td><span class="seq"><b class="k" data-c="10d"></b></span></td><td><span class="seq"><b class="k" data-c="10s"></b></span></td><td>Número</td><td>Responde: <strong>♠</strong> sobre ♦</td></tr>
-          <tr><td><span class="seq"><b class="k" data-c="7c"></b></span></td><td><span class="seq"><b class="k" data-c="7h"></b></span></td><td>Número</td><td>Sale: <strong>♣</strong> sobre ♥</td></tr>
-        </tbody>
-      </table>
-    </div>
+    <div class="mano"><figure class="mesa"><figcaption>Sirve el palo</figcaption><div class="sit c2"><div class="as"><b class="who">Sale</b><span class="seq"><b class="k" data-c="Kh"></b></span></div><div class="as win"><b class="who">Responde</b><span class="seq"><b class="k" data-c="Ah"></b></span></div></div><p class="fin">Gana quien responde: el as gana al rey</p></figure>
+    <figure class="mesa"><figcaption>Sirve el palo</figcaption><div class="sit c2"><div class="as win"><b class="who">Sale</b><span class="seq"><b class="k" data-c="10c"></b></span></div><div class="as"><b class="who">Responde</b><span class="seq"><b class="k" data-c="Qc"></b></span></div></div><p class="fin">Gana quien sale: el 10 gana a la dama</p></figure>
+    <figure class="mesa"><figcaption>Sirve el número</figcaption><div class="sit c2"><div class="as"><b class="who">Sale</b><span class="seq"><b class="k" data-c="10d"></b></span></div><div class="as win"><b class="who">Responde</b><span class="seq"><b class="k" data-c="10s"></b></span></div></div><p class="fin">Gana quien responde: picas sobre diamantes</p></figure>
+    <figure class="mesa"><figcaption>Sirve el número</figcaption><div class="sit c2"><div class="as win"><b class="who">Sale</b><span class="seq"><b class="k" data-c="7c"></b></span></div><div class="as"><b class="who">Responde</b><span class="seq"><b class="k" data-c="7h"></b></span></div></div><p class="fin">Gana quien sale: tréboles sobre corazones</p></figure></div>
   </section>
 
   <section id="mt-mate">
     <h3 class="sec">El mate</h3>
     <p>Si sales con una carta que el otro <strong>no puede servir</strong> —no le queda ninguna de ese palo <em class="t">ni</em> ninguna de ese número—, le das <strong>mate</strong> y la mano termina ahí.</p>
+    <figure class="mesa"><figcaption>Jugada 3: mate</figcaption><div class="sit c1"><div class="as"><b class="who">Ana sale</b><span class="seq"><b class="k gana" data-c="As"></b></span></div><div class="as ancho"><b class="who">Lo que le queda a Bru</b><span class="seq" style="--n:8"><b class="k" data-c="10c"></b><b class="k" data-c="Kc"></b><b class="k" data-c="7c"></b><b class="k" data-c="Kh"></b><b class="k" data-c="Qh"></b><b class="k" data-c="7h"></b><b class="k" data-c="10d"></b><b class="k" data-c="7d"></b></span><small>ni picas ni ases</small></div></div><p class="fin">11 × 3 = 33 puntos para Ana</p></figure>
     <p>Puntúas <strong>el valor de la carta de mate × el número de la jugada</strong>:</p>
     <div class="scrollx">
       <table>
@@ -2913,34 +2807,9 @@ tr:last-child td{border-bottom:0}
 
   <section id="mt-ej">
     <h3 class="sec">Ejemplo de una mano</h3>
-    <div class="scrollx">
-      <table>
-        <tbody>
-          <tr><td><strong>Ana</strong><br><em class="t">reparte y sale</em></td><td><span class="seq"><b class="k" data-c="Ac"></b><b class="k" data-c="10c"></b><b class="k" data-c="As"></b><b class="k" data-c="7s"></b><b class="k" data-c="Kh"></b><b class="k" data-c="Qh"></b><b class="k" data-c="7h"></b><b class="k" data-c="10d"></b><b class="k" data-c="Kd"></b><b class="k" data-c="Qd"></b></span></td></tr>
-          <tr><td><strong>Bru</strong></td><td><span class="seq"><b class="k" data-c="Kc"></b><b class="k" data-c="Qc"></b><b class="k" data-c="7c"></b><b class="k" data-c="10s"></b><b class="k" data-c="Ks"></b><b class="k" data-c="Qs"></b><b class="k" data-c="Ah"></b><b class="k" data-c="10h"></b><b class="k" data-c="Ad"></b><b class="k" data-c="7d"></b></span></td></tr>
-        </tbody>
-      </table>
-    </div>
-    <ol class="play">
-      <li class="hd">Jugada 1</li>
-      <li><span class="who">Ana</span><span class="seq"><b class="k" data-c="Ac"></b></span><span class="why">sale</span></li>
-      <li><span class="who">Bru</span><span class="seq"><b class="k" data-c="Kc"></b></span><span class="why">palo · gana Ana</span></li>
-      <li class="hd">Jugada 2</li>
-      <li><span class="who">Ana</span><span class="seq"><b class="k" data-c="10c"></b></span><span class="why">sale</span></li>
-      <li><span class="who">Bru</span><span class="seq"><b class="k" data-c="Qc"></b></span><span class="why">palo · gana Ana</span></li>
-      <li class="hd">Jugada 3</li>
-      <li><span class="who">Ana</span><span class="seq"><b class="k" data-c="As"></b></span><span class="why">sale</span></li>
-      <li><span class="who">Bru</span><span class="seq"><b class="k" data-c="Ks"></b></span><span class="why">palo · gana Ana</span></li>
-      <li class="hd">Jugada 4</li>
-      <li><span class="who">Ana</span><span class="seq"><b class="k" data-c="10d"></b></span><span class="why">sale</span></li>
-      <li><span class="who">Bru</span><span class="seq"><b class="k" data-c="Ad"></b></span><span class="why">palo · gana Bru</span></li>
-      <li class="hd">Jugada 5</li>
-      <li><span class="who">Bru</span><span class="seq"><b class="k" data-c="7c"></b></span><span class="why">sale</span></li>
-      <li><span class="who">Ana</span><span class="seq"><b class="k" data-c="7s"></b></span><span class="why">sin tréboles: número · ♣ gana a ♠</span></li>
-      <li class="hd">Jugada 6</li>
-      <li><span class="who">Bru</span><span class="seq"><b class="k" data-c="10s"></b></span><span class="why">Ana no tiene picas ni dieces</span></li>
-      <li class="hd">¡Mate! 10 × 6 = 60 puntos para Bru</li>
-    </ol>
+    <figure class="mesa abanico"><figcaption>La mano de Ana, que reparte y sale</figcaption><div class="lin"><span class="seq" style="--n:10"><b class="k" data-c="Ac"></b><b class="k" data-c="10c"></b><b class="k" data-c="As"></b><b class="k" data-c="7s"></b><b class="k" data-c="Kh"></b><b class="k" data-c="Qh"></b><b class="k" data-c="7h"></b><b class="k" data-c="10d"></b><b class="k" data-c="Kd"></b><b class="k" data-c="Qd"></b></span></div></figure>
+    <figure class="mesa abanico"><figcaption>La mano de Bru</figcaption><div class="lin"><span class="seq" style="--n:10"><b class="k" data-c="Kc"></b><b class="k" data-c="Qc"></b><b class="k" data-c="7c"></b><b class="k" data-c="10s"></b><b class="k" data-c="Ks"></b><b class="k" data-c="Qs"></b><b class="k" data-c="Ah"></b><b class="k" data-c="10h"></b><b class="k" data-c="Ad"></b><b class="k" data-c="7d"></b></span></div></figure>
+    <div class="mano"><figure class="mesa"><figcaption>Jugada 1</figcaption><div class="sit c2"><div class="as win"><b class="who">Ana</b><span class="seq"><b class="k" data-c="Ac"></b></span><small>sale</small></div><div class="as"><b class="who">Bru</b><span class="seq"><b class="k" data-c="Kc"></b></span><small>palo · gana Ana</small></div></div></figure><figure class="mesa"><figcaption>Jugada 2</figcaption><div class="sit c2"><div class="as win"><b class="who">Ana</b><span class="seq"><b class="k" data-c="10c"></b></span><small>sale</small></div><div class="as"><b class="who">Bru</b><span class="seq"><b class="k" data-c="Qc"></b></span><small>palo · gana Ana</small></div></div></figure><figure class="mesa"><figcaption>Jugada 3</figcaption><div class="sit c2"><div class="as win"><b class="who">Ana</b><span class="seq"><b class="k" data-c="As"></b></span><small>sale</small></div><div class="as"><b class="who">Bru</b><span class="seq"><b class="k" data-c="Ks"></b></span><small>palo · gana Ana</small></div></div></figure><figure class="mesa"><figcaption>Jugada 4</figcaption><div class="sit c2"><div class="as"><b class="who">Ana</b><span class="seq"><b class="k" data-c="10d"></b></span><small>sale</small></div><div class="as win"><b class="who">Bru</b><span class="seq"><b class="k" data-c="Ad"></b></span><small>palo · gana Bru</small></div></div></figure><figure class="mesa"><figcaption>Jugada 5</figcaption><div class="sit c2"><div class="as win"><b class="who">Bru</b><span class="seq"><b class="k" data-c="7c"></b></span><small>sale</small></div><div class="as"><b class="who">Ana</b><span class="seq"><b class="k" data-c="7s"></b></span><small>sin tréboles: número · ♣ gana a ♠</small></div></div></figure><figure class="mesa"><figcaption>Jugada 6</figcaption><div class="sit c1"><div class="as win"><b class="who">Bru</b><span class="seq"><b class="k" data-c="10s"></b></span><small>Ana no tiene picas ni dieces</small></div></div><p class="fin">¡Mate! 10 × 6 = 60 puntos para Bru</p></figure></div>
     <div class="note warn">
       <b>Dónde se equivocó Ana</b>
       <p>En la jugada 5 podía servir el número con el <strong>7♥</strong> en vez del 7♠. Perdía igual la jugada, pero conservaba una pica y el 10♠ de Bru ya no era mate. Quedarte a la vez sin un palo <em class="t">y</em> sin un número es lo que busca el rival.</p>
@@ -3038,19 +2907,7 @@ tr:last-child td{border-bottom:0}
     <h3 class="sec">Cartas y valores</h3>
     <p class="sub">Familia del Tute: bazas con triunfo, pero robando del mazo en vez de repartirlo todo al principio.</p>
     <p><strong>Baraja española de 40 cartas</strong>. Orden de cada palo, de mayor a menor, y puntos de cada carta:</p>
-    <div class="scrollx">
-      <table>
-        <thead><tr><th>Carta</th><th class="num">Puntos</th></tr></thead>
-        <tbody>
-          <tr><td><span class="seq"><b class="k" data-c="Ao"></b></span> <strong>As</strong></td><td class="num"><strong>11</strong></td></tr>
-          <tr><td><span class="seq"><b class="k" data-c="3o"></b></span> <strong>Tres</strong></td><td class="num"><strong>10</strong></td></tr>
-          <tr><td><span class="seq"><b class="k" data-c="Ro"></b></span> <strong>Rey</strong></td><td class="num">4</td></tr>
-          <tr><td><span class="seq"><b class="k" data-c="Co"></b></span> <strong>Caballo</strong></td><td class="num">3</td></tr>
-          <tr><td><span class="seq"><b class="k" data-c="So"></b></span> <strong>Sota</strong></td><td class="num">2</td></tr>
-          <tr><td><span class="seq"><b class="k" data-c="7o"></b></span> <strong>7, 6, 5, 4 y 2</strong></td><td class="num">0</td></tr>
-        </tbody>
-      </table>
-    </div>
+    <figure class="mesa val"><figcaption>De mayor a menor, y sus puntos</figcaption><div class="sit c3"><div class="as"><b class="who">As</b><span class="seq"><b class="k" data-c="Ao"></b></span><small>11</small></div><div class="as"><b class="who">Tres</b><span class="seq"><b class="k" data-c="3o"></b></span><small>10</small></div><div class="as"><b class="who">Rey</b><span class="seq"><b class="k" data-c="Ro"></b></span><small>4</small></div><div class="as"><b class="who">Caballo</b><span class="seq"><b class="k" data-c="Co"></b></span><small>3</small></div><div class="as"><b class="who">Sota</b><span class="seq"><b class="k" data-c="So"></b></span><small>2</small></div><div class="as"><b class="who">7, 6, 5, 4 y 2</b><span class="seq"><b class="k" data-c="7o"></b></span><small>0</small></div></div></figure>
     <div class="note warn">
       <b>El tres va segundo</b>
       <p>Por encima del rey. El as y el tres son las <strong>briscas</strong>: entre las ocho suman 84 de los 120 puntos de la baraja.</p>
@@ -3072,7 +2929,9 @@ tr:last-child td{border-bottom:0}
       <li>Descubre la siguiente carta: su palo es el <strong>triunfo</strong>. Se deja boca arriba junto al mazo, en el centro.</li>
     </ol>
     <p>El turno de dar rota en ese mismo sentido.</p>
-  </section>
+  <figure class="mesa"><figcaption>El centro de la mesa</figcaption><div class="sit c2"><div class="as"><b class="who">Mazo</b><span class="seq"><b class="k" data-c="dorsoe"></b></span></div><div class="as"><b class="who">Triunfo</b><span class="seq"><b class="k" data-c="Ro"></b></span><small>oros</small></div></div></figure>
+    <figure class="mesa"><figcaption>Tu mano: tres cartas</figcaption><div class="lin"><span class="seq"><b class="k" data-c="3p"></b><b class="k" data-c="6o"></b><b class="k" data-c="Se"></b></span></div><p class="fin">El 6 de oros es triunfo</p></figure>
+    </section>
 
   <section id="br-baza">
     <h3 class="sec">La baza</h3>
@@ -3082,14 +2941,7 @@ tr:last-child td{border-bottom:0}
       <li>Gana la baza <strong>el triunfo más alto</strong>. Si nadie ha jugado triunfo, gana <strong>la carta más alta del palo de salida</strong>.</li>
       <li>Cada jugador <strong>roba una carta</strong> del mazo, empezando por quien ganó la baza, que sale a la siguiente.</li>
     </ol>
-    <ol class="play">
-      <li class="hd">Triunfo: oros · Ana y Cris contra Bru y Dani</li>
-      <li><span class="who">Ana</span><span class="seq"><b class="k" data-c="3p"></b></span><span class="why">sale con una brisca</span></li>
-      <li><span class="who">Bru</span><span class="seq"><b class="k" data-c="Cp"></b></span><span class="why">copa menor</span></li>
-      <li><span class="who">Cris</span><span class="seq"><b class="k" data-c="2e"></b></span><span class="why">tira una carta sin valor</span></li>
-      <li><span class="who">Dani</span><span class="seq"><b class="k" data-c="4o"></b></span><span class="why">triunfo, aunque sea un 4</span></li>
-      <li class="hd">Gana Dani: 10 + 3 = 13 puntos para Bru y Dani</li>
-    </ol>
+    <figure class="mesa"><figcaption>Triunfo: oros · Ana y Cris contra Bru y Dani</figcaption><div class="sit c2"><div class="as"><b class="who">Ana</b><span class="seq"><b class="k" data-c="3p"></b></span><small>sale con una brisca</small></div><div class="as"><b class="who">Bru</b><span class="seq"><b class="k" data-c="Cp"></b></span><small>copa menor</small></div><div class="as"><b class="who">Cris</b><span class="seq"><b class="k" data-c="2e"></b></span><small>tira una carta sin valor</small></div><div class="as win"><b class="who">Dani</b><span class="seq"><b class="k" data-c="4o"></b></span><small>triunfo, aunque sea un 4</small></div></div><p class="fin">Gana Dani: 10 + 3 = 13 puntos para Bru y Dani</p></figure>
     <h4>Cuándo se acaba</h4>
     <p>Se roba hasta vaciar el mazo; la carta de triunfo boca arriba es la última. Luego se juegan <strong>las tres últimas bazas</strong> sin robar.</p>
     <div class="scrollx">
@@ -3115,6 +2967,7 @@ tr:last-child td{border-bottom:0}
         </tbody>
       </table>
     </div>
+    <figure class="mesa"><figcaption>El siete por el as</figcaption><div class="sit c2"><div class="as"><b class="who">Dejas</b><span class="seq"><b class="k" data-c="7o"></b></span><small>de tu mano</small></div><div class="as"><b class="who">Recoges</b><span class="seq"><b class="k gana" data-c="Ao"></b></span><small>el triunfo</small></div></div></figure>
     <div class="note warn">
       <b>Hasta la penúltima baza</b>
       <p>El cambio <strong>no se puede hacer después de jugada la penúltima baza</strong>.</p>
@@ -3210,7 +3063,7 @@ tr:last-child td{border-bottom:0}
     <div class="rblock">
       <h3>Cantar</h3>
       <p>El <strong>rey y el caballo del mismo palo</strong> en la mano forman una <strong>marianna</strong>. La primera que se canta vale <strong>40</strong> y su palo pasa a ser triunfo. Las siguientes valen <strong>20</strong> y ya no cambian el triunfo.</p>
-      <div class="seq" style="margin-top:8px"><b class="k" data-c="Ro"></b><b class="k" data-c="Co"></b></div>
+      <div class="mesa"><div class="lin"><span class="seq"><b class="k" data-c="Ro"></b><b class="k" data-c="Co"></b></span></div></div>
     </div>
 
     <div class="rblock">
@@ -3233,19 +3086,7 @@ tr:last-child td{border-bottom:0}
     <h3 class="sec">Cartas y valores</h3>
     <p class="sub">Pariente siciliano de la Briscola: mismo orden y valores, pero con <strong>cantes</strong> que dan puntos y deciden el triunfo. En otros sitios se le llama <em class="t">Marianna</em>, el juego del que sale.</p>
     <p>Baraja de <strong>40 cartas</strong> de palos latinos: en Sicilia, la siciliana; la <strong>española</strong> es equivalente, con rey, caballo y sota.</p>
-    <div class="scrollx">
-      <table>
-        <thead><tr><th>Carta</th><th class="num">Puntos</th></tr></thead>
-        <tbody>
-          <tr><td><span class="seq"><b class="k" data-c="Ae"></b></span> <strong>As</strong></td><td class="num"><strong>11</strong></td></tr>
-          <tr><td><span class="seq"><b class="k" data-c="3e"></b></span> <strong>Tres</strong></td><td class="num"><strong>10</strong></td></tr>
-          <tr><td><span class="seq"><b class="k" data-c="Re"></b></span> <strong>Rey</strong></td><td class="num">4</td></tr>
-          <tr><td><span class="seq"><b class="k" data-c="Ce"></b></span> <strong>Caballo</strong></td><td class="num">3</td></tr>
-          <tr><td><span class="seq"><b class="k" data-c="Se"></b></span> <strong>Sota</strong></td><td class="num">2</td></tr>
-          <tr><td><span class="seq"><b class="k" data-c="7e"></b></span> <strong>7, 6, 5, 4 y 2</strong></td><td class="num">0</td></tr>
-        </tbody>
-      </table>
-    </div>
+    <figure class="mesa val"><figcaption>De mayor a menor, y sus puntos</figcaption><div class="sit c3"><div class="as"><b class="who">As</b><span class="seq"><b class="k" data-c="Ae"></b></span><small>11</small></div><div class="as"><b class="who">Tres</b><span class="seq"><b class="k" data-c="3e"></b></span><small>10</small></div><div class="as"><b class="who">Rey</b><span class="seq"><b class="k" data-c="Re"></b></span><small>4</small></div><div class="as"><b class="who">Caballo</b><span class="seq"><b class="k" data-c="Ce"></b></span><small>3</small></div><div class="as"><b class="who">Sota</b><span class="seq"><b class="k" data-c="Se"></b></span><small>2</small></div><div class="as"><b class="who">7, 6, 5, 4 y 2</b><span class="seq"><b class="k" data-c="7e"></b></span><small>0</small></div></div></figure>
     <p class="sub">120 puntos en cartas por mano, más lo que se cante.</p>
   </section>
 
@@ -3268,6 +3109,7 @@ tr:last-child td{border-bottom:0}
       <li>Si no, gana <strong>la carta más alta del palo de salida</strong>. Una carta de otro palo no puede ganar.</li>
       <li>Empezando por quien la ganó, cada jugador <strong>roba una carta</strong> del mazo para volver a tener cinco. Quien ganó sale a la siguiente.</li>
     </ol>
+    <figure class="mesa"><figcaption>Sin triunfo</figcaption><div class="sit c2"><div class="as"><b class="who">Ana</b><span class="seq"><b class="k" data-c="Rp"></b></span><small>sale a copas</small></div><div class="as"><b class="who">Bru</b><span class="seq"><b class="k" data-c="Ab"></b></span><small>otro palo: no puede ganar</small></div><div class="as win"><b class="who">Cris</b><span class="seq"><b class="k" data-c="3p"></b></span><small>la copa más alta</small></div><div class="as"><b class="who">Dani</b><span class="seq"><b class="k" data-c="7p"></b></span><small>sirve sin puntos</small></div></div><p class="fin">Gana Cris: 4 + 11 + 10 = 25 puntos para Ana y Cris</p></figure>
     <p class="sub">El mazo tiene 20 cartas: se juegan 5 bazas robando y las 5 últimas con lo que quede en la mano.</p>
   </section>
 
@@ -3283,6 +3125,7 @@ tr:last-child td{border-bottom:0}
         </tbody>
       </table>
     </div>
+    <figure class="mesa"><figcaption>Una marianna</figcaption><div class="lin"><span class="seq"><b class="k" data-c="Re"></b><b class="k" data-c="Ce"></b></span></div><p class="fin">Rey y caballo del mismo palo</p></figure>
     <ul class="bul">
       <li>Se puede cantar <strong>cuando se quiera</strong>, incluso a mitad de una baza.</li>
       <li>Si es la primera, fija el triunfo <strong>para la baza en curso</strong> y todas las siguientes.</li>
@@ -3293,15 +3136,7 @@ tr:last-child td{border-bottom:0}
       <b>El triunfo cuenta al acabar la baza</b>
       <p>Decide el triunfo que haya <strong>cuando termina la baza</strong>: si la primera marianna se canta a mitad de baza, las cartas de ese palo ya jugadas en ella también son triunfo.</p>
     </div>
-    <ol class="play">
-      <li class="hd">Sin triunfo todavía · Ana y Cris contra Bru y Dani</li>
-      <li><span class="who">Ana</span><span class="seq"><b class="k" data-c="3p"></b></span><span class="why">sale a copas</span></li>
-      <li><span class="who">Bru</span><span class="seq"><b class="k" data-c="7e"></b></span><span class="why">otro palo: en principio no gana</span></li>
-      <li><span class="who">Cris</span><span class="seq"><b class="k" data-c="Ap"></b></span><span class="why">el as: va ganando su pareja</span></li>
-      <li><span class="who">Dani</span><span class="seq"><b class="k" data-c="Re"></b><b class="k" data-c="Ce"></b></span><span class="why">canta espadas: 40 y triunfo</span></li>
-      <li><span class="who">Dani</span><span class="seq"><b class="k" data-c="2b"></b></span><span class="why">juega una carta cualquiera</span></li>
-      <li class="hd">El 7 de espadas de Bru ya es triunfo: Bru y Dani ganan la baza (21) y el cante (40)</li>
-    </ol>
+    <figure class="mesa"><figcaption>Sin triunfo todavía · Ana y Cris contra Bru y Dani</figcaption><div class="sit c3"><div class="as"><b class="who">Ana</b><span class="seq"><b class="k" data-c="3p"></b></span><small>sale a copas</small></div><div class="as win"><b class="who">Bru</b><span class="seq"><b class="k" data-c="7e"></b></span><small>otro palo: en principio no gana</small></div><div class="as"><b class="who">Cris</b><span class="seq"><b class="k" data-c="Ap"></b></span><small>el as: va ganando su pareja</small></div><div class="as"><b class="who">Dani</b><span class="seq"><b class="k" data-c="Re"></b><b class="k" data-c="Ce"></b></span><small>canta espadas: 40 y triunfo</small></div><div class="as"><b class="who">Dani</b><span class="seq"><b class="k" data-c="2b"></b></span><small>juega una carta cualquiera</small></div></div><p class="fin">El 7 de espadas de Bru ya es triunfo: Bru y Dani ganan la baza (21) y el cante (40)</p></figure>
   </section>
 
   <section id="qc-fin">
@@ -3324,6 +3159,7 @@ tr:last-child td{border-bottom:0}
       <li>Si ganan la baza, se apuntan <strong>20 puntos</strong> (no los 40 de una marianna de un solo jugador) y ese palo pasa a ser triunfo.</li>
       <li>Si un rival la gana con el as o el tres del palo, no puntúan y sigue sin haber triunfo.</li>
     </ol>
+    <figure class="mesa"><figcaption>Ana y Cris se cubren en oros</figcaption><div class="sit c2"><div class="as win"><b class="who">Ana</b><span class="seq"><b class="k" data-c="Ro"></b></span><small>sale con el rey</small></div><div class="as"><b class="who">Bru</b><span class="seq"><b class="k" data-c="5p"></b></span><small>carta sin valor</small></div><div class="as"><b class="who">Cris</b><span class="seq"><b class="k" data-c="Co"></b></span><small>le cubre</small></div><div class="as"><b class="who">Dani</b><span class="seq"><b class="k" data-c="4b"></b></span><small>carta sin valor</small></div></div><p class="fin">Gana Ana: 20 puntos y oros pasa a ser triunfo</p></figure>
     <p>Una vez fijado el triunfo, ya no se puede formar una marianna entre compañeros.</p>
   </section>
 
@@ -3390,53 +3226,286 @@ tr:last-child td{border-bottom:0}
   }
 
 
-  /* ---- caras de carta ---- */
-  var SUIT = {s:"sp", h:"he", d:"di", c:"cl", o:"oro", p:"copa", e:"esp", b:"bas"};
-  var PIPC = {s:"#1a1a1a", h:"#bd262d", d:"#bd262d", c:"#1a1a1a",
-              o:"#b8860b", p:"#bd262d", e:"#2f5fa8", b:"#1f7a4d"};
-  var PIPS = {
-    "2":[[50,14],[50,86]],
-    "3":[[50,14],[50,50],[50,86]],
-    "4":[[18,14],[82,14],[18,86],[82,86]],
-    "5":[[18,14],[82,14],[50,50],[18,86],[82,86]],
-    "6":[[18,14],[82,14],[18,50],[82,50],[18,86],[82,86]],
-    "7":[[18,14],[82,14],[50,32],[18,50],[82,50],[18,86],[82,86]],
-    "8":[[18,14],[82,14],[50,32],[18,50],[82,50],[50,68],[18,86],[82,86]],
-    "9":[[18,12],[82,12],[18,38],[82,38],[50,50],[18,62],[82,62],[18,88],[82,88]],
-    "10":[[18,12],[82,12],[50,26],[18,38],[82,38],[18,62],[82,62],[50,74],[18,88],[82,88]]
-  };
-  function pipSvg(sym, cls){
-    return '<svg class="' + cls + '" viewBox="0 0 100 100" aria-hidden="true"><use href="#' + sym + '"/></svg>';
-  }
-  function drawCard(el){
-    var code = el.getAttribute("data-c");
-    if (!code) return;
-    var m = /^(10|[2-9AJQKSCRX])([shdcopeb])?$/.exec(code);
-    if (!m) return;
-    var rank = m[1], suit = m[2] || "";
-    var face = rank === "X" ? "★" : rank;   /* X = comodín */
-    var sym = suit ? SUIT[suit] : "";
-    var ink = (suit === "h" || suit === "d") ? "#bd262d" : "#1a1a1a";
-    el.style.setProperty("--ink-c", ink);
-    el.style.setProperty("--pip-c", suit ? PIPC[suit] : ink);
+  var SUIT = {s:"sp", h:"he", d:"di", c:"cl"};
 
-    var corner = '<span class="kc k1"><i>' + face + '</i>' + (sym ? pipSvg(sym, "") : "") + '</span>';
-    var corner2 = corner.replace("k1", "k2");
-    var middle;
-    if (sym && el.classList.contains("face") && PIPS[rank]) {
-      middle = '<span class="kf">' + PIPS[rank].map(function(pt){
-        return '<svg viewBox="0 0 100 100" aria-hidden="true" style="--x:' + pt[0] + '%;--y:' + pt[1] +
-               '%;--rot:' + (pt[1] > 50 ? 180 : 0) + 'deg"><use href="#' + sym + '"/></svg>';
-      }).join("") + '</span>';
-    } else if (sym) {
-      middle = pipSvg(sym, "kp");
+  /* ---- caras de carta: baraja inglesa (s h d c) y española (o p e b) ----
+     Cada cara se dibuja una sola vez como <symbol> y las cartas la reutilizan. */
+  var ES = "opeb", DEFS = document.querySelector(".sprite defs"), HECHAS = {};
+  var NOMBRE = {s:"picas", h:"corazones", d:"diamantes", c:"tréboles", o:"oros", p:"copas", e:"espadas", b:"bastos"};
+  var RANGO = {A:"As", J:"Jota", Q:"Dama", K:"Rey", S:"Sota", C:"Caballo", R:"Rey"};
+  var NUM = {A:"1", S:"10", C:"11", R:"12"};
+  var ROJO = "#c3272f", NEGRO = "#1b1b1f", AZUL = "#24427f", ORO = "#e8b03a", PIEL = "#f7dcc0", LIN = "#3a2413";
+
+  function uso(id, cx, cy, w, h, giro){
+    return '<use href="#' + id + '" x="' + (cx - w / 2) + '" y="' + (cy - h / 2) + '" width="' + w + '" height="' + h + '"' +
+           (giro ? ' transform="rotate(180 ' + cx + ' ' + cy + ')"' : '') + '/>';
+  }
+  function doble(g, alto){ return g + '<g transform="rotate(180 50 ' + alto / 2 + ')">' + g + '</g>'; }
+
+  /* -- inglesa: 100 × 140 -- */
+  var COL = {"2":[[50,24],[50,116]], "3":[[50,24],[50,70],[50,116]],
+    "4":[[34,26],[66,26],[34,114],[66,114]], "5":[[34,26],[66,26],[50,70],[34,114],[66,114]],
+    "6":[[34,26],[66,26],[34,70],[66,70],[34,114],[66,114]],
+    "7":[[34,26],[66,26],[50,48],[34,70],[66,70],[34,114],[66,114]],
+    "8":[[34,26],[66,26],[50,48],[34,70],[66,70],[50,92],[34,114],[66,114]],
+    "9":[[34,24],[66,24],[34,54],[66,54],[50,70],[34,86],[66,86],[34,116],[66,116]],
+    "10":[[34,24],[66,24],[50,39],[34,54],[66,54],[34,86],[66,86],[50,101],[34,116],[66,116]]};
+
+  function cara(x, y, r){   /* ojos, nariz y boca */
+    return '<ellipse cx="' + x + '" cy="' + y + '" rx="' + r + '" ry="' + r * 1.18 + '" fill="' + PIEL + '" stroke="' + LIN + '" stroke-width="1"/>' +
+      '<g fill="' + LIN + '"><circle cx="' + (x - r * .4) + '" cy="' + (y - r * .1) + '" r="' + r * .13 + '"/><circle cx="' + (x + r * .4) + '" cy="' + (y - r * .1) + '" r="' + r * .13 + '"/></g>' +
+      '<path d="M' + x + ' ' + y + 'l' + -r * .12 + ' ' + r * .35 + 'h' + r * .2 + '" fill="none" stroke="' + LIN + '" stroke-width=".8"/>' +
+      '<path d="M' + (x - r * .28) + ' ' + (y + r * .62) + 'q' + r * .28 + ' ' + r * .2 + ' ' + r * .56 + ' 0" fill="none" stroke="#b4392f" stroke-width="1.3" stroke-linecap="round"/>';
+  }
+  function figuraInglesa(rank, suit, sym){
+    var rojo = suit === "h" || suit === "d", m = rojo ? ROJO : AZUL, n = rojo ? AZUL : ROJO, x;
+    x = '<path d="M25 70V61c4-10 14-13 25-13s21 3 25 13v9z" fill="' + m + '" stroke="' + LIN + '" stroke-width="1"/>' +
+        '<path d="M29 70l8-20M36 70l7-21M71 70l-8-20M64 70l-7-21" stroke="' + ORO + '" stroke-width="2.4"/>' +
+        '<path d="M40 48l10 16 10-16z" fill="' + ORO + '" stroke="' + LIN + '" stroke-width="1"/><path d="M45 49l5 9 5-9z" fill="' + n + '"/>';
+    if (rank === "K") {
+      x += '<path d="M39 30c-5 4-6 14-3 18l6-2V28zM61 30c5 4 6 14 3 18l-6-2V28z" fill="#d9cdb8" stroke="' + LIN + '" stroke-width=".9"/>' + cara(50, 38, 8.6) +
+        '<path d="M41.600 40c0 12 4 16 8.400 16s8.400-4 8.400-16c-3 4-5 3.500-8.400 3.200-3.400.3-5.400.8-8.400-3.200z" fill="#d9cdb8" stroke="' + LIN + '" stroke-width=".9"/><path d="M47 47q3 1.600 6 0" stroke="#b4392f" stroke-width="1.300" fill="none"/>' +
+        '<path d="M39 30l-2-13 7 5 6-7 6 7 7-5-2 13z" fill="' + ORO + '" stroke="' + LIN + '" stroke-width="1" stroke-linejoin="round"/><path d="M39.500 28h21" stroke="' + n + '" stroke-width="2.200"/>' +
+        '<path d="M70 20v38M66.500 50h7" stroke="' + LIN + '" stroke-width="3.400"/><path d="M70 20v29" stroke="#cfd8e6" stroke-width="1.800"/><path d="M67 50h6" stroke="' + ORO + '" stroke-width="1.800"/>';
+    } else if (rank === "Q") {
+      x += '<path d="M38 34c0-10 5-15 12-15s12 5 12 15c0 7 3 9 1 16-4 1-7-1-7-4H44c0 3-3 5-7 4-2-7 1-9 1-16z" fill="' + (rojo ? "#c98a35" : "#5b3218") + '" stroke="' + LIN + '" stroke-width=".9"/>' + cara(50, 38, 8.200) +
+        '<path d="M40 29l-1.500-8 5 3.500 3-6 3.500 5 3.500-5 3 6 5-3.500-1.500 8q-10-4-20 0z" fill="' + ORO + '" stroke="' + LIN + '" stroke-width="1" stroke-linejoin="round"/>' +
+        '<path d="M69 60V44" stroke="#2e7d4f" stroke-width="2"/><g fill="' + n + '" stroke="' + LIN + '" stroke-width=".5"><circle cx="69" cy="36" r="3.200"/><circle cx="65" cy="40" r="3.200"/><circle cx="73" cy="40" r="3.200"/><circle cx="69" cy="44" r="3.200"/></g><circle cx="69" cy="40" r="2.300" fill="' + ORO + '"/>';
     } else {
-      middle = '<span class="kl">' + face + '</span>';
+      x += '<path d="M39 28h22c2 8 3 14 0 20-3 1-5-1-5-4H44c0 3-2 5-5 4-3-6-2-12 0-20z" fill="' + (rojo ? "#d9a441" : "#7a4a22") + '" stroke="' + LIN + '" stroke-width=".9"/>' + cara(50, 38, 8.200) +
+        '<path d="M37 31c0-8 5-12 14-12 8 0 12 5 12 12-8-3-18-3-26 0z" fill="' + m + '" stroke="' + LIN + '" stroke-width="1"/><path d="M37.500 31c8-3 17-3 25 0" stroke="' + ORO + '" stroke-width="2.200" fill="none"/>' +
+        '<path d="M59 21c4-6 9-6 13-3-4 0-7 3-10 7z" fill="' + n + '" stroke="' + LIN + '" stroke-width=".7"/><path d="M70.500 28v33" stroke="' + LIN + '" stroke-width="2.600"/><path d="M70.500 25l3 6h-6z" fill="#cfd8e6" stroke="' + LIN + '" stroke-width=".7"/>';
     }
-    el.innerHTML = corner + middle + corner2;
-    el.setAttribute("aria-hidden", "true");
+    x += '<rect x="25" y="65" width="50" height="5" fill="' + ORO + '"/><path d="M25 67.500h50" stroke="' + n + '" stroke-width="1.600" stroke-dasharray="3 2.500"/>' + uso(sym, 32, 24, 12, 12);
+    return '<rect x="24" y="13" width="52" height="114" rx="2" fill="#fffaf0"/>' + doble(x, 140) + '<rect x="24" y="13" width="52" height="114" rx="2" fill="none" stroke="' + AZUL + '" stroke-width="1.300"/>';
+  }
+  function inglesa(rank, suit){
+    var tinta = suit === "h" || suit === "d" ? ROJO : NEGRO, sym = SUIT[suit], x = "";
+    var idx = '<text x="13" y="25" font-size="27" font-weight="800" text-anchor="middle"' + (rank === "10" ? ' textLength="21" lengthAdjust="spacingAndGlyphs"' : '') + '>' + rank + '</text>' + uso(sym, 13, 37, 15, 15);
+    if (rank === "A") x = uso(sym, 50, 70, suit === "s" ? 60 : 44, suit === "s" ? 60 : 44);
+    else if (COL[rank]) x = COL[rank].map(function(p){ var t = +rank > 8 ? 19 : 22; return uso(sym, p[0], p[1], t, t, p[1] > 70); }).join("");
+    else x = figuraInglesa(rank, suit, sym);
+    return '<g fill="' + tinta + '">' + doble(idx, 140) + x + '</g>';
+  }
+  function comodin(){
+    var g = '<text x="12" y="25" font-size="24" text-anchor="middle" fill="' + ROJO + '">★</text>';
+    return doble(g, 140) + '<path d="M28 98c4-14 12-18 22-18s18 4 22 18l-8-4-6 10-8-9-8 9-6-10z" fill="' + ROJO + '" stroke="' + LIN + '" stroke-width="1.200"/>' +
+      '<path d="M50 40C40 26 24 30 20 50c8-5 12-2 14 12h32c2-14 6-17 14-12-4-20-20-24-30-10z" fill="' + AZUL + '" stroke="' + LIN + '" stroke-width="1.200"/><path d="M50 40c-6 5-8 12-8 22h16c0-10-2-17-8-22z" fill="' + ORO + '" stroke="' + LIN + '" stroke-width="1"/>' +
+      cara(50, 70, 12) + '<path d="M36 62h28" stroke="' + ROJO + '" stroke-width="4"/><g fill="' + ORO + '" stroke="' + LIN + '" stroke-width="1"><circle cx="20" cy="52" r="4"/><circle cx="80" cy="52" r="4"/><circle cx="50" cy="37" r="4"/></g>';
+  }
+
+  /* -- española: 100 × 154 -- */
+  var PROP = {o:[1,1], p:[.92,1.12], e:[.52,1.56], b:[.56,1.56]};
+  var ESP = {"2":[[50,50],[50,104]], "3":[[50,42],[50,77],[50,112]], "4":[[32,50],[68,50],[32,104],[68,104]],
+    "5":[[32,50],[68,50],[50,77],[32,104],[68,104]], "6":[[32,44],[68,44],[32,78],[68,78],[32,112],[68,112]],
+    "7":[[31,44],[69,44],[50,61],[31,78],[69,78],[31,112],[69,112]]};
+  var TAM = {"2":46, "3":33, "4":33, "5":31, "6":30, "7":26}, TAML = {"2":34, "3":22, "4":33, "5":32, "6":22, "7":21.5};
+  var TRAJE = {o:["#c3372f", "#2c5a9e"], p:["#2c5a9e", "#c3372f"], e:["#2f63ad", "#c3372f"], b:["#2e7d4a", "#c3372f"]};
+
+  function figuraEspanola(rank, suit){
+    var m = TRAJE[suit][0], n = TRAJE[suit][1], L = ' stroke="' + LIN + '" stroke-width="1.100" stroke-linejoin="round"', x, t = PROP[suit];
+    if (rank === "R") {
+      x = '<path d="M40 64C30 80 24 110 22 137h64c-2-27-8-57-18-73z" fill="' + n + '"' + L + '/>' +
+        '<path d="M42 62q12-6 24 0c6 20 8 50 9 75H33c1-25 3-55 9-75z" fill="' + m + '"' + L + '/><path d="M49 60h10l4 77H45z" fill="' + ORO + '"' + L + '/>' +
+        '<path d="M50 78h8M49.500 92h9M49 106h10M48.500 120h11" stroke="' + n + '" stroke-width="3"/><path d="M33 131h42" stroke="#fff6df" stroke-width="7"/><path d="M36 131h38" stroke="' + LIN + '" stroke-width="2" stroke-dasharray="1.500 5"/>' +
+        '<path d="M43 68L29 72" stroke="' + LIN + '" stroke-width="10" stroke-linecap="round"/><path d="M43 68L29 72" stroke="' + m + '" stroke-width="7.800" stroke-linecap="round"/><circle cx="27" cy="72" r="4" fill="' + PIEL + '"' + L + '/>' +
+        '<path d="M43 38c-4 8-3 18 0 22h22c3-4 4-14 0-22z" fill="#8a5a2b"' + L + '/>' + cara(54, 45, 9.500) +
+        '<path d="M44.500 47c0 14 4 19 9.500 19s9.500-5 9.500-19c-3 4-6 4-9.500 3.600-3.500.4-6.500.4-9.500-3.600z" fill="#8a5a2b"' + L + '/><path d="M51 55q3 1.500 6 0" stroke="#e08a7a" stroke-width="1.500" fill="none"/>' +
+        '<path d="M43 37l-3-16 8 6 6-9 6 9 8-6-3 16z" fill="' + ORO + '"' + L + '/><path d="M43.500 34h21" stroke="' + n + '" stroke-width="2.600"/>';
+    } else if (rank === "S") {
+      x = '<path d="M46 96h7l-1 34h-7zM58 96h7l1 34h-7z" fill="' + n + '"' + L + '/><path d="M44 130h9v7H38c0-4 3-6 6-7zM59 130h9c3 1 6 3 6 7H59z" fill="#5b3218"' + L + '/>' +
+        '<path d="M66 64c8 12 12 30 12 46l-14-8z" fill="' + n + '"' + L + '/><path d="M44 62q11-5 22 0l6 40H38z" fill="' + m + '"' + L + '/><path d="M48 62l-2 40M62 62l2 40M55 60v42" stroke="' + ORO + '" stroke-width="2.400"/>' +
+        '<path d="M42 82h26" stroke="' + LIN + '" stroke-width="5"/><path d="M42 82h26" stroke="' + ORO + '" stroke-width="3"/>' +
+        '<path d="M66 67l9 16-9 5" fill="none" stroke="' + LIN + '" stroke-width="8.500" stroke-linejoin="round"/><path d="M66 67l9 16-9 5" fill="none" stroke="' + m + '" stroke-width="6.500" stroke-linejoin="round"/>' +
+        '<path d="M45 67L30 72" stroke="' + LIN + '" stroke-width="9.500" stroke-linecap="round"/><path d="M45 67L30 72" stroke="' + m + '" stroke-width="7.300" stroke-linecap="round"/><circle cx="28" cy="72" r="3.800" fill="' + PIEL + '"' + L + '/>' +
+        '<path d="M45 36c-4 8-4 16-2 23 4 1 6-1 6-4h12c0 3 2 5 6 4 2-7 2-15-2-23z" fill="#a9682a"' + L + '/>' + cara(55, 45, 9) +
+        '<path d="M42 37c0-9 6-13 14-13s13 5 13 13c-9-4-18-4-27 0z" fill="' + n + '"' + L + '/><path d="M64 27c4-8 11-8 15-4-5 0-8 4-10 9z" fill="' + ORO + '"' + L + '/>';
+    } else {
+      x = '<path d="M80 98c8 2 9 16 5 30-5-6-8-14-9-22z" fill="#4a2d17"' + L + '/>' +
+        '<path d="M44 108l-6 14 3 15h6l-2-14 8-10zM72 108l5 14-3 15h6l4-16-3-14z" fill="#a87446"' + L + '/>' +
+        '<path d="M34 104c4-4 4-10 2-16l-14 8c-4 1-7-3-5-6l12-14c3-5 9-7 13-5 7 4 11 13 14 18h17c10 1 13 9 9 17-4 6-12 8-20 8-14 0-25-1-28-10z" fill="#c08a58"' + L + '/>' +
+        '<path d="M34 72l1-7 5 6M39 72c8 4 11 13 14 19" fill="#4a2d17"' + L + '/><path d="M38 72c7 4 10 12 13 18" fill="none" stroke="#4a2d17" stroke-width="4"/><circle cx="29" cy="82" r="1.500" fill="' + LIN + '"/>' +
+        '<path d="M22 90l14-6M30 78l6 14" stroke="' + n + '" stroke-width="1.800"/>' +
+        '<path d="M38 112l-3 12 4 13h-6l-5-13 4-15zM66 112l1 12-3 13h6l5-14-2-13z" fill="#c08a58"' + L + '/>' +
+        '<path d="M49 90h20l3 10H47z" fill="' + n + '"' + L + '/><path d="M51 58q9-5 18 0l3 34H49z" fill="' + m + '"' + L + '/><path d="M60 57v34M53 60l-1 31M67 60l1 31" stroke="' + ORO + '" stroke-width="2"/>' +
+        '<path d="M52 88c-2 8 0 14 2 20l-4 8h11l2-9 3-19z" fill="' + m + '"' + L + '/><path d="M51 112h11l-1 8H47c0-4 2-6 4-8z" fill="#5b3218"' + L + '/>' +
+        '<path d="M53 63L36 60" stroke="' + LIN + '" stroke-width="8.500" stroke-linecap="round"/><path d="M53 63L36 60" stroke="' + m + '" stroke-width="6.400" stroke-linecap="round"/><circle cx="33" cy="59" r="3.500" fill="' + PIEL + '"' + L + '/>' +
+        '<path d="M52 36c-3 6-3 13-1 18h18c2-5 2-12-1-18z" fill="#5b3218"' + L + '/>' + cara(60, 43, 8) +
+        '<path d="M47 37q13-6 27 0c-2-3-5-4-6-5-1-8-14-8-15 0-2 1-5 2-6 5z" fill="' + n + '"' + L + '/><path d="M67 30c4-7 10-7 13-3-4 0-7 3-9 7z" fill="' + ORO + '"' + L + '/>';
+    }
+    var h = rank === "C" ? 24 : 26, cy = suit === "o" || suit === "p" ? 54 : 56;
+    return x + uso("n" + suit, 25, cy, h * t[0], h * t[1]);
+  }
+  function espanola(rank, suit){
+    var t = PROP[suit], k = (suit === "e" || suit === "b" ? TAML : TAM)[rank], x;
+    if (rank === "A") { var g = suit === "o" ? 60 : suit === "p" ? 58 : 66; x = uso("n" + suit, 50, 78, g * t[0], g * t[1]); }
+    else if (ESP[rank]) x = ESP[rank].map(function(p){ return uso("n" + suit, p[0], p[1], k * t[0], k * t[1]); }).join("");
+    else x = figuraEspanola(rank, suit);
+    /* la pinta: los cortes del marco dicen el palo */
+    var cortes = {o:[], p:[50], e:[41, 59], b:[34, 50, 66]}[suit].map(function(c){ return '<path d="M' + (c - 4) + ' 7h8M' + (c - 4) + ' 147h8" stroke="#fdf9ec" stroke-width="4"/>'; }).join("");
+    var num = '<rect x="4" y="5" width="' + (NUM[rank] > 9 ? 27 : 19) + '" height="25" fill="#fdf9ec"/><text x="' + (NUM[rank] > 9 ? 17 : 14) + '" y="28" font-size="26" font-weight="800" text-anchor="middle"' + (NUM[rank] > 9 ? ' textLength="22" lengthAdjust="spacingAndGlyphs"' : '') + ' fill="' + NEGRO + '">' + (NUM[rank] || rank) + '</text>';
+    return '<rect x="7" y="7" width="86" height="140" rx="4" fill="none" stroke="' + AZUL + '" stroke-width="1.500"/>' + cortes + x + doble(num, 154);
+  }
+  function reverso(alto){
+    var id = "tr" + alto;
+    return '<defs><pattern id="' + id + '" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45 50 ' + alto / 2 + ')"><rect width="12" height="12" fill="#a4262f"/><rect x="2" y="2" width="8" height="8" fill="none" stroke="#f3d9b0" stroke-width="1.400"/><circle cx="6" cy="6" r="1.500" fill="#f3d9b0"/></pattern></defs>' +
+      '<rect x="7" y="7" width="86" height="' + (alto - 14) + '" rx="5" fill="url(#' + id + ')" stroke="#7d1b22" stroke-width="1.500"/><rect x="12" y="12" width="76" height="' + (alto - 24) + '" rx="3" fill="none" stroke="#f3d9b0" stroke-width="1.200"/>';
+  }
+
+  function drawCard(el){
+    var code = el.getAttribute("data-c"), m = /^(10|[2-9AJQKSCRX])([shdcopeb])?$/.exec(code || ""), alto, nombre, html;
+    if (code === "dorso" || code === "dorsoe") { alto = code === "dorsoe" ? 154 : 140; nombre = "carta boca abajo"; }
+    else if (!m) return;
+    else {
+      var rank = m[1], suit = m[2] || "";
+      /* En Crisps! el palo da igual: se van alternando para que parezcan cartas de verdad. */
+      nombre = rank === "X" ? "comodín" : (RANGO[rank] || rank) + (suit ? " de " + NOMBRE[suit] : "");
+      if (!suit && rank !== "X") { suit = "shcd".charAt([].indexOf.call(el.parentNode.children, el) % 4); code = rank + suit; }
+      alto = suit && ES.indexOf(suit) >= 0 ? 154 : 140;
+    }
+    if (!HECHAS[code]) {
+      html = !m ? reverso(alto) : rank === "X" ? comodin() : alto === 154 ? espanola(rank, suit) : inglesa(rank, suit);
+      DEFS.insertAdjacentHTML("beforeend", '<symbol id="c-' + code + '" viewBox="0 0 100 ' + alto + '">' + html + '</symbol>');
+      HECHAS[code] = true;
+    }
+    if (alto === 154) el.classList.add("es");
+    el.innerHTML = '<svg viewBox="0 0 100 ' + alto + '" aria-hidden="true"><use href="#c-' + code + '"/></svg>';
+    el.setAttribute("role", "img"); el.setAttribute("aria-label", nombre);
   }
   Array.prototype.forEach.call(document.querySelectorAll(".k[data-c]"), drawCard);
+
+  /* ---- páginas: cada sección es una página que se pasa con el dedo ---- */
+  var PAG = {}, actual = null;
+  var FLECHA = '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 1.5 8.5 6 4 10.5"/></svg>';
+  function el(tag, cls){ var e = document.createElement(tag); if (cls) e.className = cls; return e; }
+
+  GAMES.forEach(function(g){
+    var box = document.getElementById("g-" + g), nav = box.querySelector(".snav"), pager = el("div", "pager");
+    var head = el("div", "ghead"), first = el("div", "panel"), art = document.querySelector('[data-go="' + g + '"] .art').cloneNode(true);
+    ["h2", ".kicker", ".chips"].forEach(function(q){ head.appendChild(box.querySelector(q)); });
+    art.className = "gart"; head.appendChild(art);
+    first.appendChild(head); first.appendChild(box.querySelector(".resumen")); pager.appendChild(first);
+    var li = el("li"), a0 = el("a"); a0.href = "#"; a0.textContent = "Resumen"; li.appendChild(a0);
+    nav.querySelector("ul").insertBefore(li, nav.querySelector("li"));
+    var tabs = [].slice.call(nav.querySelectorAll("a")), panels = [first];
+    [].forEach.call(box.querySelectorAll("section[id]"), function(s){
+      var p = el("div", "panel"); p.appendChild(s); pager.appendChild(p); panels.push(p);
+    });
+    box.insertBefore(nav, box.firstChild); box.appendChild(pager);
+    var P = PAG[g] = {pager: pager, tabs: tabs, panels: panels, i: 0};
+    panels.forEach(function(p, i){
+      p.tabIndex = -1;
+      if (i + 1 < panels.length) {
+        var b = el("button", "sig"), t = el("span"), n = el("b"); b.type = "button";
+        t.appendChild(document.createTextNode("Siguiente")); n.textContent = tabs[i + 1].textContent; t.appendChild(n);
+        b.appendChild(t); b.insertAdjacentHTML("beforeend", FLECHA);
+        b.addEventListener("click", function(){ pagina(g, i + 1); });
+        p.appendChild(b);
+      }
+      p.addEventListener("scroll", titulo, {passive: true});
+    });
+    tabs.forEach(function(a, i){ a.addEventListener("click", function(e){ e.preventDefault(); e.stopPropagation(); pagina(g, i); }); });
+    pager.addEventListener("scroll", function(){
+      var i = Math.round(pager.scrollLeft / (pager.clientWidth || 1));
+      if (i !== P.i) marcar(P, i);
+    }, {passive: true});
+  });
+
+  function marcar(P, i){
+    P.i = i;
+    P.tabs.forEach(function(a, n){ if (n === i) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+    var nav = P.tabs[i].closest(".snav"), a = P.tabs[i];
+    nav.scrollTo({left: a.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2, behavior: animar() ? "smooth" : "auto"});
+    titulo();
+  }
+  /* El nombre sale arriba cuando el título grande ya no está a la vista. */
+  function titulo(){
+    var P = actual && PAG[actual];
+    if (P) brand.classList.toggle("is-hidden", P.i === 0 && P.panels[0].scrollTop < 60);
+  }
+  function pagina(g, i, seco){
+    var P = PAG[g]; P.panels[i].scrollTop = 0;
+    P.pager.scrollTo({left: i * P.pager.clientWidth, behavior: seco || !animar() ? "instant" : "smooth"});
+    if (seco) marcar(P, i);
+  }
+  var pendiente = null;
+  function abrir(g){
+    actual = g; pagina(g, 0, true);
+    if (pendiente) { irA(document.getElementById(pendiente), true); pendiente = null; }
+  }
+  function irA(sec, seco){
+    var p = sec && sec.closest(".panel"), P = actual && PAG[actual], i = P ? P.panels.indexOf(p) : -1;
+    if (i < 0) return false;
+    pagina(actual, i, seco); return true;
+  }
+  window.addEventListener("resize", function(){ if (actual && home.hidden) pagina(actual, PAG[actual].i, true); });
+  document.addEventListener("keydown", function(e){
+    if (home.hidden !== true || !actual || !lookP.hidden || (e.key !== "ArrowRight" && e.key !== "ArrowLeft")) return;
+    var i = PAG[actual].i + (e.key === "ArrowRight" ? 1 : -1);
+    if (PAG[actual].panels[i]) { e.preventDefault(); pagina(actual, i); }
+  });
+
+  /* ---- ¿cuántos sois? ---- */
+  var sois = 0;
+  function cabe(li){
+    if (!sois) return true;
+    var t = li.querySelector(".meta").textContent, n = t.match(/\d+/g).map(Number);
+    if (t.indexOf("–") > 0) return sois >= n[0] && sois <= n[1];
+    return n.indexOf(sois) !== -1;
+  }
+  function filtroJugadores(){
+    var caja = document.querySelector(".quien");
+    [1, 2, 3, 4, 5, 6].forEach(function(n){
+      var b = el("button"); b.type = "button"; b.textContent = n; b.setAttribute("aria-pressed", "false");
+      b.addEventListener("click", function(){
+        sois = sois === n ? 0 : n;
+        [].forEach.call(caja.querySelectorAll("button"), function(x){ x.setAttribute("aria-pressed", String(+x.textContent === sois)); });
+        q.value = ""; q.dispatchEvent(new Event("input"));
+      });
+      caja.appendChild(b);
+    });
+  }
+
+  /* ---- buscar dentro de las reglas ---- */
+  var indice = [];
+  GAMES.forEach(function(g){
+    PAG[g].panels.forEach(function(p, i){
+      [].forEach.call(p.querySelectorAll("p,li,td"), function(e){
+        if (e.closest(".chips") || e.querySelector("p,li,td")) return;
+        var t = e.textContent.replace(/\s+/g, " ").trim();
+        if (t.length > 14) indice.push({g: g, i: i, t: t, f: fold(t), id: i ? p.querySelector("section").id : null});
+      });
+    });
+  });
+  var hits = el("div", "hits"); hits.hidden = true;
+  document.getElementById("list").after(hits);
+  function reglas(t){
+    hits.textContent = ""; hits.hidden = true;
+    document.querySelector(".quien").hidden = !!t;
+    if (t.length < 3) return 0;
+    var vistos = {}, res = indice.filter(function(x){
+      var k = x.g + x.i; if (x.f.indexOf(t) < 0 || vistos[k]) return false; return vistos[k] = true;
+    }).slice(0, 20);
+    if (!res.length) return 0;
+    var h = el("h2"); h.textContent = "En las reglas"; hits.appendChild(h);
+    res.forEach(function(x){
+      var b = el("button"), n = el("b"), at = x.f.indexOf(t), same = x.f.length === x.t.length, m = el("mark");
+      b.type = "button"; b.style.setProperty("--ac", "var(--" + x.g + ")");
+      n.textContent = TITLES[x.g] + ", " + PAG[x.g].tabs[x.i].textContent.toLowerCase(); b.appendChild(n);
+      if (same) {
+        var a = Math.max(0, at - 50), z = at + t.length + 70;
+        if (a) a = x.t.indexOf(" ", a) + 1; if (a > at) a = at;
+        b.appendChild(document.createTextNode((a ? "… " : "") + x.t.slice(a, at)));
+        m.textContent = x.t.slice(at, at + t.length); b.appendChild(m);
+        b.appendChild(document.createTextNode(x.t.slice(at + t.length, z) + (z < x.t.length ? "…" : "")));
+      } else b.appendChild(document.createTextNode(x.t.slice(0, 130)));
+      b.addEventListener("click", function(){ pendiente = x.id; location.hash = "#/" + x.g; });
+      hits.appendChild(b);
+    });
+    hits.hidden = false;
+    return res.length;
+  }
+
 
   /* ---- aspecto: fondo y tema ---- */
   var root = document.documentElement;
@@ -3448,7 +3517,7 @@ tr:last-child td{border-bottom:0}
 
   /* La barra de estado del móvil toma el color del fondo elegido. */
   function syncMeta(){
-    var c = getComputedStyle(root).getPropertyValue("--bg").trim();
+    var c = getComputedStyle(root).getPropertyValue("--field").trim();
     if (c && metaTheme) metaTheme.setAttribute("content", c);
   }
   function mark(attr, val){
@@ -3504,47 +3573,12 @@ tr:last-child td{border-bottom:0}
     if (e.key === "Escape") closeLook(true);
   });
 
-  /* ---- al hacer scroll: título de la barra y sección actual del menú ---- */
-  var topbar = document.querySelector(".top");
-  var bigTitle = null, spyNav = null, spySecs = [], spyLinks = {}, spyOn = null;
-
-  function scrollTargets(game){
-    var box = game ? document.getElementById("g-" + game) : home;
-    bigTitle = box.querySelector(game ? "h2" : "h1");
-    spyNav = game ? box.querySelector(".snav") : null;
-    spySecs = game ? Array.prototype.slice.call(box.querySelectorAll("section[id]")) : [];
-    spyLinks = {};
-    if (spyNav) Array.prototype.forEach.call(spyNav.querySelectorAll('a[href^="#"]'), function(a){
-      spyLinks[a.getAttribute("href").slice(1)] = a;
-      a.removeAttribute("aria-current");
-    });
-    spyOn = null;
-  }
-
-  /* El nombre del juego solo sale arriba cuando el título grande ya no se ve,
-     para no repetirlo dos veces en la misma pantalla. */
+  /* ---- portada: el nombre sale en la barra cuando el título grande ya no se ve ----
+     (dentro de un juego se encarga titulo(), porque ahí no se mueve la ventana) */
+  var topbar = document.querySelector(".top"), bigTitle = home.querySelector("h1");
   function onScroll(){
-    var barBottom = topbar.getBoundingClientRect().bottom;
-    if (bigTitle) brand.classList.toggle("is-hidden", bigTitle.getBoundingClientRect().bottom > barBottom);
-    if (!spySecs.length) return;
-    /* Donde queda el borde inferior del menú cuando ya está pegado arriba. */
-    var line = barBottom + spyNav.offsetHeight + 24;
-    var act = null;
-    for (var i = 0; i < spySecs.length; i++) {
-      if (spySecs[i].getBoundingClientRect().top <= line) act = spySecs[i].id;
-    }
-    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
-      act = spySecs[spySecs.length - 1].id;
-    }
-    if (act === spyOn) return;
-    if (spyOn && spyLinks[spyOn]) spyLinks[spyOn].removeAttribute("aria-current");
-    spyOn = act;
-    var a = act && spyLinks[act];
-    if (!a) return;
-    a.setAttribute("aria-current", "true");
-    var left = a.offsetLeft - (spyNav.clientWidth - a.offsetWidth) / 2;
-    try { spyNav.scrollTo({ left: left, behavior: animar() ? "smooth" : "auto" }); }
-    catch (err) { spyNav.scrollLeft = left; }
+    if (document.body.classList.contains("en-juego")) return;
+    brand.classList.toggle("is-hidden", bigTitle.getBoundingClientRect().bottom > topbar.getBoundingClientRect().bottom);
   }
   var ticking = false;
   window.addEventListener("scroll", function(){
@@ -3562,6 +3596,10 @@ tr:last-child td{border-bottom:0}
       document.getElementById("g-" + g).hidden = (g !== game);
     });
     back.hidden = !valid;
+    document.body.classList.toggle("en-juego", valid);
+    if (valid) root.style.setProperty("--field", getComputedStyle(document.getElementById("g-" + game)).getPropertyValue("--tc"));
+    else root.style.removeProperty("--field");
+    syncMeta();
     if (valid) {
       brand.innerHTML = '<span class="bt"></span>';
       brand.firstChild.textContent = TITLES[game];
@@ -3570,7 +3608,7 @@ tr:last-child td{border-bottom:0}
       brand.innerHTML = BRAND;
       document.title = "Juegos de Mesa";
     }
-    scrollTargets(valid ? game : null);
+    if (valid) abrir(game);
   }
 
   function route(){
@@ -3604,10 +3642,7 @@ tr:last-child td{border-bottom:0}
     var sec = document.getElementById(href.slice(1));
     if (!sec) return;
     e.preventDefault();
-    if (sec.scrollIntoView) {
-      try { sec.scrollIntoView({ behavior: animar() ? "smooth" : "auto", block: "start" }); }
-      catch (err) { sec.scrollIntoView(true); }
-    }
+    irA(sec);
   });
   back.addEventListener("click", function(){
     location.hash = "";
@@ -3628,13 +3663,15 @@ tr:last-child td{border-bottom:0}
     var t = fold(q.value.trim());
     var n = 0;
     items.forEach(function(li){
-      var hit = !t || li.getAttribute("data-hay").indexOf(t) !== -1;
+      var hit = (!t && cabe(li)) || t && li.getAttribute("data-hay").indexOf(t) !== -1;
       li.hidden = !hit;
       if (hit) n++;
     });
+    n += reglas(t);
     empty.hidden = n > 0;
   });
 
+  filtroJugadores();
   route();
 
   //SW-START
